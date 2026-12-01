@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Din Elvakt – sänk din elräkning</title>
+<meta name="description" content="Gratis koll på elpriset: se dagens billigaste timmar, när du ska duscha och tvätta, och om ditt elavtal är för dyrt. För privatpersoner och företag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugn och rak – hjälp, inte reklam
+   IDEA: dygnsremsan från Dagens elpris som affisch: kallt = billigt, varmt = dyrt
+   PICTURE: stor stiliserad prisremsa för ett vinterdygn med två markerade billiga fönster
+   COLOUR and TYPE: frostvit/nattsvart, is-turkos och rödorange; Archivo smal
+   LAYOUT: rubrik + två stora val, remsan som bild, tre steg, vanliga frågor */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,5vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-stretch:78%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{margin:0 0 4px;font-size:20px}
+p{margin:.3em 0 1em;max-width:62ch}.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:clamp(17px,1.6vw,19px)}
+.strip{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 18px 10px}
+.strip svg{display:block;width:100%;height:auto}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.ch{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:150px}
+.ch:hover,.ch:focus-visible{border-color:var(--cold);outline:none;box-shadow:0 0 0 2px var(--cold) inset}
+.ch.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ch .go{margin-top:auto;font-weight:700;color:var(--cold)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cold);color:#fff;font-weight:800;margin-bottom:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:50px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+details p{margin-top:0}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+
+@media(max-width:760px){.hero,.choices,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal">Kolla ditt avtal</a></nav>
+<section class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Elen är dyr i vinter. Så betalar du mindre.</h1>
+      <p class="lead">Elpriset växlar kraftigt under dygnet. Vi visar när elen är billig, vad du kan spara och om ditt elavtal kostar för mycket – gratis och på vanlig svenska.</p>
+    </div>
+    <div class="strip" aria-label="Exempel: elpris under ett vinterdygn, billigast på natten och sent på kvällen">
+      <svg id="art" viewBox="0 0 480 220" role="img" aria-hidden="true"></svg>
+      <p class="mute" style="font-size:13px;margin:6px 0 0">Ett vinterdygn i Stockholm, 1 dec 2026. Blått = billigt, rött = dyrt.</p>
+    </div>
+  </div>
+  <div class="choices">
+    <a class="ch main" href="/idag"><h3>Dagens elpris</h3><span style="opacity:.85">Billigaste timmarna i dag och i morgon. När ska du duscha, tvätta och ladda bilen? Påminnelser och kalkyl.</span><span class="go">Se dagens priser →</span></a>
+    <a class="ch" href="/avtal"><h3>Kolla ditt elavtal</h3><span class="mute">Tre enkla frågor. Se vad du betalar, vad du kan spara och vart varje krona går. För privatpersoner och företag.</span><span class="go">Kolla mitt avtal →</span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Så sänker du elräkningen</h2>
+  <div class="steps">
+    <div class="st"><h3>Ha rätt avtal</h3><p class="mute" style="margin:0">Har du aldrig valt elavtal har du troligen det dyraste. Ett byte tar fem minuter och elen bryts aldrig.</p></div>
+    <div class="st"><h3>Använd el när den är billig</h3><p class="mute" style="margin:0">Med timpris betalar du mindre om tvätt, disk och laddning körs på natten eller mitt på dagen.</p></div>
+    <div class="st"><h3>Undvik kvällstoppen</h3><p class="mute" style="margin:0">Kl 17–20 är elen dyrast och många nätbolag tar extra betalt för höga toppar.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Vanliga frågor</h2>
+  <details><summary>Kostar det något?</summary><p>Nej. Allt är gratis och du behöver inget konto.</p></details>
+  <details><summary>Vad händer med min förbrukningsfil?</summary><p>Den läses bara i din egen webbläsare och skickas aldrig till oss eller någon annan.</p></details>
+  <details><summary>Varför är elen så dyr just nu?</summary><p>Kyla ökar förbrukningen samtidigt som det ofta blåser lite. Då behövs dyrare kraftverk och priset stiger, särskilt i södra Sverige och på kvällar.</p></details>
+  <details><summary>Hur tjänar ni pengar?</summary><p>Om du byter elavtal via en länk hos oss kan vi få ersättning från elbolaget. Sådana länkar är alltid märkta som annons och påverkar aldrig uträkningarna.</p></details>
+</div></section>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+<script>
+{
+const v=[1.10,1.04,.98,.84,1.00,1.01,.87,.95,1.01,1.17,1.10,1.21,1.38,1.47,1.45,1.53,1.52,1.52,1.47,1.63,1.71,1.74,1.75,1.85,1.92,1.89,1.94,1.90,1.94,1.91,1.92,1.83,2.02,1.97,1.80,1.45,1.40,1.28,1.25,1.20,1.24,1.12,1.10,1.09,1.06,.97,.92,.87];
+const W=480,H=190,mx=2.2,bw=W/v.length,lo=Math.min(...v),hi=Math.max(...v),a=[23,162,198],b=[255,79,31];
+const col=x=>{const r=(x-lo)/(hi-lo);return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
+let o=`<rect x="${4*bw}" y="0" width="${6*bw}" height="${H}" fill="${'#17a2c6'}" opacity=".12" rx="6"/><rect x="${43*bw}" y="0" width="${5*bw}" height="${H}" fill="#17a2c6" opacity=".12" rx="6"/>`;
+o+=v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-x/mx*H).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(x/mx*H).toFixed(1)}" rx="2" fill="${col(x)}"/>`).join('');
+o+=[0,6,12,18].map(h=>`<text x="${h*2*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${String(h).padStart(2,'0')}</text>`).join('');
+o+=`<text x="${7*bw}" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">billigt</text><text x="${28*bw}" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#ff4f1f">dyrt</text>`;
+const s=document.getElementById('art');s.style.color='var(--ink)';s.innerHTML=o;
+}
+</script>
+</body>
+</html>

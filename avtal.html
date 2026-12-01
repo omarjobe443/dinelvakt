@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avtalskollen – betalar du för mycket?</title>
+<meta name="description" content="Gratis koll på ditt elavtal. Se vad du betalar i dag, vad du kan spara och förstå din elräkning – för privatpersoner och företag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugn, rak, utan facktermer – en kunnig vän som går igenom elräkningen med dig
+   IDEA: elräkningen plockad isär: tre steg in, ett kvitto ut som visar vart varje krona går
+   PICTURE: stegformuläret överst; svaret = stor besparing + kvitton + en färgad stapel "vart pengarna går"
+   COLOUR and TYPE: frostvit/nattsvart, is-turkos = billigt/du, rödorange = dyrt; Archivo smal för siffror
+   LAYOUT: en kolumn med tydliga steg (1-2-3), svaret under, sen åtgärder och ordlista */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}.wrap{max-width:980px;margin:0 auto}
+h1,h2{font-stretch:78%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+p{margin:.3em 0 1em;max-width:68ch}.mute{color:var(--mute)}.small{font-size:13.5px}
+.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.main{background:var(--cold);border-color:var(--cold);color:#fff;font-size:17px;min-height:52px;padding:0 26px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,label.drop:focus-within{outline:3px solid var(--cold);outline-offset:2px}
+.who{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin:6px 0 4px}
+.who button{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,26px);margin-top:14px}
+.step>h2{display:flex;gap:12px;align-items:center;font-size:clamp(21px,2.6vw,26px)}
+.step>h2 span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cold);color:#fff;display:grid;place-items:center;font-size:17px;font-stretch:100%}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{font:15px/1.35 Archivo,sans-serif;text-align:left;min-height:64px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt b{display:block;font-size:16px}.opt small{color:var(--mute);font-size:13.5px}
+.opt[aria-pressed=true]{border-color:var(--cold);background:var(--soft);box-shadow:0 0 0 1px var(--cold) inset}
+.sub{margin-top:14px}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
+input[type=number],select{font:16px Archivo,sans-serif;width:100%;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--cold);min-height:32px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.hint{font-size:13.5px;color:var(--mute);margin-top:4px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:150px;border:2px dashed var(--cold);border-radius:14px;padding:18px;cursor:pointer;position:relative}
+.drop.over{background:var(--soft)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.status{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.status.err{background:color-mix(in srgb,var(--hot) 14%,var(--panel))}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--cold)}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.verdict{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.verdict .big{font-stretch:75%;font-weight:800;font-size:clamp(52px,9vw,92px);line-height:.95;white-space:nowrap;color:var(--cold)}
+.verdict h2{font-size:clamp(26px,3.6vw,38px)}
+.vrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:end}
+.rcpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.rc.win{border:2px solid var(--cold)}.rc.mine{border:2px dashed var(--mute)}
+.rc .tag{position:absolute;top:-12px;left:16px;color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--cold)}
+.rc.mine .tag{background:var(--mute)}
+.rc .sum{font-stretch:78%;font-weight:800;font-size:clamp(30px,4vw,38px);line-height:1.1;white-space:nowrap}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.ln span:last-child{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:14px 0 10px}
+.stack i{display:block;height:100%;min-width:3px}
+.parts{display:grid;gap:8px}
+.part{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:start}
+.part i{width:16px;height:16px;border-radius:4px;margin-top:4px}
+.part b{white-space:nowrap}
+.acts{display:grid;gap:12px;margin-top:14px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.act .num{font-stretch:78%;font-weight:800;font-size:30px;white-space:nowrap;color:var(--ok);text-align:right}
+.fig{position:relative;min-height:260px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+details.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-top:8px}
+details.q summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+details.q p{margin-top:0}
+.cta{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border:2px solid var(--cold);border-radius:16px;padding:18px 20px}
+.ok{color:var(--ok)}.hotc{color:var(--hot)}
+@media(max-width:640px){.vrow,.act{grid-template-columns:1fr}.act .num{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}#res{animation:up .4s ease-out}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal" aria-current="page">Kolla ditt avtal</a></nav>
+
+<section class="band" style="padding-bottom:8px"><div class="wrap">
+  <h1>Betalar du för mycket för elen?</h1>
+  <p>Svara på tre frågor så räknar vi ut vad du betalar i dag, vad du kan spara och vart pengarna faktiskt tar vägen. Gratis, utan inloggning och utan att du behöver kunna något om el.</p>
+  <div class="who" role="group" aria-label="Jag är"><button data-who="p" aria-pressed="true">Privatperson</button><button data-who="b" aria-pressed="false">Företag</button></div>
+
+  <div class="step"><h2><span>1</span>Var ligger din bostad eller verksamhet?</h2>
+    <div class="opts" id="areas"></div>
+    <p class="hint" style="margin:8px 0 0">Osäker? Elområdet står på fakturan. Sverige är uppdelat i fyra områden med olika elpris.</p>
+  </div>
+
+  <div class="step"><h2><span>2</span>Hur mycket el använder du?</h2>
+    <div class="opts" id="modes">
+      <button class="opt" data-mode="quick" aria-pressed="true"><b>Uppskatta åt mig</b><small>Välj typ av boende – klart på 10 sekunder</small></button>
+      <button class="opt" data-mode="file" aria-pressed="false"><b>Exakt, med min förbrukningsfil</b><small>Från elnätsbolagets Mina sidor – mest exakt</small></button>
+    </div>
+    <div class="sub" id="quick">
+      <div class="opts" id="types"></div>
+      <div class="fields"><div><label class="f" for="kwh">Förbrukning per månad (kWh)</label><input type="number" id="kwh" min="0" step="10"><div class="hint">Vet du exakt? Skriv in siffran från fakturan, annars använder vi en typisk vintermånad.</div></div></div>
+    </div>
+    <div class="sub" id="filebox" hidden>
+      <label class="drop" id="drop"><b>Släpp filen här eller tryck för att välja</b><span class="small mute">CSV eller Excel med timvärden. Filen stannar i din webbläsare.</span><input type="file" id="file" accept=".csv,.txt,.xlsx,.xls,text/csv"></label>
+      <details class="q"><summary>Hur får jag tag på filen?</summary><p>Logga in på ditt <b>elnätsbolags</b> Mina sidor – företaget som äger ledningarna till dig, t.ex. Ellevio, Vattenfall Eldistribution, E.ON eller ditt lokala energibolag. Gå till förbrukning eller mätvärden, välj <b>timvärden</b>, helst ett helt år, och exportera som CSV eller Excel.</p></details>
+    </div>
+    <div class="status" id="status" hidden></div>
+  </div>
+
+  <div class="step"><h2><span>3</span>Vilket elavtal har du i dag?</h2>
+    <div class="opts" id="deals"></div>
+    <div class="fields" id="dealField"></div>
+    <details class="q"><summary>Hur ser jag vilket avtal jag har?</summary><p>Titta på fakturan från ditt <b>elhandelsbolag</b> (där du köper själva elen) eller på deras Mina sidor. Står det <b>timpris</b> eller <b>kvartspris</b> betalar du det aktuella priset varje timme. <b>Rörligt</b> eller <b>månadspris</b> betyder snittet för månaden. <b>Fast</b> betyder samma pris hela avtalstiden. Har du aldrig valt avtal har du troligen ett <b>tillsvidareavtal</b> – ofta det dyraste av alla.</p></details>
+    <div class="go"><button class="btn main" id="calc">Visa mitt resultat</button><span class="small mute" id="goNote"></span></div>
+  </div>
+</div></section>
+
+<section class="band" id="res" hidden><div class="wrap">
+  <div class="verdict">
+    <span class="small" style="opacity:.75" id="vPeriod"></span>
+    <div class="vrow"><div><h2 id="vHead"></h2><p id="vText" style="margin:0;opacity:.9"></p></div>
+    <div><span class="small" style="opacity:.75" id="vBigL"></span><div class="big" id="vBig"></div><span class="small" style="opacity:.75" id="vSub"></span></div></div>
+  </div>
+  <div id="cta"></div>
+  <div class="rcpts" id="rcpts"></div>
+
+  <h2 style="margin-top:40px">Vart går pengarna?</h2>
+  <p class="mute" id="stackIntro"></p>
+  <div class="stack" id="stack" role="img" aria-label="Fördelning av elkostnaden"></div>
+  <div class="parts" id="parts"></div>
+
+  <h2 style="margin-top:40px">Det här kan du göra</h2>
+  <div class="acts" id="acts"></div>
+
+  <h2 style="margin-top:40px" id="chHead">Kostnad per dag</h2>
+  <div class="legend" id="legend"></div>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Kostnad per period"></svg></div>
+
+  <h2 style="margin-top:40px">Ordlista – el på svenska</h2>
+  <div id="gloss"></div>
+
+  <details class="q"><summary>Inställningar och så räknar vi</summary>
+    <div class="fields">
+      <div><label class="f" for="newFee">Påslag hos ett nytt elbolag, öre/kWh</label><input type="number" id="newFee" min="0" step="1" value="5"></div>
+      <div><label class="f" for="net">Nätavgift (rörlig), öre/kWh</label><input type="number" id="net" min="0" step="1" value="30"></div>
+      <div><label class="f" for="offer">Fast pris du erbjudits, öre/kWh</label><input type="number" id="offer" min="0" step="1" placeholder="valfritt"></div>
+    </div>
+    <p class="small mute">Varje timme prissätts med spotpriset i ditt elområde (Nord Pool via elprisetjustnu.se). Timpris = spot + påslag. Månadspris = månadens snittspot + påslag (elbolag använder ofta ett förbrukningsviktat snitt som kan bli några öre högre). Fast pris = det pris du anger. Därtill rörlig nätavgift, energiskatt 36 öre/kWh och 25 % moms (företag ser priser utan moms). Fasta månadsavgifter, effektavgift och elcertifikat ingår inte. Utan fil används ett typiskt förbrukningsmönster för din typ av boende eller verksamhet. Allt är uppskattningar.</p>
+  </details>
+  <div class="go"><button class="btn" id="copy">Kopiera mitt resultat</button><button class="btn" id="again">Ändra mina svar</button><span class="small mute" id="copied"></span></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+<script>
+{
+/* ===== Inställningar för din sajt ===== */
+const PARTNER={url:'',name:''};   // din affiliatelänk för elavtal, t.ex. {url:'https://…',name:'Elbolaget X'}
+const PROXY='/api/prices';        // Vercel-proxy (api/prices.js) som reserv
+const DAYS_QUICK=30;              // hur många dagar bakåt snabbläget räknar på
+/* ====================================== */
+const DEMO={"2026-11-24":[1.3504,1.3126,1.2517,1.2746,1.347,1.3426,1.3377,1.307,1.2608,1.3034,1.3384,1.2785,1.3305,1.2862,1.2543,1.2711,1.2476,1.2909,1.3701,1.3927,1.1637,1.4166,1.4853,1.6179,1.53,1.6745,1.8308,1.8588,1.9123,2.0411,2.1092,2.2883,2.772,2.6987,2.7022,2.5995,2.6153,2.5122,2.4878,2.2928,2.4472,2.2931,2.2379,2.2033,2.2054,2.1241,2.124,2.1623,2.1222,2.1269,2.1116,2.1373,2.1687,2.1885,2.2138,2.2664,2.236,2.3765,2.5303,2.7427,2.5858,2.7379,2.8055,2.9186,3.006,3.0871,3.1193,3.1325,3.1959,3.1478,3.1529,3.1138,3.1193,2.9418,2.8508,2.8268,2.789,2.733,2.7315,2.6331,2.6765,2.5579,2.4877,2.2937,2.4453,2.2667,2.1412,2.0585,2.2347,2.1147,2.0571,1.954,1.966,1.9019,1.887,1.8304],"2026-11-25":[2.2344,2.1142,2.1065,2.1022,2.0613,2.0382,2.0128,1.9963,2.0261,1.998,1.97,1.9556,2.0387,2.024,2.0094,1.9872,2.0111,2.0049,1.987,1.9708,1.8541,1.8534,2.0518,2.1425,2.1212,2.3347,2.8072,2.9785,2.8178,3.0615,3.1297,3.2556,3.2073,3.337,3.266,3.2317,2.8924,2.8071,2.7534,2.6454,2.8243,2.618,2.4983,2.4712,2.6792,2.6836,2.6027,2.808,2.8137,2.8412,2.8281,2.9769,2.8489,2.9159,2.9135,3.1007,2.8025,2.8188,3.1207,3.2758,3.1492,3.3324,3.501,3.4127,2.8026,2.9068,3.2241,2.9733,2.6771,2.7645,2.6832,2.6059,2.5453,2.4149,2.4086,2.3274,2.3046,2.2476,2.1273,1.992,2.1986,2.0871,1.9216,1.8578,2.0257,1.9373,1.8704,1.7753,1.87,1.8125,1.7565,1.6666,1.7541,1.733,1.7003,1.6123],"2026-11-26":[1.7776,2.0118,2.1804,2.1776,2.026,2.0166,2.0608,2.1547,1.9977,2.0075,2.0578,2.0925,1.9983,1.9961,1.9944,2.0424,1.8698,1.9805,2.091,2.2383,2.0692,2.267,2.3508,2.4476,2.2918,2.474,2.6463,2.9803,3.1148,3.3728,3.5519,3.9231,3.5977,3.8586,3.8934,3.7983,3.8272,3.8348,3.8668,3.6971,3.8456,3.7074,3.699,3.6109,3.7647,3.6297,3.6287,3.6343,3.6353,3.5977,3.5896,3.9401,3.6651,3.7296,3.8966,3.8876,3.6767,3.8111,3.8712,4.0161,3.7255,3.9348,4.1144,4.1726,3.9347,4.0463,4.1001,4.211,4.1528,4.1191,4.0046,3.9342,4.1184,3.9445,3.9512,3.8658,3.9466,3.7422,3.7348,3.633,3.4693,3.3366,3.1249,2.9217,3.3735,3.234,3.0606,2.8162,3.0593,2.9033,2.7585,2.5086,2.6729,2.43,2.3497,2.2631],"2026-11-27":[2.211,2.161,2.022,1.9514,2.0926,1.9941,2.0081,2.0441,2.0213,2.0205,2.0296,2.1001,2.0756,2.1122,2.1177,1.9875,2.0979,2.1253,2.1695,2.1433,2.1121,2.3763,2.3757,2.5112,2.5726,2.9335,3.2734,3.6994,3.4805,3.599,3.7486,3.9527,4.2709,4.4429,4.4665,4.2885,4.2677,4.0744,3.8098,3.6658,4.0344,3.7663,3.8355,3.7059,3.8777,3.8257,3.773,3.7685,3.5359,3.6009,3.7361,3.5557,3.714,3.8178,4.1881,3.7869,3.9976,3.7662,3.5478,3.3743,3.6316,3.6534,3.4573,3.4396,3.7291,3.9023,3.9192,3.8607,4.4059,3.6704,3.433,3.7046,4.0668,3.6112,3.3468,3.208,3.633,3.2586,3.0755,2.9593,3.0946,2.9606,2.8285,2.6648,2.9069,2.6417,2.4226,2.2586,2.3611,2.3129,2.2512,2.1331,2.0994,2.0076,1.9726,1.8995],"2026-11-28":[2.2161,2.0076,2.0088,1.9847,2.0054,1.9912,1.9819,1.9696,1.7975,1.7926,1.8139,1.8562,1.7925,1.7645,1.7974,1.7926,1.7645,1.7609,1.7926,1.7926,1.6806,1.7498,1.8321,1.8381,1.6251,1.6806,1.6902,1.6807,1.5496,1.5891,1.6806,1.7474,1.6243,1.6488,1.681,1.7611,1.6156,1.6382,1.6807,1.7422,1.6727,1.7439,1.6804,1.6085,1.6585,1.593,1.6003,1.5845,1.5851,1.5579,1.5467,1.5527,1.5814,1.5835,1.595,1.6348,1.6683,1.6883,1.7557,1.7827,1.7861,1.7977,1.8714,1.9462,1.965,2.0163,2.0191,2.0393,2.0766,2.1444,2.169,2.1111,2.0914,2.0443,2.0288,1.9652,1.8587,1.7926,1.7757,1.7525,1.7514,1.6995,1.6792,1.5789,1.7022,1.6761,1.6071,1.5163,1.4341,1.2987,1.2378,1.2136,1.2362,1.2028,1.1718,1.1498],"2026-11-29":[1.1729,1.1623,1.1339,1.1033,1.1036,1.0944,1.0772,1.0634,1.0845,1.0763,1.0624,1.0583,1.0841,1.0785,1.0814,1.0551,1.0732,1.0703,1.0567,1.0446,0.9965,1.0271,1.0457,1.0539,1.0158,1.0399,1.0137,1.0743,1.0762,1.0763,1.0839,1.0999,1.0974,1.1006,1.0925,1.0839,1.1113,1.126,1.1377,1.136,1.1089,1.1424,1.1408,1.1598,1.1264,1.1377,1.1501,1.1747,1.1398,1.2259,1.2427,1.3479,1.2365,1.3249,1.3598,1.4613,1.4277,1.4413,1.459,1.4613,1.3666,1.3973,1.4201,1.4389,1.4614,1.4613,1.4613,1.4368,1.4614,1.4492,1.4453,1.3734,1.3264,1.3047,1.2975,1.2829,1.2996,1.2764,1.2718,1.265,1.2594,1.2424,1.2232,1.2096,1.2205,1.2074,1.1812,1.1489,1.1961,1.1834,1.1412,1.1221,1.1431,1.1181,1.0881,1.0747],"2026-11-30":[1.1838,1.1734,1.1491,1.149,1.1793,1.1819,1.175,1.2217,1.1647,1.1696,1.1479,1.1749,1.1059,1.1376,1.1218,1.1622,1.1132,1.1349,1.2023,1.3349,1.133,1.3489,1.3489,1.738,1.349,1.6386,1.9218,2.5023,2.1168,2.4838,2.6031,2.7067,2.5745,2.6754,2.7062,2.6041,2.6473,2.6387,2.6317,2.6175,2.5856,2.626,2.5254,2.5453,2.3796,2.3879,2.5974,2.7554,2.3274,2.4263,2.4327,2.734,2.5334,2.5577,2.5419,2.6871,2.5739,2.7298,2.7408,2.6289,2.7699,2.9255,2.7699,2.6385,2.7595,2.726,2.4859,2.3881,2.6412,2.5441,2.4202,2.3818,2.8214,2.6434,2.3927,1.9771,2.427,1.9993,1.9177,1.7986,2.0898,1.852,1.7741,1.5192,1.7716,1.6862,1.5175,1.4258,1.4823,1.3587,1.184,1.0837,1.2366,1.1402,1.0823,1.0275],"2026-12-01":[1.0998,1.0738,1.0445,0.9932,0.9772,0.8569,0.8439,0.8222,1.0008,1.0004,1.0246,1.0032,0.8135,0.8428,0.9148,0.8753,0.9539,0.9615,1.0129,1.0547,0.9294,1.0076,1.0997,1.1665,0.9712,1.1092,1.182,1.2095,1.1343,1.3474,1.4616,1.6387,1.438,1.4796,1.4848,1.4952,1.4174,1.4161,1.4823,1.5329,1.5166,1.5166,1.5166,1.5166,1.4462,1.4555,1.5166,1.5205,1.6275,1.6817,1.7226,1.7412,1.685,1.7412,1.7412,1.7413,1.7895,1.9078,1.942,1.8733,1.9427,1.946,1.8912,1.885,1.9659,1.9174,1.9661,1.878,1.9412,1.9342,1.8265,1.7975,2.0289,2.0229,2.0285,1.8949,2.0069,1.9358,1.6001,1.4657,1.5166,1.4168,1.2867,1.2371,1.3137,1.2535,1.1432,1.1038,1.2605,1.2252,1.0909,1.017,1.2104,1.0971,1.0179,0.8701]};
+const TAX=0.36,TZ='Europe/Stockholm',Q=9e5,H=36e5;
+const $=id=>document.getElementById(id);
+const store={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const krR=v=>Math.round(v).toLocaleString('sv-SE')+' kr';
+const ore=v=>Math.round(v*100)+' öre';
+const val=(id,d)=>{const el=$(id);if(!el)return d;const v=parseFloat(el.value);return isFinite(v)&&v>=0?v:d};
+const fmtD=t=>new Date(t).toLocaleDateString('sv-SE',{day:'numeric',month:'short',timeZone:TZ});
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
+function parts(ms){const p={};for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value;return p}
+function tzOff(ms){const p=parts(ms);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute,+p.second)-ms}
+function local(y,mo,d,h,mi){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(g);const o2=tzOff(t);if(g-o2!==t)t=g-o2;return t}
+
+const AREAS=[['SE1','Norra Norrland','Luleå, Kiruna, Skellefteå'],['SE2','Södra Norrland','Sundsvall, Östersund, Härnösand'],['SE3','Mellersta Sverige','Stockholm, Göteborg, Uppsala, Karlstad'],['SE4','Södra Sverige','Malmö, Helsingborg, Kalmar, Växjö']];
+const TYPES={p:[['lgh','Lägenhet',250,'apt'],['villa0','Villa/radhus utan elvärme',700,'home'],['villaVP','Villa med värmepump',1600,'home'],['villaEl','Villa med direktverkande el',2800,'home']],
+ b:[['kontor','Kontor eller butik',1500,'office'],['rest','Restaurang eller café',4000,'rest'],['verk','Verkstad, lager eller produktion',3000,'work'],['bkWh','Annan verksamhet',2000,'office']]};
+const PROF={apt:[.5,.4,.4,.4,.4,.5,.9,1.3,1.1,.8,.7,.7,.8,.8,.8,1,1.4,1.8,1.9,1.7,1.5,1.2,.9,.7],home:[.7,.65,.6,.6,.6,.7,1,1.3,1.2,1,.9,.9,.9,.9,.95,1.05,1.25,1.45,1.5,1.4,1.3,1.15,1,.85],
+ office:[.3,.3,.3,.3,.3,.4,.8,1.5,1.9,2,2,2,2,2,2,1.9,1.6,1,.5,.4,.3,.3,.3,.3],rest:[.3,.3,.3,.3,.3,.3,.4,.6,.8,1.2,1.7,2,2,1.7,1.4,1.5,1.9,2.2,2.2,2,1.6,1.1,.6,.4],work:[.3,.3,.3,.3,.3,.5,1.4,2,2,2,2,1.8,1.9,2,2,1.8,1.2,.6,.4,.3,.3,.3,.3,.3]};
+const DEALS=[['hour','Timpris / kvartspris','Priset varierar varje timme'],['month','Rörligt månadspris','Snittpriset för månaden'],['fix','Fast pris','Samma pris hela avtalstiden'],['dunno','Vet inte','Vi antar rörligt och visar var du kollar']];
+const S=Object.assign({who:'p',area:'SE3',mode:'quick',type:'villaVP',deal:'dunno',fee:6,fix:''},store.get('ak2')||{});
+const save=()=>store.set('ak2',S);
+const VAT=()=>S.who==='b'?1:1.25, vatTxt=()=>S.who==='b'?'exkl. moms':'inkl. moms';
+
+/* ---------- UI ---------- */
+function opt(attr,v,b,s,on){return `<button class="opt" data-${attr}="${v}" aria-pressed="${on}"><b>${b}</b>${s?`<small>${s}</small>`:''}</button>`}
+function ui(){
+  document.querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===S.who));
+  $('areas').innerHTML=AREAS.map(a=>opt('area',a[0],`${a[0]} ${a[1]}`,a[2],S.area===a[0])).join('');
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+  $('quick').hidden=S.mode!=='quick';$('filebox').hidden=S.mode!=='file';
+  if(!TYPES[S.who].some(t=>t[0]===S.type))S.type=TYPES[S.who][0][0];
+  $('types').innerHTML=TYPES[S.who].map(t=>opt('type',t[0],t[1],`ca ${t[2].toLocaleString('sv-SE')} kWh/mån på vintern`,S.type===t[0])).join('');
+  $('deals').innerHTML=DEALS.map(d=>opt('deal',d[0],d[1],d[2],S.deal===d[0])).join('');
+  $('dealField').innerHTML=S.deal==='fix'?`<div><label class="f" for="fix">Ditt fasta pris, öre/kWh ${vatTxt()}</label><input type="number" id="fix" min="0" step="1" value="${esc(S.fix)}" placeholder="t.ex. ${S.who==='b'?'120':'150'}"><div class="hint">Står på fakturan som elpris eller fast pris.</div></div>`
+    :S.deal==='dunno'?`<p class="hint" style="margin:0">Vi räknar som rörligt avtal med 10 öre påslag. Kolla fakturan när du får chansen – svaret blir säkrare.</p>`
+    :`<div><label class="f" for="fee">Ditt påslag, öre/kWh</label><input type="number" id="fee" min="0" step="1" value="${S.fee}"><div class="hint">Elbolagets avgift utöver spotpriset. Ofta 3–10 öre. Vet du inte? Låt 6 stå.</div></div>`;
+  $('goNote').textContent=S.mode==='file'&&!FILE?'Ladda upp filen i steg 2 först':'';
+}
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.who){S.who=d.who;$('kwh').value='';}else if(d.area)S.area=d.area;else if(d.mode)S.mode=d.mode;else if(d.type){S.type=d.type;$('kwh').value=''}else if(d.deal)S.deal=d.deal;else return;
+  save();ui();if(!$('res').hidden)calc()});
+document.body.addEventListener('input',e=>{const id=e.target.id;if(id==='fee')S.fee=val('fee',6);if(id==='fix')S.fix=e.target.value;if(id==='fee'||id==='fix')save();if(['fee','fix','newFee','net','offer','shift','deg'].includes(id)&&!$('res').hidden)analyse()});
+$('kwh').addEventListener('input',()=>{if(!$('res').hidden)calc()});
+
+/* ---------- Fil ---------- */
+let FILE=null;
+function toNum(s){s=String(s).trim().replace(/[\s ]|kwh/gi,'');if(!/^-?[\d.,]+$/.test(s))return NaN;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');return parseFloat(s)}
+const RD=[/(\d{4})-(\d{1,2})-(\d{1,2})/,/(\d{4})(\d{2})(\d{2})(?!\d)/,/(\d{1,2})[./](\d{1,2})[./](\d{4})/];
+function parseRows(rows){
+  const out=[];
+  for(const r of rows){let di=-1,y,mo,d,h=0,mi=0,ti=-1;
+    for(let i=0;i<r.length&&di<0;i++){const c=String(r[i]);let m=c.match(RD[0])||c.match(RD[1]);if(m){[y,mo,d]=[+m[1],+m[2],+m[3]];di=i}else if(m=c.match(RD[2])){[d,mo,y]=[+m[1],+m[2],+m[3]];di=i}
+      if(di>=0){const tm=c.slice(c.indexOf(m[0])+m[0].length).match(/(\d{1,2})[:.](\d{2})/);if(tm){h=+tm[1];mi=+tm[2];ti=di}}}
+    if(di<0||y<2000||mo<1||mo>12||d<1||d>31)continue;
+    if(ti<0)for(let i=di+1;i<r.length;i++){const c=String(r[i]).trim(),m=c.match(/^(\d{1,2})(?:[:.](\d{2}))?(?:\s*[-–]\s*\d{1,2}(?:[:.]\d{2})?)?$/);if(m&&+m[1]<25&&c.length<=13&&(m[2]!=null||/[-–]/.test(c))){h=+m[1];mi=+(m[2]||0);ti=i;break}}
+    let v=NaN;for(let i=r.length-1;i>Math.max(di,ti);i--){const n=toNum(r[i]);if(isFinite(n)){v=n;break}}
+    if(!isFinite(v))continue;
+    out.push({t:h===24?local(y,mo,d,0,0)+864e5:local(y,mo,d,h,mi),v})}
+  const m=new Map();for(const r of out)m.set(r.t,(m.get(r.t)||0)+r.v);
+  const list=[...m].map(([t,v])=>({t,v})).sort((a,b)=>a.t-b.t),diffs=[];for(let i=1;i<list.length;i++)diffs.push(list[i].t-list[i-1].t);diffs.sort((a,b)=>a-b);
+  return {list,step:diffs.length?diffs[diffs.length>>1]:H}}
+function splitText(txt){const lines=txt.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim()),n=Math.min(30,lines.length),smp=lines.slice(0,30).join('\n'),cnt=c=>(smp.match(new RegExp(c,'g'))||[]).length;
+  const dl=cnt(';')>=n?';':cnt('\t')>=n?'\t':',';return lines.map(l=>l.split(dl).map(c=>c.replace(/^"|"$/g,'')))}
+async function readFile(f){
+  if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)throw new Error('Excel-läsaren laddas fortfarande – försök igen om några sekunder.');
+    const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]],p=n=>String(n).padStart(2,'0');
+    return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}).map(r=>r.map(c=>c instanceof Date?`${c.getFullYear()}-${p(c.getMonth()+1)}-${p(c.getDate())} ${p(c.getHours())}:${p(c.getMinutes())}`:String(c)))}
+  return splitText(await f.text())}
+function status(html,err){const s=$('status');s.hidden=false;s.className='status'+(err?' err':'');s.innerHTML=html}
+async function handle(f){try{const p=parseRows(await readFile(f));
+  if(!p.list.length)return status('Hittade inga mätvärden. Filen behöver datum, tid och kWh på varje rad.',true);
+  if(p.step>H*1.5)return status('Filen innehåller dygns- eller månadsvärden. Välj <b>timvärden</b> när du exporterar från elnätsbolaget.',true);
+  FILE={...p,name:f.name};const k=p.list.reduce((a,r)=>a+r.v,0),dd=(p.list[p.list.length-1].t-p.list[0].t)/864e5+1;
+  status(`✓ <b>${esc(f.name)}</b>: ${p.list.length.toLocaleString('sv-SE')} mätvärden, ${fmtD(p.list[0].t)}–${fmtD(p.list[p.list.length-1].t)}, ${Math.round(k).toLocaleString('sv-SE')} kWh (≈ ${Math.round(k/dd*30.4).toLocaleString('sv-SE')} kWh/mån).`);ui()}
+  catch(e){status(esc(e.message||'Kunde inte läsa filen.'),true)}}
+$('file').addEventListener('change',e=>{if(e.target.files[0])handle(e.target.files[0])});
+const dz=$('drop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)handle(f)});
+
+/* ---------- Priser ---------- */
+const mem=new Map();
+async function getDay(area,day){const key=area+'_'+day;if(mem.has(key))return mem.get(key);let s=null;
+  if(area==='SE3'&&DEMO[day])s=DEMO[day].map((v,i)=>[local(...day.split('-').map(Number),0,0)+i*Q,v]);
+  if(!s)s=store.get('p_'+key);
+  if(!s){const [y,m,d]=day.split('-');let j=null;for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${d}_${area}.json`,`${PROXY}?area=${area}&date=${day}`]){try{const r=await fetch(u);if(r.ok){j=await r.json();break}}catch(e){}}
+    if(j){s=[];for(const p of j){const t=new Date(p.time_start).getTime(),e=p.time_end?new Date(p.time_end).getTime():t+Q;for(let k=t;k<e;k+=Q)s.push([k,+p.SEK_per_kWh])}if(day<ymd(Date.now()))store.set('p_'+key,s)}}
+  mem.set(key,s);return s}
+async function prices(area,days){const map=new Map();let i=0,done=0,miss=0;
+  async function w(){while(i<days.length){const d=days[i++],s=await getDay(area,d);if(s)for(const [t,v] of s)map.set(t,v);else miss++;const b=$('pb');if(b)b.style.width=(++done/days.length*100)+'%'}}
+  await Promise.all(Array.from({length:6},w));return {map,miss}}
+
+/* ---------- Beräkning ---------- */
+let CUR=null;
+async function calc(){
+  let list,step,src;
+  status('Hämtar elpriser…<div class="bar"><i id="pb"></i></div>');
+  if(S.mode==='file'){if(!FILE){status('Ladda upp din förbrukningsfil i steg 2, eller välj "Uppskatta åt mig".',true);return}({list,step}=FILE);src='file'}
+  else{const days=[];for(let k=DAYS_QUICK;k>=1;k--)days.push(ymd(Date.now()-k*864e5));
+    let pr=await prices(S.area,days);
+    if(pr.map.size<96*3&&S.area==='SE3'){const dd=Object.keys(DEMO);pr=await prices('SE3',dd)}
+    if(pr.map.size<96*3){status(`Kunde inte hämta elpriser för ${S.area} just nu. (I förhandsvisningen finns bara priser för SE3 – på din egen sajt fungerar alla områden.)`,true);$('res').hidden=true;return}
+    const t=TYPES[S.who].find(x=>x[0]===S.type),mk=val('kwh',0)||t[2],prof=PROF[t[3]],sum=prof.reduce((a,b)=>a+b,0),biz=S.who==='b';
+    const hours=[...new Set([...pr.map.keys()].map(k=>Math.floor(k/H)*H))].sort((a,b)=>a-b);
+    const w=hours.map(h=>{const p=parts(h),wk=/Sat|Sun/.test(p.weekday);return prof[+p.hour%24]/sum*(biz&&wk&&t[3]!=='rest'?.35:1)});
+    const daysN=hours.length/24,tot=w.reduce((a,b)=>a+b,0),scale=mk/30.4*daysN/tot;
+    list=hours.map((h,i)=>({t:h,v:w[i]*scale}));step=H;src='quick';CUR={map:pr.map};}
+  if(src==='file'){const days=[...new Set(list.map(r=>ymd(r.t)))];CUR={map:(await prices(S.area,days)).map}}
+  CUR.list=list;CUR.step=step;CUR.src=src;
+  $('status').hidden=src!=='file'||!FILE;if(FILE&&src==='file')handleStatus();
+  analyse()}
+function handleStatus(){const p=FILE;status(`✓ <b>${esc(p.name)}</b> används.`)}
+function analyse(){
+  if(!CUR)return;const {list,step,map}=CUR,V=VAT(),biz=S.who==='b';
+  const rows=[];for(const r of list){let s=0,n=0;for(let k=r.t;k<r.t+step;k+=Q){const p=map.get(k);if(p!=null){s+=p;n++}}if(n)rows.push({t:r.t,v:r.v,p:s/n,day:ymd(r.t),mon:ymd(r.t).slice(0,7)})}
+  if(!rows.length){status(S.mode==='file'?`Hittade inga elpriser för filens datum i ${S.area}. I förhandsvisningen finns bara priser för SE3, 24 nov–1 dec 2026 – på din egen sajt hämtas alla datum.`:'Inga priser hittades.',true);$('res').hidden=true;return}
+  const ma={},mc={};for(const [t,p] of map){const m=ymd(t).slice(0,7);ma[m]=(ma[m]||0)+p;mc[m]=(mc[m]||0)+1}for(const m in ma)ma[m]/=mc[m];
+  const kwh=rows.reduce((a,r)=>a+r.v,0),t0=rows[0].t,t1=rows[rows.length-1].t+step,days=Math.max((t1-t0)/864e5,1/24),mf=30.4/days;
+  const spotH=rows.reduce((a,r)=>a+r.v*r.p,0),spotM=rows.reduce((a,r)=>a+r.v*ma[r.mon],0);
+  const net=val('net',30)/100,nf=val('newFee',5)/100,grid=kwh*(net+TAX);
+  const myFee=S.deal==='dunno'?.10:val('fee',S.fee)/100||0, fixIn=parseFloat(S.fix), fixEx=isFinite(fixIn)&&fixIn>0?fixIn/100/V:null;
+  const mk=(k,n,spot,fee,fixed)=>{const el=fixed!=null?kwh*fixed:spot+kwh*fee;return {k,n,el,spot:fixed!=null?kwh*fixed:spot,fee:fixed!=null?0:kwh*fee,total:(el+grid)*V}};
+  let mine=S.deal==='hour'?mk('hour','Ditt avtal: timpris',spotH,myFee):S.deal==='fix'&&fixEx!=null?mk('fix','Ditt avtal: fast pris',0,0,fixEx):mk('month',S.deal==='dunno'?'Ditt avtal (antaget rörligt)':'Ditt avtal: rörligt månadspris',spotM,myFee);
+  if(S.deal==='fix'&&fixEx==null){$('goNote').textContent='Fyll i ditt fasta pris i steg 3.';}
+  const alts=[mk('hour','Timpris',spotH,nf),mk('month','Rörligt månadspris',spotM,nf)],of=val('offer',0);if(of>0)alts.push(mk('fix','Fast pris (erbjudande)',0,0,of/100/V));
+  const best=alts.reduce((a,b)=>b.total<a.total?b:a),save=(mine.total-best.total),saveM=save*mf,saveY=saveM*12;
+  const good=saveM<Math.max(20,mine.total*mf*.01),bn=best.k===mine.k?`ett billigare elbolag (${best.n.toLowerCase()})`:best.n.toLowerCase();
+  // tidsmönster + flytt
+  const flat=rows.reduce((a,r)=>a+r.p,0)/rows.length,pf=(spotH/kwh)/flat-1;
+  const byDay={};for(const r of rows)(byDay[r.day]=byDay[r.day]||[]).push(r);
+  let shiftSave=0;for(const d in byDay){const rs=byDay[d],dk=rs.reduce((a,r)=>a+r.v,0),dc=rs.reduce((a,r)=>a+r.v*r.p,0),hs={};for(const r of rs){const h=Math.floor(r.t/H);(hs[h]=hs[h]||[]).push(r.p)}
+    const ha=Object.values(hs).map(a=>a.reduce((x,y)=>x+y,0)/a.length).sort((a,b)=>a-b),c4=ha.slice(0,4).reduce((a,b)=>a+b,0)/Math.min(4,ha.length);shiftSave+=Math.max(0,.15*dk*(dc/dk-c4))}
+  shiftSave*=V*mf;
+  const t=TYPES[S.who].find(x=>x[0]===S.type),heatShare=S.mode==='quick'?{villaVP:.55,villaEl:.65}[S.type]||0:(kwh*mf>1200&&!biz?.5:0);
+  const unit=mine.total/kwh,tempSave=kwh*mf*heatShare*.05*unit;
+  CUR.res={mine,best,saveM,saveY,good,kwh,mf,days};
+  // ---- render
+  $('res').hidden=false;
+  $('vPeriod').textContent=`${CUR.src==='file'?'Din förbrukning':'Uppskattat för '+t[1].toLowerCase()} · ${S.area} · priser ${fmtD(t0)}–${fmtD(t1-1)} · ${vatTxt()}`;
+  $('vHead').textContent=good?'Bra – du har redan ett prisvärt avtal':`Du kan sänka elräkningen – byt till ${bn}`;
+  $('vText').textContent=good?`Ditt avtal är i nivå med det billigaste alternativet. Störst effekt får du nu genom att ändra när och hur mycket el du använder – se tipsen nedan.`:`I dag betalar du ungefär ${krR(mine.total*mf)} i månaden för el och nät. Med ${bn} hade det blivit ${krR(best.total*mf)}.`;
+  $('vBigL').textContent=good?'Din kostnad per månad':'Du kan spara per år';$('vBig').textContent=good?krR(mine.total*mf):krR(saveY);
+  $('vSub').textContent=good?`≈ ${krR(mine.total*mf*12)} per år med dagens prisnivå`:`≈ ${krR(saveM)} per månad · räknat på dagens prisnivå`;
+  $('cta').innerHTML=PARTNER.url&&!good?`<div class="cta"><div><b>Byt till ${bn} på 5 minuter</b><div class="small mute">Annons · Bytet sker digitalt och elen bryts aldrig${PARTNER.name?' · '+esc(PARTNER.name):''}.</div></div><a class="btn main" href="${esc(PARTNER.url)}" target="_blank" rel="sponsored noopener">Se erbjudandet</a></div>`:'';
+  const all=[mine,...alts];
+  $('rcpts').innerHTML=all.map(o=>{const isB=o===best&&!good,isM=o===mine;return `<div class="rc ${isB?'win':''} ${isM?'mine':''}">${isB?'<span class="tag">Billigast</span>':isM?'<span class="tag">Du i dag</span>':''}<h3>${o.n}</h3><div class="sum">${krR(o.total*mf)}<span class="small mute" style="font-size:15px"> /mån</span></div>
+    ${[['Elen (elhandel)',krR(o.el*V*mf)],['Nät + energiskatt',krR(grid*V*mf)],['Pris allt inräknat',ore(o.total/kwh)+'/kWh']].map(l=>`<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')}</div>`}).join('');
+  // vart går pengarna
+  const P=[['Själva elen (spotpris)',mine.spot,'var(--cold)','Marknadspriset på elbörsen Nord Pool. Det enda som går upp och ner med kyla, vind och vatten.'],
+    ['Elbolagets påslag',mine.fee,'#7c5cff','Elhandelsbolagets avgift utöver spotpriset. Här kan du spara genom att byta bolag.'],
+    ['Elnätet',kwh*net,'#8a9aa3','Det du betalar för att elen transporteras till dig. Du kan inte välja nätbolag – det beror på var du bor.'],
+    ['Energiskatt',kwh*TAX,'#c9a227','Skatt till staten, 36 öre per kWh. Samma oavsett avtal.'],
+    ...(biz?[]:[['Moms',(mine.el+grid)*.25,'var(--hot)','25 % på allt ovan. Företag drar normalt av momsen.']])];
+  const PT=P.reduce((a,p)=>a+p[1],0);
+  $('stackIntro').textContent=`Din uppskattade elkostnad, ${krR(mine.total*mf)} i månaden, delas upp så här. Fasta avgifter som nätabonnemang och månadsavgift tillkommer.`;
+  $('stack').innerHTML=P.map(p=>`<i style="width:${(p[1]/PT*100).toFixed(1)}%;background:${p[2]}" title="${p[0]}"></i>`).join('');
+  $('parts').innerHTML=P.map(p=>`<div class="part"><i style="background:${p[2]}"></i><div><b>${p[0]}</b> <span class="mute">· ${Math.round(p[1]/PT*100)} %</span><div class="small mute">${p[3]}</div></div><b>${krR(p[1]*mf)}</b></div>`).join('');
+  // åtgärder
+  const A=[];
+  if(!good)A.push([`Byt till ${bn}`,`Det tar några minuter och görs digitalt. Elen bryts aldrig, och ditt nuvarande bolag sköter inget själv – det nya bolaget ordnar bytet.${S.deal==='fix'?' Kolla först om ditt fasta avtal har en avgift om du bryter i förtid.':''}`,saveM]);
+  A.push(['Flytta el till billiga timmar',`Kör ${biz?'maskiner, laddning och uppvärmning':'tvätt, disk, torktumlare, elbilsladdning och varmvatten'} när priset är lågt – oftast på natten och mitt på dagen. Vi räknar med att 15 % av förbrukningen flyttas. Kräver timpris – då lönar sig timpris ofta mer än månadspris.`,shiftSave]);
+  if(tempSave>5)A.push(['Sänk innetemperaturen en grad','En grad lägre sparar runt 5 % av uppvärmningen. Märks knappt med en tröja, men syns på räkningen.',tempSave]);
+  A.push(biz?['Håll koll på effektavgiften','Många elnätsbolag tar betalt för din högsta förbrukningstopp under månaden. Undvik att starta stora maskiner samtidigt, särskilt vardagar kl 7–20.',null]:['Undvik kvällstoppen kl 17–20','Då är elen dyrast och många nätbolag tar extra betalt (effektavgift). Laga mat och duscha gärna, men vänta med tvätt och laddning.',null]);
+  $('acts').innerHTML=A.map(a=>`<div class="act"><div><h3>${a[0]}</h3><p class="small mute" style="margin:0">${a[1]}</p></div><div>${a[2]!=null?`<div class="num">${krR(a[2])}</div><div class="small mute" style="text-align:right">per månad</div>`:''}</div></div>`).join('');
+  draw(rows,ma,mine,best,net,nf,myFee,fixEx,V)}
+function draw(rows,ma,mine,best,net,nf,myFee,fixEx,V){
+  const s=$('chart'),f=$('fig'),W=f.clientWidth,Hh=f.clientHeight;if(!W)return;s._a=[...arguments];
+  const byM=new Set(rows.map(r=>r.mon)).size>2,key=r=>byM?r.mon:r.day,g={};
+  const cost=(o,r,fee)=>o.k==='hour'?r.v*(r.p+fee):o.k==='month'?r.v*(ma[r.mon]+fee):r.v*(o===mine?fixEx:o.el/rows.reduce((a,x)=>a+x.v,0));
+  for(const r of rows){const k=key(r);g[k]=g[k]||[0,0];g[k][0]+=cost(mine,r,myFee)*V;g[k][1]+=cost(best,r,nf)*V}
+  const ks=Object.keys(g).sort();$('chHead').textContent=`Elhandel per ${byM?'månad':'dag'}: du i dag mot billigast`;
+  $('legend').innerHTML=`<span><i style="background:#8a9aa3"></i>Ditt avtal</span><span><i style="background:var(--cold)"></i>${esc(best.n)}</span>`;
+  const pad={l:W<520?44:58,r:10,t:14,b:30},iw=W-pad.l-pad.r,ih=Hh-pad.t-pad.b,mx=Math.max(...ks.flatMap(k=>g[k]))*1.1||1,y=v=>pad.t+ih*(1-v/mx);
+  const st=[1,2,5,10,20,50,100,200,500,1000,2000,5000,1e4,2e4,5e4].find(x=>mx/x<=5)||mx/4;let o='';
+  for(let v=0;v<mx;v+=st)o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${pad.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${v.toLocaleString('sv-SE')} kr</text>`;
+  const gw=iw/ks.length,bw=Math.min(26,gw*.8/2),ev=Math.ceil(ks.length/(W<520?5:12));
+  ks.forEach((k,i)=>{const x0=pad.l+i*gw+(gw-bw*2)/2;['#8a9aa3','var(--cold)'].forEach((c,j)=>{const v=g[k][j];o+=`<rect x="${x0+j*bw}" y="${y(v)}" width="${Math.max(bw-2,1)}" height="${pad.t+ih-y(v)}" fill="${c}" rx="2"><title>${k}: ${krR(v)}</title></rect>`});
+    if(i%ev===0){const lb=byM?new Date(k+'-15').toLocaleDateString('sv-SE',{month:'short',year:'2-digit'}):fmtD(local(...k.split('-').map(Number),12,0));o+=`<text x="${pad.l+i*gw+gw/2}" y="${Hh-10}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${lb}</text>`}});
+  s.style.color='var(--ink)';s.innerHTML=o}
+const ro=new ResizeObserver(()=>{const a=$('chart')._a;if(a)draw(...a)});ro.observe($('fig'));
+
+/* ---------- Ordlista ---------- */
+const G=[['Elhandel och elnät – varför två räkningar?','Du betalar två företag. Elhandelsbolaget säljer själva elen – det kan du välja och byta fritt. Elnätsbolaget äger ledningarna till dig – det bestäms av var du bor och går inte att byta.'],
+ ['Spotpris','Elens grundpris, som sätts dagen innan på elbörsen Nord Pool för varje kvart. Kyla, lite vind och torrår gör det dyrt; blåsiga, milda dagar gör det billigt.'],
+ ['Elområde (SE1–SE4)','Sverige är indelat i fyra elområden. Norr har mest vattenkraft och oftast lägst pris, söder har oftast högst. Ditt område står på fakturan.'],
+ ['Timpris / kvartspris','Du betalar spotpriset just när du använder elen. Billigast för den som kan flytta förbrukning till natt och mitt på dagen.'],
+ ['Rörligt månadspris','Du betalar månadens snittpris. Enkelt, men du tjänar inget på att använda el när den är billig.'],
+ ['Fast pris','Samma pris under hela avtalstiden, ofta 1–3 år. Ger trygghet men brukar kosta mer i längden, och det kan kosta att bryta avtalet i förtid.'],
+ ['Tillsvidareavtal (anvisat avtal)','Det du får om du aldrig valt något själv. Ofta det dyraste alternativet – värt att byta från direkt.'],
+ ['Påslag','Elbolagets avgift utöver spotpriset, i öre per kWh. Ofta 3–10 öre. Vissa bolag har även en fast månadsavgift.'],
+ ['Effektavgift','Nätavgift som beror på din högsta förbrukningstopp under månaden, inte bara hur mycket du använder totalt. Sprid ut stora förbrukare för att hålla nere den.'],
+ ['kWh (kilowattimme)','Måttet för hur mycket el du använt. En ugn på i en timme ≈ 1,5 kWh. En lägenhet använder ofta 150–300 kWh i månaden, en eluppvärmd villa 1 500–3 000 på vintern.']];
+$('gloss').innerHTML=G.map(g=>`<details class="q"><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('');
+
+/* ---------- Knappar ---------- */
+$('calc').addEventListener('click',async()=>{await calc();if(!$('res').hidden)$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('again').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+$('copy').addEventListener('click',async()=>{const r=CUR&&CUR.res;if(!r)return;const t=r.good?`Jag kollade mitt elavtal på Avtalskollen – det är redan prisvärt. Kostnad ≈ ${krR(r.mine.total*r.mf)}/mån.`:`Jag kollade mitt elavtal på Avtalskollen: jag kan spara ≈ ${krR(r.saveY)} per år genom att byta till ${r.best.n.toLowerCase()}. Kolla ditt också!`;
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Kopierat – dela gärna!'}catch(e){$('copied').textContent=t}});
+ui();
+}
+</script>
+</body>
+</html>
