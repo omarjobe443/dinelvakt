@@ -120,7 +120,7 @@ async function run(){
  if(!v){draw(EX,0,3);$('stTitle').textContent='Exempel';$('stBig').textContent='kl 03–06';$('stSub').textContent='Kunde inte hämta dagens priser just nu – här är ett exempel från ett vinterdygn.';return}
  if(!b)b=best(v,0);
  const f0=label==='i dag'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
- $('stTitle').textContent=`${label==='i dag'?'Billigaste 3 timmarna kvar i dag':'Billigaste 3 timmarna i morgon'} · ${AREAS[area]}`;
+ $('stTitle').textContent=`${label==='i dag'?'Billigaste 3 timmarna kvar i dag':'Billigaste 3 timmarna i morgon'} · ${AREAS[area]}`;document.getElementById('art').setAttribute('aria-label',`Elpriset timme för timme ${label} i ${AREAS[area]}`);
  $('stBig').textContent=`kl ${hh(b.i)}–${hh(b.i+3)}`;
  $('stSub').innerHTML=`Snitt ${Math.round(b.a*100)} öre/kWh i spotpris, före moms och avgifter. Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
  draw(v,label==='i dag'?from:0,b.i)}

@@ -388,7 +388,7 @@ pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så
 
 
 # ---------- Om ----------
-pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar Jobe, energiingenjör i Stockholm som arbetar med sol-, batteri- och laddboxprojekt. Raka svar om elen – utan säljsnack.', """<main class="wrap">
+pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar Jobe, energiingenjör i Stockholm som arbetar med solcells-, batteri- och laddboxprojekt. Raka svar om elen – utan säljsnack.', """<main class="wrap">
 <h1>Om Din Elvakt</h1>
 <p class="lead">Raka svar om elen – av en energiingenjör, utan säljsnack.</p>
 <div class="card" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:22px 0">
@@ -396,7 +396,7 @@ pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar Jobe, energi
 <div style="flex:1 1 260px"><b style="font-size:22px;font-stretch:85%">Omar Jobe</b><br><span class="meta">Grundare av Din Elvakt · Stockholm</span>
 <ul style="margin:10px 0 6px;padding-left:20px">
 <li>Energiingenjör, YH-utbildning på Nackademin</li>
-<li>Arbetar med sol-, batteri- och laddboxprojekt</li>
+<li>Arbetar med solcells-, batteri- och laddboxprojekt</li>
 <li>Bakgrund inom elinstallation</li>
 </ul>
 <a href="https://www.linkedin.com/in/omar-j-32abab380/" rel="noopener" target="_blank">Följ mig på LinkedIn</a></div></div>
