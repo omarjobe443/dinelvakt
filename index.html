@@ -97,7 +97,7 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
 <footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
 <script>
 {
-const TZ='Europe/Stockholm',$=id=>document.getElementById(id),AREAS={SE1:'Luleå',SE2:'Sundsvall',SE3:'Stockholm',SE4:'Malmö'};
+const TZ='Europe/Stockholm',$=id=>document.getElementById(id),AREAS={SE1:'Norra Norrland',SE2:'Södra Norrland',SE3:'Mellersta Sverige',SE4:'Södra Sverige'},CITIES={SE1:'Luleå, Kiruna, Skellefteå',SE2:'Sundsvall, Östersund, Härnösand',SE3:'Stockholm, Göteborg, Uppsala',SE4:'Malmö, Helsingborg, Växjö'};
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ}),hh=h=>String(h%24).padStart(2,'0');
 const EX=[1.10,1.04,.98,.84,1.00,1.01,.87,.95,1.01,1.17,1.10,1.21,1.38,1.47,1.45,1.53,1.52,1.52,1.47,1.63,1.71,1.74,1.75,1.85];
@@ -113,7 +113,7 @@ function draw(v,from,win){const W=480,H=190,bw=W/24,vals=v.map(x=>x??0),mx=Math.
  const s=$('art');s.style.color='var(--ink)';s.innerHTML=o}
 function best(v,from){let b=null;for(let i=from;i+3<=24;i++){const w=v.slice(i,i+3);if(w.some(x=>x==null))continue;const a=(w[0]+w[1]+w[2])/3;if(!b||a<b.a)b={i,a}}return b}
 async function run(){
- $('stA').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="${a===area}" title="${AREAS[a]}">${a}</button>`).join('');
+ $('stA').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="${a===area}" title="${AREAS[a]} – t.ex. ${CITIES[a]}">${a}</button>`).join('');
  const now=Date.now(),nowH=+new Date(now).toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2);
  let v=await hours(area,ymd(now)),label='i dag',from=nowH,b=v&&best(v,nowH);
  if(v&&(!b||nowH>=21)){const t=await hours(area,ymd(now+864e5));if(t){v=t;label='i morgon';from=0;b=best(t,0)}}
@@ -122,7 +122,7 @@ async function run(){
  const f0=label==='i dag'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
  $('stTitle').textContent=`${label==='i dag'?'Billigaste 3 timmarna kvar i dag':'Billigaste 3 timmarna i morgon'} · ${AREAS[area]}`;document.getElementById('art').setAttribute('aria-label',`Elpriset timme för timme ${label} i ${AREAS[area]}`);
  $('stBig').textContent=`kl ${hh(b.i)}–${hh(b.i+3)}`;
- $('stSub').innerHTML=`Snitt ${Math.round(b.a*100)} öre/kWh i spotpris, före moms och avgifter. Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
+ $('stSub').innerHTML=`Gäller t.ex. ${CITIES[area]}. Snitt ${Math.round(b.a*100)} öre/kWh i spotpris, före moms och avgifter. Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
  draw(v,label==='i dag'?from:0,b.i)}
 $('stA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
 run();
