@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Om Din Elvakt – Din Elvakt</title>
+<meta name="description" content="Din Elvakt drivs av Omar, energiingenjör i Stockholm. Så jobbar vi med priser, fakta och annonser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kunnig vän, vanlig svenska, aldrig säljig
+   IDEA: en guide i fickformat – kort svar först, sen förklaringen
+   PICTURE: varje artikel har en egen bild av sin sak (stapel, tabell, mätare)
+   COLOUR and TYPE: samma som Din Elvakt: frostvit/nattsvart, is-turkos, rödorange; Archivo
+   LAYOUT: en läsbar kolumn, kort svar-ruta, CTA till verktygen, källor sist */
+
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cold)}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);margin:.2em 0 .3em}h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .4em}h3{font-size:20px;margin:1.4em 0 .3em;font-stretch:90%}
+p,li{max-width:68ch}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+.wide{max-width:1100px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:0}
+.meta{font-size:13.5px;color:var(--mute)}
+.short{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0}
+.short b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.short ul{margin:6px 0 0;padding-left:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:34px 0}
+.cta b{font-stretch:78%;font-size:22px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--cold);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 10px}.stack i{display:block;height:100%}
+.legend{display:grid;gap:6px;font-size:15px}.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}.legend i{width:14px;height:14px;border-radius:4px}
+.legend b{white-space:nowrap}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}.src li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+a.gcard{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px;color:var(--ink);text-decoration:none;min-height:190px}
+a.gcard:hover,a.gcard:focus-visible{border-color:var(--cold);outline:none}
+a.gcard h3{margin:0;font-size:22px}a.gcard span{color:var(--mute);font-size:15.5px}a.gcard em{margin-top:auto;font-style:normal;color:var(--cold);font-weight:700}
+a.gcard.big{background:var(--ink);color:var(--bg);border-color:var(--ink)}a.gcard.big span{color:inherit;opacity:.85}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);width:max-content}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{height:22px;border-radius:99px;background:var(--line);position:relative;overflow:visible;margin:16px 0 30px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--cold)}
+.meter s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--hot);text-decoration:none}
+.meter s::after{content:'1,50 kr';position:absolute;top:30px;left:-22px;font-size:12.5px;color:var(--hot);font-weight:700;white-space:nowrap}
+.bignum{font-stretch:75%;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}
+footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal">Kolla ditt avtal</a><a href="/nyheter">Elprisnytt</a><a href="/guide">Energiguide</a></nav>
+<main class="wrap">
+<h1>Om Din Elvakt</h1>
+<p class="lead">El förklarad på vanlig svenska – av en energiingenjör som tycker att alla ska förstå sin elräkning.</p>
+<h2>Vem står bakom?</h2>
+<p>Hej! Jag heter <b>Omar</b> och är <b>energiingenjör</b> från Stockholm. Jag har studerat till energiingenjör på Nackademin och jobbar i dag med kvalitetssäkring och samordning av projekt inom <b>solceller, batterier och laddboxar</b>. Vid sidan av det läser jag till VA-ingenjör.</p>
+<h2>Varför jag startade Din Elvakt</h2>
+<p>När elpriset rusar på vintern frågar alla samma sak: varför blir det så dyrt, och vad kan jag göra? Svaren finns, men de är ofta svåra att hitta och fulla av facktermer. Jag ville bygga en plats som förklarar elen på vanlig svenska och visar exakt vad du kan göra för att betala mindre – för privatpersoner och företag.</p>
+<h2>Så jobbar vi</h2>
+<ul>
+<li><b>Riktiga priser.</b> Elpriserna kommer från elbörsen Nord Pool och uppdateras varje dag.</li>
+<li><b>Faktakollat.</b> Guiderna bygger på källor som Skatteverket, regeringen och Energimarknadsinspektionen, och ses över varje månad. Källorna står under varje artikel.</li>
+<li><b>Gratis och utan konto.</b> Din förbrukningsfil läses bara i din egen webbläsare.</li>
+<li><b>Öppet om pengar.</b> Om vi tjänar pengar via en länk är den alltid märkt som annons, och den påverkar aldrig uträkningarna. <a href="/integritet">Läs mer om integritet</a>.</li>
+</ul>
+<h2>Kontakt</h2>
+<p>Har du en fråga, ett tips eller hittat ett fel? Mejla <b>dinelvakt@gmail.com</b> – jag läser allt.</p>
+<p class="meta">Din Elvakt är en oberoende tjänst och inte knuten till något elbolag eller elnätsbolag.</p>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+
+</body>
+</html>

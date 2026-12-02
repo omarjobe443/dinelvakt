@@ -59,9 +59,9 @@ def nav(cur):
     for h, t in NAV_ITEMS:
         s += '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t)
     return s + '</nav>'
-FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
+FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
 
-def page(slug, title, desc, body, script=''):
+def page(slug, title, desc, body, script='', cur='/guide'):
     return f"""<!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -81,7 +81,7 @@ def page(slug, title, desc, body, script=''):
 </style>
 </head>
 <body>
-{nav('/guide')}
+{nav(cur)}
 {body}
 {FOOT}
 {('<script>{' + script + '}</script>') if script else ''}
@@ -373,6 +373,27 @@ pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så
   ('Hurbra.se – Vilka svenska kärnreaktorer är i drift?', 'https://hurbra.se/karnreaktorer-i-drift-16-november-2026/'),
   ('TV 2 (Danmark) – Elprisen rammer højeste niveau i fire år', 'https://nyheder.tv2.dk/samfund/2026-11-29-elprisen-rammer-hoejeste-niveau-i-fire-aar'),
   ('Nyheder24 – Så blir elpriset i vinter (Svenska kraftnäts bedömning)', 'https://nyheter24.se/nyheter/ekonomi/privatekonomi/1518475-ny-prognos-sa-blir-elpriserna-vintern-2026-pekar-at-ett-hall')]))
+
+
+# ---------- Om ----------
+pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar, energiingenjör i Stockholm. Så jobbar vi med priser, fakta och annonser.', """<main class="wrap">
+<h1>Om Din Elvakt</h1>
+<p class="lead">El förklarad på vanlig svenska – av en energiingenjör som tycker att alla ska förstå sin elräkning.</p>
+<h2>Vem står bakom?</h2>
+<p>Hej! Jag heter <b>Omar</b> och är <b>energiingenjör</b> från Stockholm. Jag har studerat till energiingenjör på Nackademin och jobbar i dag med kvalitetssäkring och samordning av projekt inom <b>solceller, batterier och laddboxar</b>. Vid sidan av det läser jag till VA-ingenjör.</p>
+<h2>Varför jag startade Din Elvakt</h2>
+<p>När elpriset rusar på vintern frågar alla samma sak: varför blir det så dyrt, och vad kan jag göra? Svaren finns, men de är ofta svåra att hitta och fulla av facktermer. Jag ville bygga en plats som förklarar elen på vanlig svenska och visar exakt vad du kan göra för att betala mindre – för privatpersoner och företag.</p>
+<h2>Så jobbar vi</h2>
+<ul>
+<li><b>Riktiga priser.</b> Elpriserna kommer från elbörsen Nord Pool och uppdateras varje dag.</li>
+<li><b>Faktakollat.</b> Guiderna bygger på källor som Skatteverket, regeringen och Energimarknadsinspektionen, och ses över varje månad. Källorna står under varje artikel.</li>
+<li><b>Gratis och utan konto.</b> Din förbrukningsfil läses bara i din egen webbläsare.</li>
+<li><b>Öppet om pengar.</b> Om vi tjänar pengar via en länk är den alltid märkt som annons, och den påverkar aldrig uträkningarna. <a href="/integritet">Läs mer om integritet</a>.</li>
+</ul>
+<h2>Kontakt</h2>
+<p>Har du en fråga, ett tips eller hittat ett fel? Mejla <b>dinelvakt@gmail.com</b> – jag läser allt.</p>
+<p class="meta">Din Elvakt är en oberoende tjänst och inte knuten till något elbolag eller elnätsbolag.</p>
+</main>""", '', '/om')
 
 # ---------- Hub ----------
 ARTS = [('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Får du pengar tillbaka i december? Live-mätare för ditt elområde.', 'Aktuellt', True),
