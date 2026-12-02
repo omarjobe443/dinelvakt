@@ -69,6 +69,13 @@ def page(slug, title, desc, body, script='', cur='/guide'):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} – Din Elvakt</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Din Elvakt">
+<meta property="og:title" content="{title} – Din Elvakt">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://www.dinelvakt.se/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
 <style>
