@@ -107,7 +107,7 @@ async function hours(a,d){const [y,m,dd]=d.split('-');for(const u of [`https://w
  return s.map((v,i)=>n[i]?v/n[i]:null)}catch(e){}}return null}
 function draw(v,from,win){const W=480,H=190,bw=W/24,vals=v.map(x=>x??0),mx=Math.max(...vals,.01)*1.08,lo=Math.min(...vals),hi=Math.max(...vals);
  const col=x=>{const r=(x-lo)/((hi-lo)||1),a=[23,162,198],b=[255,79,31];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
- let o=win?`<rect x="${win*bw}" y="0" width="${3*bw}" height="${H}" fill="#17a2c6" opacity=".14" rx="6"/><text x="${(win+1.5)*bw}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">billigast</text>`:'';
+ let o=win!=null?`<rect x="${win*bw}" y="0" width="${3*bw}" height="${H}" fill="#17a2c6" opacity=".14" rx="6"/><text x="${(win+1.5)*bw}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">billigast</text>`:'';
  o+=vals.map((x,i)=>`<rect x="${(i*bw+2).toFixed(1)}" y="${(H-Math.max(0,x)/mx*(H-20)).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(Math.max(0,x)/mx*(H-20)).toFixed(1)}" rx="2" fill="${col(x)}" opacity="${i<from?.35:1}"><title>${hh(i)}:00 – ${Math.round(x*100)} öre</title></rect>`).join('');
  o+=[0,6,12,18].map(h=>`<text x="${h*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${hh(h)}</text>`).join('');
  const s=$('art');s.style.color='var(--ink)';s.innerHTML=o}
