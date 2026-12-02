@@ -96,7 +96,7 @@ function dayStory(label,t,dd,ref,top){
   const s=stats(dd),name=LONG[area];let trend='';
   if(ref){const p=(s.avg/ref-1)*100;trend=Math.abs(p)<3?' – ungefär som dagen innan':` – ${Math.abs(Math.round(p))} % ${p>0?'dyrare':'billigare'} än dagen innan`}
   const head=`${label}: elpriset i ${esc(AREAS[area])} landar på ${ore(s.avg)} i snitt`;
-  const body=`Snittpriset i ${name} blir ${ore(s.avg)}/kWh${trend}. Dyrast är det kl ${hh(s.max[1])}–${hh((s.max[1]+1)%24)} (${ore(s.max[0])}) och billigast kl ${hh(s.min[1])}–${hh((s.min[1]+1)%24)} (${ore(s.min[0])}).`+(s.best?` Bästa tre timmarna för tvätt, disk och elbil: kl ${hh(s.best.i)}–${hh((s.best.i+3)%24)}.`:'');
+  const body=`Snittpriset i ${name} blir ${ore(s.avg)}/kWh${trend}. Dyrast är det kl ${hh(s.max[1])}–${hh((s.max[1]+1)%24)} (${ore(s.max[0])}) och billigast kl ${hh(s.min[1])}–${hh((s.min[1]+1)%24)} (${ore(s.min[0])}).`+(s.best?` Bästa tre timmarna för tvätt, disk och elbil: kl ${hh(s.best.i)}–${hh((s.best.i+3)%24)}.`:'')+(s.max[1]>=16&&s.max[1]<=20?' Toppen kommer på kvällen, när efterfrågan är som störst.':'')+(top?' <a href="/guide-varfor-dyr-el">Varför är elen dyr?</a>':'');
   return `<article class="news${top?' top':''}"><span class="kick">${label}</span><h2>${head}</h2><p>${body}</p>${bars(dd)}<p class="meta" style="margin-top:8px">${esc(dayName(t))} · spotpris exkl. moms</p></article>`}
 
 async function run(){
@@ -121,7 +121,7 @@ async function run(){
   // Sverige-tabell
   const tgtDay=dM?tom:today,lbl=dM?'i morgon':'i dag';
   const all=await Promise.all(Object.keys(AREAS).map(a=>a===area?(dM||dT):day(a,tgtDay)));
-  out.push(`<article class="news"><span class="kick">Hela Sverige</span><h2>Elpriset ${lbl} i alla elområden</h2><div class="scroll"><table><tr><th>Elområde</th><th class="n">Snitt</th><th class="n">Lägst</th><th class="n">Högst</th></tr>${Object.keys(AREAS).map((a,i)=>{const d=all[i];if(!d)return `<tr><td>${a} ${AREAS[a]}</td><td class="n" colspan="3">–</td></tr>`;const s=stats(d);return `<tr><td>${a} ${AREAS[a]}</td><td class="n">${ore(s.avg)}</td><td class="n">${ore(s.min[0])}</td><td class="n">${ore(s.max[0])}</td></tr>`}).join('')}</table></div><p class="meta" style="margin-top:8px">Timsnitt, spotpris exkl. moms.</p></article>`);
+  out.push(`<article class="news"><span class="kick">Hela Sverige</span><h2>Elpriset ${lbl} i alla elområden</h2><div class="scroll"><table><tr><th>Elområde</th><th class="n">Snitt</th><th class="n">Lägst</th><th class="n">Högst</th></tr>${Object.keys(AREAS).map((a,i)=>{const d=all[i];if(!d)return `<tr><td>${a} ${AREAS[a]}</td><td class="n" colspan="3">–</td></tr>`;const s=stats(d);return `<tr><td>${a} ${AREAS[a]}</td><td class="n">${ore(s.avg)}</td><td class="n">${ore(s.min[0])}</td><td class="n">${ore(s.max[0])}</td></tr>`}).join('')}</table></div>${(()=>{const n=all[0],so=all[3];if(!n||!so)return '';const d=avg(so.all)-avg(n.all);return d>0.3?`<p style="margin-top:10px">Södra Sverige betalar ${ore(d)} mer än norra i snitt. Det beror på att ledningarna från norr till söder inte räcker till och att söder är tätare kopplat till Europa. <a href="/guide-varfor-dyr-el">Läs mer</a>.</p>`:''})()}<p class="meta" style="margin-top:8px">Timsnitt, spotpris exkl. moms.</p></article>`);
   $('feed').innerHTML=out.join('');
 }
 $('areas').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="false">${a} ${AREAS[a]}</button>`).join('');

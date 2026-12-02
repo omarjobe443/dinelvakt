@@ -305,8 +305,78 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
   ('Hurbra.se – Elstöd 2026: vem får ersättning och när?', 'https://hurbra.se/elstod-2026-hogkostnadsskydd/'),
   ('Regeringen – Frågor och svar om det tillfälliga el- och gasstödet', 'https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/')]), HK_SCRIPT)
 
+# ---------- 5. Varför stiger elen? ----------
+STEPS = [('Vattenkraft', 10, 34, '#17a2c6'), ('Kärnkraft', 18, 22, '#3fb5d3'), ('Vindkraft', 4, 18, '#7fd0e3'),
+         ('Kraftvärme', 55, 9, '#c9a227'), ('Import (gas, Europa)', 140, 17, '#ff4f1f')]
+def merit_svg():
+    W, H, x, o = 640, 300, 50, ''
+    maxp = 160
+    for name, p, w, c in STEPS:
+        ww = w / 100 * (W - 70); h = p / maxp * (H - 70)
+        o += f'<rect x="{x:.1f}" y="{H-40-h:.1f}" width="{ww-3:.1f}" height="{h:.1f}" fill="{c}" rx="3"/>'
+        o += f'<text x="{x+ww/2:.1f}" y="{H-22}" text-anchor="middle" font-size="12" fill="currentColor">{name.split(" (")[0]}</text>'
+        x += ww
+    for dx, lab, col in [(0.62, 'Mild, blåsig dag', '#0b7d5a'), (0.93, 'Kall, vindstilla kväll', '#ff4f1f')]:
+        xx = 50 + dx * (W - 70)
+        o += f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="20" y2="{H-40}" stroke="{col}" stroke-width="2.5" stroke-dasharray="6 4"/>'
+        o += f'<text x="{xx-6:.1f}" y="34" text-anchor="end" font-size="13" font-weight="700" fill="{col}">{lab}</text>'
+    o += f'<text x="50" y="14" font-size="12" fill="currentColor" opacity=".7">Kostnad att producera ↑</text><text x="{W-20}" y="{H-4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">Mängd el som behövs →</text>'
+    return f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Budtrappan: billig vatten-, kärn- och vindkraft först, dyr import sist. När efterfrågan är hög sätts priset av det dyraste kraftslaget som behövs.">{o}</svg>'
+
+pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så dyr just nu?', 'Därför stiger elpriset: kyla, vind, vattenmagasin, kärnkraft och gaspriser i Europa – förklarat enkelt, med läget i december 2026.', article(
+ 'guide-varfor-dyr-el', 'Varför är elen så dyr just nu?', '', 'Varför dyr el',
+ 'Elpriset kan tredubblas från en dag till en annan. Det beror nästan alltid på samma fem saker – och på hur priset räknas fram.',
+ '<ul><li>Elpriset sätts av det <b>dyraste kraftslaget som behövs</b> för att täcka efterfrågan just den kvarten.</li><li>Kyla, svag vind, låga vattenmagasin och kärnkraft som står still gör att dyrare el – ofta från gas i Europa – måste in.</li><li>Södra Sverige blir dyrare än norra eftersom ledningarna mellan norr och söder inte räcker till och södra Sverige är tätare kopplat till Europa.</li></ul>',
+ f"""
+<h2>Så sätts elpriset – budtrappan</h2>
+<p>Varje dag lämnar elproducenterna bud på elbörsen Nord Pool för varje kvart nästa dygn. Budet speglar vad det kostar dem att producera. De billigaste budsen används först: vattenkraft, kärnkraft och vindkraft. Räcker de inte måste dyrare kraft in – kraftvärme, och import från länder där el görs av gas eller kol.</p>
+<p><b>Den sista, dyraste kraften som behövs sätter priset för alla.</b> Därför kan priset rusa fast det mesta av elen i Sverige är billig att producera: det räcker att lite dyr el behövs för att hela priset höjs.</p>
+<div class="card">{merit_svg()}
+<p class="meta" style="margin:8px 0 0">Förenklad bild för att visa principen – inte verkliga kostnader eller mängder. En mild, blåsig dag räcker den billiga elen. En kall, vindstilla kväll behövs den dyraste.</p></div>
+
+<h2>De fem sakerna som styr priset</h2>
+<h3>1. Kyla</h3>
+<p>När det är kallt går värmepumpar och elelement för fullt. Efterfrågan stiger, och dyrare kraft behövs för att täcka den. Kalla dagar i hela Europa samtidigt är värst, eftersom grannländerna då också behöver mer el.</p>
+<h3>2. Vind</h3>
+<p>Vindkraften kostar nästan ingenting att köra när det blåser. Kalla, gråa och vindstilla dagar – det som på danska kallas <i>dunkelflaute</i> – faller den bort precis när den behövs mest.</p>
+<h3>3. Vatten i magasinen</h3>
+<p>Vattenkraften är Nordens batteri. När magasinen är lägre än normalt efter en torr period blir vattnet mer värt att spara, och producenterna lägger högre bud.</p>
+<h3>4. Kärnkraft som står still</h3>
+<p>Sveriges sex reaktorer står för en stor del av elen i södra halvan av landet. Revisioner och oplanerade fel tar bort mycket billig el på en gång, och det märks direkt i SE3 och SE4.</p>
+<h3>5. Europa och gaspriset</h3>
+<p>Sverige är ihopkopplat med grannländerna via kablar. Där sätts elpriset ofta av gaskraftverk, så ett högre gaspris kan dra upp priset även här – särskilt i södra Sverige.</p>
+
+<h2>Varför är södra Sverige dyrare?</h2>
+<p>Det mesta av vattenkraften finns i norr, men de flesta som använder el bor i söder. Ledningarna mellan norr och söder har ett tak. När de är fulla kan billig norrländsk el inte flyttas söderut, och SE3 och SE4 får i stället närma sig priserna i Danmark och Tyskland. Det är därför Sverige är uppdelat i fyra elområden med olika pris. Jämför områdena i <a href="/nyheter">Elprisnytt</a>.</p>
+
+<h2>Varför är kvällen dyrast?</h2>
+<p>Mellan ungefär 17 och 20 lagar folk mat, tvättar, laddar bilen och kommer hem till kalla hus – samtidigt som industrin fortfarande går och solelen är borta. Natten och mitt på dagen är ofta billigare. <a href="/idag">Dagens elpris</a> visar exakt när.</p>
+
+<h2>Läget i början av december 2026</h2>
+<ul>
+<li><b>Lägre vattenmagasin</b> än normalt i Norden efter perioder med lite nederbörd, enligt branschbedömningar under hösten.</li>
+<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 21 december enligt besked via Nord Pool. Forsmark 2 hade ett planerat kortstopp 27 november–2 december.</li>
+<li><b>Kyla och svag vind i Europa:</b> i Danmark var november den dyraste månaden sedan 2022, med vindstilla, kalla dagar och dyr gas som förklaringar, och prognoserna pekar på en kall start på december.</li>
+</ul>
+<p class="meta">Läget ändras snabbt. Uppgifterna gäller när artikeln uppdaterades.</p>
+
+<h2>Vad kan du göra?</h2>
+<ul>
+<li><b>Flytta förbrukning</b> till de billigaste timmarna – med kvartspris lönar det sig direkt.</li>
+<li><b>Kolla ditt avtal</b> – ett tillsvidareavtal eller högt påslag kostar dig mer än det behöver.</li>
+<li><b>Håll koll på högkostnadsskyddet</b> – blir december dyr nog kan du få pengar tillbaka.</li>
+</ul>
+""",
+ ('Se när elen är billigast i dag', 'Kvart för kvart, i ditt elområde – med påminnelser.', '/idag', 'Dagens elpris'),
+ [('TT/Via – Elpriserna stiger, därför är det dyrare just nu', 'https://via.tt.se/pressmeddelande/4585224/elpriserna-stiger-darfor-ar-det-dyrare-just-nu?publisherId=3237273&lang=sv'),
+  ('TV4/TT – Återstart av reaktor försenas ytterligare (Ringhals 3)', 'https://www.tv4.se/artikel/tt-261119-karnkraft1-5e95f49d/aterstart-av-reaktor-forsenas-ytterligare'),
+  ('Hurbra.se – Vilka svenska kärnreaktorer är i drift?', 'https://hurbra.se/karnreaktorer-i-drift-16-november-2026/'),
+  ('TV 2 (Danmark) – Elprisen rammer højeste niveau i fire år', 'https://nyheder.tv2.dk/samfund/2026-11-29-elprisen-rammer-hoejeste-niveau-i-fire-aar'),
+  ('Nyheder24 – Så blir elpriset i vinter (Svenska kraftnäts bedömning)', 'https://nyheter24.se/nyheter/ekonomi/privatekonomi/1518475-ny-prognos-sa-blir-elpriserna-vintern-2026-pekar-at-ett-hall')]))
+
 # ---------- Hub ----------
 ARTS = [('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Får du pengar tillbaka i december? Live-mätare för ditt elområde.', 'Aktuellt', True),
+        ('guide-varfor-dyr-el', 'Varför är elen så dyr just nu?', 'Budtrappan, kylan, vinden och kärnkraften – därför hoppar priset, och läget i december.', 'Aktuellt', False),
         ('guide-elrakningen', 'Så läser du din elräkning', 'Två fakturor, tio rader – vart varje krona går och vad du kan påverka.', 'Börja här', False),
         ('guide-elavtal', 'Kvartspris, rörligt eller fast?', 'De fyra elavtalen jämförda – och tre frågor som avgör vilket du ska välja.', 'Välja avtal', False),
         ('guide-effektavgift', 'Effektavgift – vad gäller nu?', 'Kravet slopades 2026. Så ser det ut hos Ellevio, E.ON, Vattenfall och andra.', 'Elnät', False)]
