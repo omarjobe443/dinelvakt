@@ -73,7 +73,7 @@ nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 
   </div>
   <div class="meter">
     <div class="readout">
-      <span class="small" style="opacity:.75" id="nowLbl">Du betalar just nu</span>
+      <span class="small" style="opacity:.75" id="nowLbl">Uppskattat totalpris nu</span>
       <div class="big" id="nowPrice">–</div>
       <span class="badge" id="lvl">–</span>
       <span id="nextCheap" class="small" style="opacity:.85"></span>
@@ -210,8 +210,8 @@ function render(){
  $('lvl').textContent=cur?L[0]:'Dygnssnitt';$('lvl').style.background=L[1];$('lvl').style.color='#fff';
  const b2=best(8,Math.max(ni,0));
  $('nextCheap').textContent=b2?`Billigaste 2 timmarna: ${hm(slots[b2.i].t)}–${hm(new Date(slots[b2.i].t.getTime()+72e5))} ${dayLbl(slots[b2.i].t)} (${ore(shown(b2.a))})`:'';
- $('sMin').textContent=ore(shown(mn));$('sMax').textContent=ore(shown(mx));$('sAvg').textContent=ore(shown(av));$('sSpot').textContent=ore(mode==='spot'?total(ref):ref);$('sSpotL').textContent=mode==='spot'?'Totalpris nu':'Spotpris nu';$('nowLbl').textContent=mode==='spot'?'Spotpris just nu (exkl. moms)':'Du betalar just nu';document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
- $('srcline').textContent=`${mode==='spot'?'Spotpris från Nord Pool, exkl. moms – samma som i elbolagens appar.':'Totalpris inkl. skatt, nät, påslag och moms – det du faktiskt betalar.'} ${live?'Uppdateras automatiskt.':'Livehämtning blockeras i den här förhandsvisningen – visar priser hämtade 1 dec kl 11:40. Driftsatt på egen domän hämtas priserna live.'}`;
+ $('sMin').textContent=ore(shown(mn));$('sMax').textContent=ore(shown(mx));$('sAvg').textContent=ore(shown(av));$('sSpot').textContent=ore(mode==='spot'?total(ref):ref);$('sSpotL').textContent=mode==='spot'?'Totalpris nu (uppskattat)':'Spotpris nu (före avgifter)';$('nowLbl').textContent=mode==='spot'?'Spotpris nu · före moms och avgifter':'Uppskattat totalpris nu · med dina inställningar';document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ $('srcline').textContent=`${mode==='spot'?'Spotpris från Nord Pool, före moms och avgifter – samma siffra som på startsidan och i elbolagens appar.':'Uppskattat totalpris med dina inställningar: spotpris + påslag + nätavgift + energiskatt + moms. Ändra nät och påslag i kalkylen längre ner.'} ${live?'Uppdateras automatiskt.':'Livehämtning blockeras i den här förhandsvisningen – visar priser hämtade 1 dec kl 11:40. Driftsatt på egen domän hämtas priserna live.'}`;
  draw();acts(ni);calc(today);remRender()}
 
 function draw(){const s=$('chart'),f=$('fig'),W=f.clientWidth,H=f.clientHeight;if(!W)return;

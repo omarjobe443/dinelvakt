@@ -60,7 +60,7 @@ nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 
       <div class="big" id="stBig">–</div>
       <p class="mute" id="stSub" style="margin:0 0 8px;font-size:14.5px">Hämtar dagens elpris…</p>
       <svg id="art" viewBox="0 0 480 220" role="img" aria-label="Elpriset timme för timme i dag"></svg>
-      <p class="mute" id="stFoot" style="font-size:13px;margin:6px 0 0">Blått = billigt, rött = dyrt. <a href="/idag">Se alla kvartar och påminnelser →</a></p>
+      <p class="mute" id="stFoot" style="font-size:13px;margin:6px 0 0">Blått = billigt, rött = dyrt. <a href="/idag">Se ditt totalpris, alla kvartar och påminnelser →</a></p>
     </div>
   </div>
   <div class="choices">
@@ -115,7 +115,7 @@ async function run(){
  const f0=label==='i dag'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
  $('stTitle').textContent=`${label==='i dag'?'Billigaste 3 timmarna kvar i dag':'Billigaste 3 timmarna i morgon'} · ${AREAS[area]}`;
  $('stBig').textContent=`kl ${hh(b.i)}–${hh(b.i+3)}`;
- $('stSub').innerHTML=`Snitt ${Math.round(b.a*100)} öre/kWh (spotpris). Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
+ $('stSub').innerHTML=`Snitt ${Math.round(b.a*100)} öre/kWh i spotpris, före moms och avgifter. Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
  draw(v,label==='i dag'?from:0,b.i)}
 $('stA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
 run();
