@@ -92,7 +92,7 @@ def page(slug, title, desc, body, script='', cur='/guide'):
 {body}
 {FOOT}
 {('<script>{' + script + '}</script>') if script else ''}
-</body>
+<script defer src="/_vercel/insights/script.js"></script></body>
 </html>"""
 
 def article(slug, title, desc, crumb, lead, short, content, cta, sources):
