@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elprisnytt – Din Elvakt</title>
+<meta name="description" content="Dagliga elprisnyheter för SE1–SE4: morgondagens elpris, veckans utveckling och läget för högkostnadsskyddet. Uppdateras automatiskt varje dag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nyhetsbyråns korta notiser – siffran först, sen vad den betyder för dig
+   IDEA: en nyhetsflöde som skriver sig själv från elbörsens data
+   PICTURE: varje notis har en liten dygnsremsa (24 timstaplar) eller en mätare
+   COLOUR and TYPE: Din Elvakt – frostvit/nattsvart, is-turkos billigt, rödorange dyrt; Archivo
+   LAYOUT: rubrik + områdesval, toppnotis stor, övriga i kolumn, Sverige-tabell sist */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cold)}
+h1,h2{font-stretch:78%;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(22px,2.8vw,30px)}
+p{margin:.3em 0 .8em;max-width:68ch}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);margin-top:0}
+.meta{font-size:13.5px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.feed{display:grid;gap:14px}
+.news{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
+.news.top{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.news.top .meta{color:inherit;opacity:.7}
+.kick{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);margin-bottom:8px}
+.news.top .kick{background:var(--cold);color:#fff}
+.bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:90px;margin:14px 0 4px}
+.bars i{display:block;border-radius:3px 3px 0 0;min-height:2px}
+.hrs{display:flex;justify-content:space-between;font-size:12px;opacity:.65}
+.meter{height:16px;border-radius:99px;background:var(--line);position:relative;margin:14px 0 26px}
+.meter i{display:block;height:100%;border-radius:99px}
+.meter s{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--hot)}
+.meter s::after{content:'1,50 kr';position:absolute;top:24px;left:-20px;font-size:12px;color:var(--hot);font-weight:700;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.skel{color:var(--mute)}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}
+footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.bars{height:70px}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal">Kolla ditt avtal</a><a href="/nyheter" aria-current="page">Elprisnytt</a><a href="/guide">Energiguide</a></nav>
+<main class="wrap">
+  <h1>Elprisnytt</h1>
+  <p class="lead">Nyheter från elbörsen som skriver sig själva – morgondagens pris, veckans trend och läget för högkostnadsskyddet. Uppdateras varje dag när Nord Pool släpper priserna runt kl 13.</p>
+  <div class="seg" id="areas" role="group" aria-label="Elområde"></div>
+  <div class="feed" id="feed" aria-live="polite"><div class="news skel">Hämtar elpriser…</div></div>
+  <p class="meta" style="margin-top:18px">Alla priser är spotpris från Nord Pool i öre/kWh exklusive moms, påslag, nätavgift och skatt – samma siffror som i elbolagens appar. Vill du se vad du faktiskt betalar, gå till <a href="/idag">Dagens elpris</a>.</p>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+<script>
+{
+const TZ='Europe/Stockholm',D=864e5,$=id=>document.getElementById(id);
+const AREAS={SE1:'Luleå',SE2:'Sundsvall',SE3:'Stockholm',SE4:'Malmö'},LONG={SE1:'norra Norrland (SE1)',SE2:'södra Norrland (SE2)',SE3:'Mellansverige (SE3)',SE4:'södra Sverige (SE4)'};
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const dayName=t=>new Date(t).toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long',timeZone:TZ});
+const ore=v=>Math.round(v*100)+' öre';
+const kr=v=>v.toFixed(2).replace('.',',')+' kr';
+const hh=h=>String(h).padStart(2,'0');
+let area=st.get('ek_area')||'SE3';if(!AREAS[area])area='SE3';
+
+async function day(a,d){
+  const k='nn_'+a+'_'+d,c=st.get(k);if(c)return c;const [y,m,dd]=d.split('-');
+  for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${dd}_${a}.json`,`/api/prices?area=${a}&date=${d}`]){
+    try{const r=await fetch(u);if(r.ok){const j=await r.json();
+      // timsnitt per lokal timme (klarar både kvarts- och timdata)
+      const hrs=Array(24).fill(0),n=Array(24).fill(0);
+      for(const p of j){const h=+new Date(p.time_start).toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2)%24;hrs[h]+=+p.SEK_per_kWh;n[h]++}
+      const out={h:hrs.map((v,i)=>n[i]?v/n[i]:null),all:j.map(p=>+p.SEK_per_kWh)};
+      if(d<ymd(Date.now()))st.set(k,out);return out}}catch(e){}}
+  return null}
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function stats(dd){const h=dd.h.map((v,i)=>[v,i]).filter(x=>x[0]!=null);const mx=h.reduce((a,b)=>b[0]>a[0]?b:a),mn=h.reduce((a,b)=>b[0]<a[0]?b:a);
+  let best=null;for(let i=0;i+3<=24;i++){const w=dd.h.slice(i,i+3);if(w.some(v=>v==null))continue;const a=avg(w);if(!best||a<best.a)best={i,a}}
+  return {avg:avg(dd.all),max:mx,min:mn,best}}
+function bars(dd,dark){const v=dd.h.map(x=>x??0),lo=Math.min(...v),hi=Math.max(...v),top=Math.max(hi,.01);
+  const col=x=>{const r=(x-lo)/((hi-lo)||1),a=[23,162,198],b=[255,79,31];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
+  return `<div class="bars" role="img" aria-label="Timpriser under dygnet">${v.map((x,i)=>`<i style="height:${Math.max(2,Math.max(0,x)/top*100).toFixed(0)}%;background:${col(x)}" title="${hh(i)}:00 ${ore(x)}"></i>`).join('')}</div><div class="hrs"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`}
+function dayStory(label,t,dd,ref,top){
+  const s=stats(dd),name=LONG[area];let trend='';
+  if(ref){const p=(s.avg/ref-1)*100;trend=Math.abs(p)<3?' – ungefär som dagen innan':` – ${Math.abs(Math.round(p))} % ${p>0?'dyrare':'billigare'} än dagen innan`}
+  const head=`${label}: elpriset i ${esc(AREAS[area])} landar på ${ore(s.avg)} i snitt`;
+  const body=`Snittpriset i ${name} blir ${ore(s.avg)}/kWh${trend}. Dyrast är det kl ${hh(s.max[1])}–${hh((s.max[1]+1)%24)} (${ore(s.max[0])}) och billigast kl ${hh(s.min[1])}–${hh((s.min[1]+1)%24)} (${ore(s.min[0])}).`+(s.best?` Bästa tre timmarna för tvätt, disk och elbil: kl ${hh(s.best.i)}–${hh((s.best.i+3)%24)}.`:'');
+  return `<article class="news${top?' top':''}"><span class="kick">${label}</span><h2>${head}</h2><p>${body}</p>${bars(dd)}<p class="meta" style="margin-top:8px">${esc(dayName(t))} · spotpris exkl. moms</p></article>`}
+
+async function run(){
+  document.querySelectorAll('#areas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
+  $('feed').innerHTML='<div class="news skel">Hämtar elpriser…</div>';
+  const now=Date.now(),today=ymd(now),tom=ymd(now+D),dates=[];for(let i=14;i>=1;i--)dates.push(ymd(now-i*D));
+  const [dT,dM,...past]=await Promise.all([day(area,today),day(area,tom),...dates.map(d=>day(area,d))]);
+  if(!dT){$('feed').innerHTML='<div class="news">Kunde inte hämta elpriserna just nu. Försök igen om en stund.</div>';return}
+  const out=[];
+  if(dM)out.push(dayStory('I morgon',now+D,dM,stats(dT).avg,true));
+  out.push(dayStory('I dag',now,dT,past[13]?stats(past[13]).avg:null,!dM));
+  if(!dM)out.push(`<article class="news"><span class="kick">I morgon</span><h2>Morgondagens elpris släpps runt kl 13</h2><p>Nord Pool publicerar priserna för nästa dygn strax efter lunch. Kom tillbaka då – nyheten skrivs automatiskt.</p></article>`);
+  // vecka
+  const w1=past.slice(7).filter(Boolean),w0=past.slice(0,7).filter(Boolean);
+  if(w1.length>=5&&w0.length>=5){const a1=avg(w1.map(d=>avg(d.all))),a0=avg(w0.map(d=>avg(d.all))),p=(a1/a0-1)*100;
+    const hi=w1.map((d,i)=>[avg(d.all),i]).reduce((a,b)=>b[0]>a[0]?b:a),hiDay=dayName(now-(7-hi[1])*D).split(' ')[0];
+    out.push(`<article class="news"><span class="kick">Veckan</span><h2>Senaste veckan: ${ore(a1)} i snitt – ${Math.abs(p)<3?'i nivå med':Math.abs(Math.round(p))+' % '+(p>0?'dyrare än':'billigare än')} veckan innan</h2><p>Under de senaste sju dagarna kostade elen i snitt ${ore(a1)}/kWh i ${LONG[area]}, jämfört med ${ore(a0)} veckan före. Dyrast var ${esc(hiDay)} med ${ore(hi[0])} i snitt.</p></article>`)}
+  // månad / högkostnadsskydd
+  const mon=today.slice(0,7),mDays=[...dates.filter(d=>d.startsWith(mon))].map(d=>past[dates.indexOf(d)]).filter(Boolean);mDays.push(dT);
+  const mAvg=avg(mDays.flatMap(d=>d.all)),over=mAvg>1.5,mName=new Date(now).toLocaleDateString('sv-SE',{month:'long',timeZone:TZ});
+  out.push(`<article class="news"><span class="kick">Högkostnadsskyddet</span><h2>${mName[0].toUpperCase()+mName.slice(1)} hittills: ${kr(mAvg)} i snitt – ${over?'över':'under'} gränsen på 1,50 kr</h2><div class="meter" aria-hidden="true"><i style="width:${Math.min(100,mAvg/2*100).toFixed(1)}%;background:${over?'var(--hot)':'var(--cold)'}"></i><s style="left:75%"></s></div><p>${over?`Om snittet ligger kvar över 1,50 kr/kWh hela månaden kan högkostnadsskyddet aktiveras för ${area}.`:`Snittet ligger ${Math.round((1.5-mAvg)*100)} öre under gränsen.`} Preliminärt, baserat på ${mDays.length} dagar. <a href="/guide-hogkostnadsskydd">Så fungerar högkostnadsskyddet</a>.</p></article>`);
+  // Sverige-tabell
+  const tgtDay=dM?tom:today,lbl=dM?'i morgon':'i dag';
+  const all=await Promise.all(Object.keys(AREAS).map(a=>a===area?(dM||dT):day(a,tgtDay)));
+  out.push(`<article class="news"><span class="kick">Hela Sverige</span><h2>Elpriset ${lbl} i alla elområden</h2><div class="scroll"><table><tr><th>Elområde</th><th class="n">Snitt</th><th class="n">Lägst</th><th class="n">Högst</th></tr>${Object.keys(AREAS).map((a,i)=>{const d=all[i];if(!d)return `<tr><td>${a} ${AREAS[a]}</td><td class="n" colspan="3">–</td></tr>`;const s=stats(d);return `<tr><td>${a} ${AREAS[a]}</td><td class="n">${ore(s.avg)}</td><td class="n">${ore(s.min[0])}</td><td class="n">${ore(s.max[0])}</td></tr>`}).join('')}</table></div><p class="meta" style="margin-top:8px">Timsnitt, spotpris exkl. moms.</p></article>`);
+  $('feed').innerHTML=out.join('');
+}
+$('areas').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="false">${a} ${AREAS[a]}</button>`).join('');
+$('areas').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
+run();
+}
+</script>
+</body>
+</html>
