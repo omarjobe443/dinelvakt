@@ -380,6 +380,7 @@ pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar, energiingen
 <h1>Om Din Elvakt</h1>
 <p class="lead">El förklarad på vanlig svenska – av en energiingenjör som tycker att alla ska förstå sin elräkning.</p>
 <h2>Vem står bakom?</h2>
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:10px 0 14px"><img src="/img/omar.jpg" alt="Omar, grundare av Din Elvakt" width="140" height="140" style="border-radius:50%;object-fit:cover;flex:none"><div><b style="font-size:20px">Omar</b><br><span class="meta">Energiingenjör · Stockholm</span><br><a href="https://www.linkedin.com/in/omar-j-32abab380/" rel="noopener" target="_blank">LinkedIn</a></div></div>
 <p>Hej! Jag heter <b>Omar</b> och är <b>energiingenjör</b> från Stockholm. Jag har studerat till energiingenjör på Nackademin och jobbar i dag med kvalitetssäkring och samordning av projekt inom <b>solceller, batterier och laddboxar</b>. Vid sidan av det läser jag till VA-ingenjör.</p>
 <h2>Varför jag startade Din Elvakt</h2>
 <p>När elpriset rusar på vintern frågar alla samma sak: varför blir det så dyrt, och vad kan jag göra? Svaren finns, men de är ofta svåra att hitta och fulla av facktermer. Jag ville bygga en plats som förklarar elen på vanlig svenska och visar exakt vad du kan göra för att betala mindre – för privatpersoner och företag.</p>
@@ -391,7 +392,7 @@ pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar, energiingen
 <li><b>Öppet om pengar.</b> Om vi tjänar pengar via en länk är den alltid märkt som annons, och den påverkar aldrig uträkningarna. <a href="/integritet">Läs mer om integritet</a>.</li>
 </ul>
 <h2>Kontakt</h2>
-<p>Har du en fråga, ett tips eller hittat ett fel? Mejla <b>dinelvakt@gmail.com</b> – jag läser allt.</p>
+<p>Har du en fråga, ett tips eller hittat ett fel? Mejla <b>dinelvakt@gmail.com</b> – jag läser allt. Du hittar mig också på <a href="https://www.linkedin.com/in/omar-j-32abab380/" rel="noopener" target="_blank">LinkedIn</a>.</p>
 <p class="meta">Din Elvakt är en oberoende tjänst och inte knuten till något elbolag eller elnätsbolag.</p>
 </main>""", '', '/om')
 
