@@ -56,7 +56,7 @@ nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 
       <p class="lead">Elpriset växlar kraftigt under dygnet. Vi visar när elen är billig, vad du kan spara och om ditt elavtal kostar för mycket – gratis och på vanlig svenska.</p>
     </div>
     <div class="strip" aria-live="polite">
-      <div class="sh"><b id="stTitle">Billigast i dag</b><div class="seg" id="stA" role="group" aria-label="Elområde"></div></div>
+      <div class="sh"><b id="stTitle">Billigaste 3 timmarna kvar i dag</b><div class="seg" id="stA" role="group" aria-label="Elområde"></div></div>
       <div class="big" id="stBig">–</div>
       <p class="mute" id="stSub" style="margin:0 0 8px;font-size:14.5px">Hämtar dagens elpris…</p>
       <svg id="art" viewBox="0 0 480 220" role="img" aria-label="Elpriset timme för timme i dag"></svg>
@@ -113,7 +113,7 @@ async function run(){
  if(!v){draw(EX,0,3);$('stTitle').textContent='Exempel';$('stBig').textContent='kl 03–06';$('stSub').textContent='Kunde inte hämta dagens priser just nu – här är ett exempel från ett vinterdygn.';return}
  if(!b)b=best(v,0);
  const f0=label==='i dag'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
- $('stTitle').textContent=`Billigast ${label} · ${AREAS[area]}`;
+ $('stTitle').textContent=`${label==='i dag'?'Billigaste 3 timmarna kvar i dag':'Billigaste 3 timmarna i morgon'} · ${AREAS[area]}`;
  $('stBig').textContent=`kl ${hh(b.i)}–${hh(b.i+3)}`;
  $('stSub').innerHTML=`Snitt ${Math.round(b.a*100)} öre/kWh (spotpris). Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
  draw(v,label==='i dag'?from:0,b.i)}
