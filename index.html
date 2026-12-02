@@ -40,6 +40,11 @@ details p{margin-top:0}
 nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
 
 @media(max-width:760px){.hero,.choices,.steps{grid-template-columns:1fr}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{font:600 13.5px Archivo,sans-serif;min-height:36px;min-width:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.big{font-stretch:75%;font-weight:800;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--cold);white-space:nowrap}
+.trust{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--mute)}.trust b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -50,15 +55,19 @@ nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 
       <h1>Elen är dyr i vinter. Så betalar du mindre.</h1>
       <p class="lead">Elpriset växlar kraftigt under dygnet. Vi visar när elen är billig, vad du kan spara och om ditt elavtal kostar för mycket – gratis och på vanlig svenska.</p>
     </div>
-    <div class="strip" aria-label="Exempel: elpris under ett vinterdygn, billigast på natten och sent på kvällen">
-      <svg id="art" viewBox="0 0 480 220" role="img" aria-hidden="true"></svg>
-      <p class="mute" style="font-size:13px;margin:6px 0 0">Ett vinterdygn i Stockholm, 1 dec 2026. Blått = billigt, rött = dyrt.</p>
+    <div class="strip" aria-live="polite">
+      <div class="sh"><b id="stTitle">Billigast i dag</b><div class="seg" id="stA" role="group" aria-label="Elområde"></div></div>
+      <div class="big" id="stBig">–</div>
+      <p class="mute" id="stSub" style="margin:0 0 8px;font-size:14.5px">Hämtar dagens elpris…</p>
+      <svg id="art" viewBox="0 0 480 220" role="img" aria-label="Elpriset timme för timme i dag"></svg>
+      <p class="mute" id="stFoot" style="font-size:13px;margin:6px 0 0">Blått = billigt, rött = dyrt. <a href="/idag">Se alla kvartar och påminnelser →</a></p>
     </div>
   </div>
   <div class="choices">
     <a class="ch main" href="/idag"><h3>Dagens elpris</h3><span style="opacity:.85">Billigaste timmarna i dag och i morgon. När ska du duscha, tvätta och ladda bilen? Påminnelser och kalkyl.</span><span class="go">Se dagens priser →</span></a>
     <a class="ch" href="/avtal"><h3>Kolla ditt elavtal</h3><span class="mute">Tre enkla frågor. Se vad du betalar, vad du kan spara och vart varje krona går. För privatpersoner och företag.</span><span class="go">Kolla mitt avtal →</span></a>
   </div>
+  <div class="trust"><span>✓ <b>Gratis</b>, inget konto</span><span>✓ Priser från <b>Nord Pool</b>, varje dag</span><span>✓ Av energiingenjör <a href="/om">Omar Jobe</a></span><span>✓ Annonser alltid märkta</span></div>
   <p style="margin-top:14px">Nytt: <a href="/nyheter">Elprisnytt – morgondagens elpris och veckans trend, varje dag</a> · <a href="/guide-hogkostnadsskydd">Blir det högkostnadsskydd i december?</a> · <a href="/guide-varfor-dyr-el">Varför är elen så dyr just nu?</a></p>
 </div></section>
 
@@ -81,14 +90,35 @@ nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 
 <footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
 <script>
 {
-const v=[1.10,1.04,.98,.84,1.00,1.01,.87,.95,1.01,1.17,1.10,1.21,1.38,1.47,1.45,1.53,1.52,1.52,1.47,1.63,1.71,1.74,1.75,1.85,1.92,1.89,1.94,1.90,1.94,1.91,1.92,1.83,2.02,1.97,1.80,1.45,1.40,1.28,1.25,1.20,1.24,1.12,1.10,1.09,1.06,.97,.92,.87];
-const W=480,H=190,mx=2.2,bw=W/v.length,lo=Math.min(...v),hi=Math.max(...v),a=[23,162,198],b=[255,79,31];
-const col=x=>{const r=(x-lo)/(hi-lo);return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
-let o=`<rect x="${4*bw}" y="0" width="${6*bw}" height="${H}" fill="${'#17a2c6'}" opacity=".12" rx="6"/><rect x="${43*bw}" y="0" width="${5*bw}" height="${H}" fill="#17a2c6" opacity=".12" rx="6"/>`;
-o+=v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-x/mx*H).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(x/mx*H).toFixed(1)}" rx="2" fill="${col(x)}"/>`).join('');
-o+=[0,6,12,18].map(h=>`<text x="${h*2*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${String(h).padStart(2,'0')}</text>`).join('');
-o+=`<text x="${7*bw}" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">billigt</text><text x="${28*bw}" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#ff4f1f">dyrt</text>`;
-const s=document.getElementById('art');s.style.color='var(--ink)';s.innerHTML=o;
+const TZ='Europe/Stockholm',$=id=>document.getElementById(id),AREAS={SE1:'Luleå',SE2:'Sundsvall',SE3:'Stockholm',SE4:'Malmö'};
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ}),hh=h=>String(h%24).padStart(2,'0');
+const EX=[1.10,1.04,.98,.84,1.00,1.01,.87,.95,1.01,1.17,1.10,1.21,1.38,1.47,1.45,1.53,1.52,1.52,1.47,1.63,1.71,1.74,1.75,1.85];
+let area=st.get('ek_area')||'SE3';if(!AREAS[area])area='SE3';
+async function hours(a,d){const [y,m,dd]=d.split('-');for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${dd}_${a}.json`,`/api/prices?area=${a}&date=${d}`]){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();
+ const s=Array(24).fill(0),n=Array(24).fill(0);for(const p of j){const h=+new Date(p.time_start).toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2)%24;s[h]+=+p.SEK_per_kWh;n[h]++}
+ return s.map((v,i)=>n[i]?v/n[i]:null)}catch(e){}}return null}
+function draw(v,from,win){const W=480,H=190,bw=W/24,vals=v.map(x=>x??0),mx=Math.max(...vals,.01)*1.08,lo=Math.min(...vals),hi=Math.max(...vals);
+ const col=x=>{const r=(x-lo)/((hi-lo)||1),a=[23,162,198],b=[255,79,31];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
+ let o=win?`<rect x="${win*bw}" y="0" width="${3*bw}" height="${H}" fill="#17a2c6" opacity=".14" rx="6"/><text x="${(win+1.5)*bw}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">billigast</text>`:'';
+ o+=vals.map((x,i)=>`<rect x="${(i*bw+2).toFixed(1)}" y="${(H-Math.max(0,x)/mx*(H-20)).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(Math.max(0,x)/mx*(H-20)).toFixed(1)}" rx="2" fill="${col(x)}" opacity="${i<from?.35:1}"><title>${hh(i)}:00 – ${Math.round(x*100)} öre</title></rect>`).join('');
+ o+=[0,6,12,18].map(h=>`<text x="${h*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${hh(h)}</text>`).join('');
+ const s=$('art');s.style.color='var(--ink)';s.innerHTML=o}
+function best(v,from){let b=null;for(let i=from;i+3<=24;i++){const w=v.slice(i,i+3);if(w.some(x=>x==null))continue;const a=(w[0]+w[1]+w[2])/3;if(!b||a<b.a)b={i,a}}return b}
+async function run(){
+ $('stA').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="${a===area}" title="${AREAS[a]}">${a}</button>`).join('');
+ const now=Date.now(),nowH=+new Date(now).toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2);
+ let v=await hours(area,ymd(now)),label='i dag',from=nowH,b=v&&best(v,nowH);
+ if(v&&(!b||nowH>=21)){const t=await hours(area,ymd(now+864e5));if(t){v=t;label='i morgon';from=0;b=best(t,0)}}
+ if(!v){draw(EX,0,3);$('stTitle').textContent='Exempel';$('stBig').textContent='kl 03–06';$('stSub').textContent='Kunde inte hämta dagens priser just nu – här är ett exempel från ett vinterdygn.';return}
+ if(!b)b=best(v,0);
+ const f0=label==='i dag'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
+ $('stTitle').textContent=`Billigast ${label} · ${AREAS[area]}`;
+ $('stBig').textContent=`kl ${hh(b.i)}–${hh(b.i+3)}`;
+ $('stSub').innerHTML=`Snitt ${Math.round(b.a*100)} öre/kWh (spotpris). Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
+ draw(v,label==='i dag'?from:0,b.i)}
+$('stA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
+run();
 }
 </script>
 </body>
