@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Högkostnadsskyddet för el 2026 – Din Elvakt</title>
+<meta name="description" content="Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kunnig vän, vanlig svenska, aldrig säljig
+   IDEA: en guide i fickformat – kort svar först, sen förklaringen
+   PICTURE: varje artikel har en egen bild av sin sak (stapel, tabell, mätare)
+   COLOUR and TYPE: samma som Din Elvakt: frostvit/nattsvart, is-turkos, rödorange; Archivo
+   LAYOUT: en läsbar kolumn, kort svar-ruta, CTA till verktygen, källor sist */
+
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cold)}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);margin:.2em 0 .3em}h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .4em}h3{font-size:20px;margin:1.4em 0 .3em;font-stretch:90%}
+p,li{max-width:68ch}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+.wide{max-width:1100px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:0}
+.meta{font-size:13.5px;color:var(--mute)}
+.short{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0}
+.short b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.short ul{margin:6px 0 0;padding-left:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:34px 0}
+.cta b{font-stretch:78%;font-size:22px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--cold);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 10px}.stack i{display:block;height:100%}
+.legend{display:grid;gap:6px;font-size:15px}.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}.legend i{width:14px;height:14px;border-radius:4px}
+.legend b{white-space:nowrap}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}.src li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+a.gcard{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px;color:var(--ink);text-decoration:none;min-height:190px}
+a.gcard:hover,a.gcard:focus-visible{border-color:var(--cold);outline:none}
+a.gcard h3{margin:0;font-size:22px}a.gcard span{color:var(--mute);font-size:15.5px}a.gcard em{margin-top:auto;font-style:normal;color:var(--cold);font-weight:700}
+a.gcard.big{background:var(--ink);color:var(--bg);border-color:var(--ink)}a.gcard.big span{color:inherit;opacity:.85}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);width:max-content}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{height:22px;border-radius:99px;background:var(--line);position:relative;overflow:visible;margin:16px 0 30px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--cold)}
+.meter s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--hot);text-decoration:none}
+.meter s::after{content:'1,50 kr';position:absolute;top:30px;left:-22px;font-size:12.5px;color:var(--hot);font-weight:700;white-space:nowrap}
+.bignum{font-stretch:75%;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}
+footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal">Kolla ditt avtal</a><a href="/guide" aria-current="page">Energiguide</a></nav>
+<main class="wrap">
+<div class="crumb"><a href="/guide">Energiguide</a> / Högkostnadsskydd</div>
+<h1>Högkostnadsskyddet för el 2026</h1>
+<p class="lead">Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.</p>
+<p class="meta">Senast uppdaterad 1 december 2026</p>
+<div class="short"><b>Kort svar</b><ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li></ul></div>
+
+<h2>Så ligger din månad till just nu</h2>
+<div class="card">
+<div class="seg" id="hkA" role="group" aria-label="Elområde"><button data-a="SE1">SE1</button><button data-a="SE2">SE2</button><button data-a="SE3">SE3</button><button data-a="SE4">SE4</button></div>
+<div class="bignum" id="hkAvg">–</div>
+<div class="meter" aria-hidden="true"><i id="hkBar" style="width:0"></i><s style="left:75%"></s></div>
+<p id="hkStatus" class="meta" style="margin:0" aria-live="polite">Hämtar priser…</p>
+</div>
+
+<h2>Hur fungerar skyddet?</h2>
+<p>Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.</p>
+<p>Enligt regeringens presentation den 3 november 2026 beräknas ersättningen på 90 % av den el du använt, och utgår från månadsmedelpriset – nätavgift, skatter och moms räknas inte in.</p>
+
+<h2>Ett förenklat räkneexempel</h2>
+<p>Säg att snittet i ditt elområde blir 1,60 kr/kWh en månad och att du använder 1 600 kWh. Då ligger priset 10 öre över gränsen. Ersättningen skulle bli ungefär 0,10 kr × 1 600 kWh × 90 % = <b>cirka 144 kr</b>. Det är alltså ett skydd mot extrema månader, inte en rabatt på en vanlig vinter.</p>
+<p class="meta">Förenklat exempel för att visa principen. De exakta villkoren bestäms i en förordning.</p>
+
+<h2>Vem får pengarna och när?</h2>
+<p>För oktober 2026 gäller skyddet hushåll i elområde 4. Enligt rapporteringen väntas utbetalningen för oktober först under vårvintern 2027, och de exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – ska fastställas i en särskild förordning.</p>
+<p>Tidigare elstöd har betalats ut av Försäkringskassan utan ansökan. Elstödet för januari–februari 2026, 14 till 29 öre per kWh beroende på elområde, betalades till exempel ut till den som stod på elnätsavtalet den 28 februari 2026.</p>
+
+<div class="cta"><div><b>Följ priset varje dag</b><span style="opacity:.85">Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.</span></div><a class="btn" href="/idag">Dagens elpris</a></div>
+<div class="src"><b>Källor</b><ul><li><a href="https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/" rel="noopener" target="_blank">Regeringen – Frågor och svar om högkostnadsskyddet för el</a></li><li><a href="https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/" rel="noopener" target="_blank">Regeringen – Högkostnadsskyddet aktiveras för elområde 4</a></li><li><a href="https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/" rel="noopener" target="_blank">Regeringen – Presentation 3 november 2026 om högkostnadsskyddets utformning</a></li><li><a href="https://hurbra.se/elstod-2026-hogkostnadsskydd/" rel="noopener" target="_blank">Hurbra.se – Elstöd 2026: vem får ersättning och när?</a></li><li><a href="https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/" rel="noopener" target="_blank">Regeringen – Frågor och svar om det tillfälliga el- och gasstödet</a></li></ul><p>Din Elvakt är en oberoende tjänst. Uppgifterna kontrolleras mot källorna ovan men kan ändras – kontrollera alltid villkoren hos ditt elbolag och elnätsbolag.</p></div>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+<script>{
+const TZ='Europe/Stockholm',Q=9e5,$=i=>document.getElementById(i);
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let area=st.get('ek_area')||'SE3';
+async function day(a,d){const k='hk_'+a+'_'+d,c=st.get(k);if(c)return c;const [y,m,dd]=d.split('-');
+ for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${dd}_${a}.json`,`/api/prices?area=${a}&date=${d}`]){try{const r=await fetch(u);if(r.ok){const j=await r.json();const v=j.map(p=>+p.SEK_per_kWh);if(d<ymd(Date.now()))st.set(k,v);return v}}catch(e){}}return null}
+async function run(){
+ document.querySelectorAll('#hkA button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
+ const now=new Date(),today=ymd(now),[y,m]=today.split('-'),days=[];for(let d=1;d<=+today.slice(8);d++)days.push(`${y}-${m}-${String(d).padStart(2,'0')}`);
+ $('hkStatus').textContent='Hämtar priser…';
+ const res=await Promise.all(days.map(d=>day(area,d)));const ok=res.filter(Boolean),all=ok.flat();
+ if(!all.length){$('hkStatus').textContent='Kunde inte hämta priser just nu. Försök igen om en stund.';return}
+ const avg=all.reduce((a,b)=>a+b,0)/all.length;
+ $('hkAvg').textContent=(avg).toFixed(2).replace('.',',')+' kr';
+ $('hkBar').style.width=Math.min(100,avg/2*100)+'%';$('hkBar').style.background=avg>1.5?'var(--hot)':'var(--cold)';
+ const mon=now.toLocaleDateString('sv-SE',{month:'long',timeZone:TZ});
+ $('hkStatus').innerHTML=`Snittspotpris i ${area} för ${mon} hittills (${ok.length} av ${new Date(+y,+m,0).getDate()} dagar). `+(avg>1.5?`<b style="color:var(--hot)">Över gränsen just nu.</b> Om det håller hela månaden kan högkostnadsskyddet aktiveras.`:`Under gränsen med ${Math.round((1.5-avg)*100)} öre just nu.`)+' Preliminärt – månaden är inte slut och det officiella snittet räknas av myndigheterna.';
+}
+document.getElementById('hkA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
+run();
+}</script>
+</body>
+</html>

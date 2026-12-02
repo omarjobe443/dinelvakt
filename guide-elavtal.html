@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvartspris, rörligt eller fast elavtal? – Din Elvakt</title>
+<meta name="description" content="Så väljer du elavtal: kvartspris (timpris), rörligt månadspris, fast pris och tillsvidareavtal jämförda på vanlig svenska.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kunnig vän, vanlig svenska, aldrig säljig
+   IDEA: en guide i fickformat – kort svar först, sen förklaringen
+   PICTURE: varje artikel har en egen bild av sin sak (stapel, tabell, mätare)
+   COLOUR and TYPE: samma som Din Elvakt: frostvit/nattsvart, is-turkos, rödorange; Archivo
+   LAYOUT: en läsbar kolumn, kort svar-ruta, CTA till verktygen, källor sist */
+
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cold)}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);margin:.2em 0 .3em}h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .4em}h3{font-size:20px;margin:1.4em 0 .3em;font-stretch:90%}
+p,li{max-width:68ch}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+.wide{max-width:1100px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:0}
+.meta{font-size:13.5px;color:var(--mute)}
+.short{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0}
+.short b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.short ul{margin:6px 0 0;padding-left:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:34px 0}
+.cta b{font-stretch:78%;font-size:22px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--cold);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 10px}.stack i{display:block;height:100%}
+.legend{display:grid;gap:6px;font-size:15px}.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}.legend i{width:14px;height:14px;border-radius:4px}
+.legend b{white-space:nowrap}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}.src li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+a.gcard{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px;color:var(--ink);text-decoration:none;min-height:190px}
+a.gcard:hover,a.gcard:focus-visible{border-color:var(--cold);outline:none}
+a.gcard h3{margin:0;font-size:22px}a.gcard span{color:var(--mute);font-size:15.5px}a.gcard em{margin-top:auto;font-style:normal;color:var(--cold);font-weight:700}
+a.gcard.big{background:var(--ink);color:var(--bg);border-color:var(--ink)}a.gcard.big span{color:inherit;opacity:.85}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);width:max-content}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{height:22px;border-radius:99px;background:var(--line);position:relative;overflow:visible;margin:16px 0 30px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--cold)}
+.meter s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--hot);text-decoration:none}
+.meter s::after{content:'1,50 kr';position:absolute;top:30px;left:-22px;font-size:12.5px;color:var(--hot);font-weight:700;white-space:nowrap}
+.bignum{font-stretch:75%;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}
+footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal">Kolla ditt avtal</a><a href="/guide" aria-current="page">Energiguide</a></nav>
+<main class="wrap">
+<div class="crumb"><a href="/guide">Energiguide</a> / Välja elavtal</div>
+<h1>Kvartspris, rörligt eller fast elavtal?</h1>
+<p class="lead">Det finns fyra sorters elavtal. Vilket som är billigast beror mest på en sak: när på dygnet du använder elen.</p>
+<p class="meta">Senast uppdaterad 1 december 2026</p>
+<div class="short"><b>Kort svar</b><ul><li><b>Kvartspris</b> (tidigare timpris) lönar sig om du kan flytta förbrukning till billiga timmar.</li><li><b>Rörligt månadspris</b> är enklast – du betalar månadens snitt.</li><li><b>Fast pris</b> ger trygghet men brukar kosta mer över tid.</li><li><b>Tillsvidareavtal</b> får du om du aldrig valt – byt bort det.</li></ul></div>
+
+<h2>De fyra avtalen</h2>
+<div class="scroll"><table>
+<tr><th>Avtal</th><th>Så funkar det</th><th>Passar dig som</th><th>Se upp för</th></tr>
+<tr><td><b>Kvartspris</b><br><span class="tag">förr timpris</span></td><td>Du betalar elbörsens pris för varje kvart, plus påslag.</td><td>Kan styra tvätt, disk, elbil och värme till natt och mitt på dagen.</td><td>Dyra kvällstoppar om du använder mycket el kl 17–20.</td></tr>
+<tr><td><b>Rörligt månadspris</b></td><td>Du betalar månadens snittpris, plus påslag.</td><td>Vill ha det enkelt och inte tänka på klockan.</td><td>Du tjänar inget på att använda el när den är billig.</td></tr>
+<tr><td><b>Fast pris</b></td><td>Samma pris under hela avtalstiden, ofta 1–3 år.</td><td>Vill veta exakt vad elen kostar, till exempel med snäv budget.</td><td>Avgift om du bryter i förtid. Ofta dyrare än rörligt i längden.</td></tr>
+<tr><td><b>Tillsvidare&shy;avtal</b><br><span class="tag">anvisat avtal</span></td><td>Det du automatiskt får om du inte valt själv.</td><td>Ingen.</td><td>Brukar vara bland de dyraste avtalen på marknaden.</td></tr>
+</table></div>
+
+<h2>Vad hände med timpriset?</h2>
+<p>Den 1 oktober 2025 gick elmarknaden över från timpriser till kvartspriser. Elpriset sätts nu för varje kvart i stället för varje timme, och de flesta timprisavtal blev automatiskt kvartsprisavtal. I praktiken fungerar det likadant: priset följer klockan, bara i finare steg. På <a href="/idag">Dagens elpris</a> ser du alla kvartar.</p>
+
+<h2>Så väljer du – tre frågor</h2>
+<h3>1. Kan du flytta en del av förbrukningen?</h3>
+<p>Har du elbil, varmvattenberedare, tvättmaskin eller värmepump som går att schemalägga är kvartspris ofta billigast. Ju mer du kan flytta, desto mer sparar du.</p>
+<h3>2. Använder du mest el på kvällen?</h3>
+<p>Är du borta på dagen och lagar mat, tvättar och duschar mellan 17 och 20 – precis när elen är dyrast – kan rörligt månadspris bli billigare än kvartspris. Ett månadspris jämnar ut topparna.</p>
+<h3>3. Hur mycket osäkerhet klarar du?</h3>
+<p>Ett fast pris skyddar mot chocker men du betalar för tryggheten. Jämför det fasta priset med vad du faktiskt har betalat det senaste året innan du binder dig.</p>
+
+<h2>Fyra saker att kolla innan du byter</h2>
+<ul>
+<li><b>Påslag och månadsavgift</b> – jämför totalen för din förbrukning, inte bara påslaget.</li>
+<li><b>Bindningstid och uppsägningstid</b> – rörliga avtal brukar gå att säga upp med en månad.</li>
+<li><b>Brytavgift</b> om du har fast pris i dag.</li>
+<li><b>Tilläggstjänster</b> som du inte behöver men betalar för.</li>
+</ul>
+<p>Själva bytet är enkelt: du tecknar avtal med det nya bolaget, och de sköter uppsägningen av det gamla. Elen bryts aldrig. Du behöver ditt anläggnings-ID, som står på fakturan.</p>
+
+<div class="cta"><div><b>Vilket avtal är billigast för dig?</b><span style="opacity:.85">Ladda upp din förbrukning eller svara på tre frågor – vi räknar på riktiga priser.</span></div><a class="btn" href="/avtal">Jämför avtal</a></div>
+<div class="src"><b>Källor</b><ul><li><a href="https://www.svt.se/nyheter/lokalt/smaland/tre-fragor-om-kvartspris-i-staller-for-timpris-pa-el" rel="noopener" target="_blank">SVT – Tre frågor om kvartspris i stället för timpris</a></li><li><a href="https://www.tv4.se/artikel/tt-250930-elpris1-ea087753/premiar-for-ny-elhandel-har-ar-dyraste-kvarten" rel="noopener" target="_blank">TV4 – Premiär för ny elhandel med kvartspriser</a></li><li><a href="https://www.energimarknadsbyran.se/" rel="noopener" target="_blank">Energimarknadsbyrån (Konsumenternas) – oberoende råd om elavtal</a></li></ul><p>Din Elvakt är en oberoende tjänst. Uppgifterna kontrolleras mot källorna ovan men kan ändras – kontrollera alltid villkoren hos ditt elbolag och elnätsbolag.</p></div>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+
+</body>
+</html>

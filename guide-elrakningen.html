@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Så läser du din elräkning – Din Elvakt</title>
+<meta name="description" content="Elräkningen förklarad rad för rad: elhandel, elnät, energiskatt och moms. Se vart varje krona går – och vilka delar du själv kan påverka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kunnig vän, vanlig svenska, aldrig säljig
+   IDEA: en guide i fickformat – kort svar först, sen förklaringen
+   PICTURE: varje artikel har en egen bild av sin sak (stapel, tabell, mätare)
+   COLOUR and TYPE: samma som Din Elvakt: frostvit/nattsvart, is-turkos, rödorange; Archivo
+   LAYOUT: en läsbar kolumn, kort svar-ruta, CTA till verktygen, källor sist */
+
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cold)}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);margin:.2em 0 .3em}h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .4em}h3{font-size:20px;margin:1.4em 0 .3em;font-stretch:90%}
+p,li{max-width:68ch}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+.wide{max-width:1100px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:0}
+.meta{font-size:13.5px;color:var(--mute)}
+.short{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0}
+.short b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.short ul{margin:6px 0 0;padding-left:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:34px 0}
+.cta b{font-stretch:78%;font-size:22px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--cold);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 10px}.stack i{display:block;height:100%}
+.legend{display:grid;gap:6px;font-size:15px}.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}.legend i{width:14px;height:14px;border-radius:4px}
+.legend b{white-space:nowrap}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}.src li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+a.gcard{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px;color:var(--ink);text-decoration:none;min-height:190px}
+a.gcard:hover,a.gcard:focus-visible{border-color:var(--cold);outline:none}
+a.gcard h3{margin:0;font-size:22px}a.gcard span{color:var(--mute);font-size:15.5px}a.gcard em{margin-top:auto;font-style:normal;color:var(--cold);font-weight:700}
+a.gcard.big{background:var(--ink);color:var(--bg);border-color:var(--ink)}a.gcard.big span{color:inherit;opacity:.85}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);width:max-content}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{height:22px;border-radius:99px;background:var(--line);position:relative;overflow:visible;margin:16px 0 30px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--cold)}
+.meter s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--hot);text-decoration:none}
+.meter s::after{content:'1,50 kr';position:absolute;top:30px;left:-22px;font-size:12.5px;color:var(--hot);font-weight:700;white-space:nowrap}
+.bignum{font-stretch:75%;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}
+footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Din Elvakt</a><a href="/idag">Dagens elpris</a><a href="/avtal">Kolla ditt avtal</a><a href="/guide" aria-current="page">Energiguide</a></nav>
+<main class="wrap">
+<div class="crumb"><a href="/guide">Energiguide</a> / Elräkningen</div>
+<h1>Så läser du din elräkning</h1>
+<p class="lead">Två fakturor, tio rader och en massa förkortningar. Här är vad allt betyder – och vilka delar du faktiskt kan påverka.</p>
+<p class="meta">Senast uppdaterad 1 december 2026</p>
+<div class="short"><b>Kort svar</b><ul><li>Du betalar två företag: <b>elhandelsbolaget</b> för själva elen och <b>elnätsbolaget</b> för att elen kommer fram till dig.</li><li>Elhandelsbolaget kan du byta när du vill. Elnätsbolaget beror på var du bor.</li><li>Energiskatt och moms är en stor del av totalen – i vårt exempel ungefär var tredje krona.</li></ul></div>
+
+<h2>Varför får jag två fakturor?</h2>
+<p>Sedan elmarknaden avreglerades är det två olika företag som tar betalt för din el. <b>Elhandelsbolaget</b> köper el på elbörsen och säljer den till dig. <b>Elnätsbolaget</b> äger ledningarna fram till din mätare och har monopol i sitt område. Vissa bolag samlar allt på en faktura, men det är fortfarande två avtal.</p>
+
+<h2>Vart går pengarna? Ett räkneexempel</h2>
+<p>En villa med värmepump som använder 1 600 kWh en vintermånad, med ett snittpris på elbörsen på 1,40 kr/kWh och rörligt avtal. Nätavgifterna är ett påhittat men typiskt exempel – ditt nätbolag har egna priser.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b>Elkostnad för månaden</b><span class="bignum" style="font-size:40px">4 789 kr</span></div>
+<div class="stack" role="img" aria-label="Fördelning av elkostnaden"><i style="width:46.8%;background:#17a2c6" title="Spotpris (själva elen)"></i><i style="width:2.0%;background:#7c5cff" title="Elbolagets påslag, 6 öre/kWh"></i><i style="width:0.8%;background:#a78bfa" title="Elbolagets månadsavgift"></i><i style="width:10.0%;background:#8a9aa3" title="Överföringsavgift, 30 öre/kWh"></i><i style="width:8.4%;background:#b5c1c8" title="Fast nätavgift (abonnemang)"></i><i style="width:12.0%;background:#c9a227" title="Energiskatt, 36 öre/kWh"></i><i style="width:20.0%;background:#ff4f1f" title="Moms 25 % på allt ovan"></i></div>
+<div class="legend"><div><i style="background:#17a2c6"></i><span>Spotpris (själva elen) <span style="color:var(--mute)">· Elhandel</span></span><b>2 240 kr</b></div><div><i style="background:#7c5cff"></i><span>Elbolagets påslag, 6 öre/kWh <span style="color:var(--mute)">· Elhandel</span></span><b>96 kr</b></div><div><i style="background:#a78bfa"></i><span>Elbolagets månadsavgift <span style="color:var(--mute)">· Elhandel</span></span><b>39 kr</b></div><div><i style="background:#8a9aa3"></i><span>Överföringsavgift, 30 öre/kWh <span style="color:var(--mute)">· Elnät</span></span><b>480 kr</b></div><div><i style="background:#b5c1c8"></i><span>Fast nätavgift (abonnemang) <span style="color:var(--mute)">· Elnät</span></span><b>400 kr</b></div><div><i style="background:#c9a227"></i><span>Energiskatt, 36 öre/kWh <span style="color:var(--mute)">· Staten</span></span><b>576 kr</b></div><div><i style="background:#ff4f1f"></i><span>Moms 25 % på allt ovan <span style="color:var(--mute)">· Staten</span></span><b>958 kr</b></div></div>
+<p class="meta" style="margin:12px 0 0">Räkneexempel. Statens del (energiskatt + moms) blir 1 534 kr, ungefär 32 % av totalen.</p>
+</div>
+
+<h2>Fakturan från elhandelsbolaget</h2>
+<h3>Elpris eller spotpris</h3>
+<p>Priset på själva elen, i öre per kWh. Har du rörligt avtal följer det elbörsen Nord Pool; har du fast pris står det pris du avtalat. Det här är den enda delen som rör sig kraftigt med kyla, vind och vattennivåer.</p>
+<h3>Påslag</h3>
+<p>Elbolagets egen avgift ovanpå spotpriset, oftast några öre per kWh. Här skiljer sig bolagen åt – och här sparar du på att byta.</p>
+<h3>Månadsavgift eller fast avgift</h3>
+<p>En fast summa per månad oavsett hur mycket el du använder. För en lägenhet med låg förbrukning kan den betyda mer än påslaget.</p>
+<h3>Elcertifikat och ursprungsgarantier</h3>
+<p>Små avgifter kopplade till förnybar el. Elcertifikatet motsvarar normalt högst ungefär en halv öre per kWh. Ibland ingår de i påslaget.</p>
+
+<h2>Fakturan från elnätsbolaget</h2>
+<h3>Fast nätavgift (abonnemang)</h3>
+<p>Beror på hur stor huvudsäkring du har, till exempel 16, 20 eller 25 ampere. Större säkring kostar mer. Har du onödigt stor säkring kan du sänka den – prata med en elektriker först.</p>
+<h3>Överföringsavgift (rörlig nätavgift)</h3>
+<p>Ett pris per kWh för att elen transporteras till dig. Hos vissa nätbolag varierar den med tid på dygnet eller året.</p>
+<h3>Effektavgift</h3>
+<p>Finns bara hos vissa nätbolag. Den baseras på dina högsta förbrukningstoppar, inte på hur mycket el du använder totalt. <a href="/guide-effektavgift">Läs vår guide om effektavgift</a>.</p>
+<h3>Energiskatt</h3>
+<p>Skatten till staten är 36,0 öre per kWh under 2026, eller 45 öre med moms. Den tas ut via elnätsfakturan. I vissa kommuner i norra Sverige är den 9,6 öre lägre.</p>
+<h3>Moms</h3>
+<p>25 % läggs på allt – även på energiskatten.</p>
+
+<h2>Bra att hitta på fakturan</h2>
+<div class="scroll"><table>
+<tr><th>Det här</th><th>Står ofta som</th><th>Behövs när du</th></tr>
+<tr><td>Elområde</td><td>SE1, SE2, SE3 eller SE4</td><td>Jämför priser och avtal</td></tr>
+<tr><td>Anläggnings-ID</td><td>18 siffror, börjar ofta med 735999</td><td>Byter elhandelsbolag</td></tr>
+<tr><td>Förbrukning</td><td>kWh för perioden</td><td>Räknar ut vad du kan spara</td></tr>
+<tr><td>Avtalstyp</td><td>Kvartspris, rörligt, fast eller tillsvidare</td><td>Kollar om du har rätt avtal</td></tr>
+</table></div>
+
+<div class="cta"><div><b>Se vad just du betalar</b><span style="opacity:.85">Svara på tre frågor och få din elräkning uppdelad på samma sätt.</span></div><a class="btn" href="/avtal">Kolla mitt avtal</a></div>
+<div class="src"><b>Källor</b><ul><li><a href="https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/energiskatter/skattpael" rel="noopener" target="_blank">Skatteverket – Skatt på el (skattesats 2026)</a></li><li><a href="https://www.energiforetagen.se/49e6bf/globalassets/energiforetagen/energifakta/el/kundens-elkostnader_a4_2026.pdf" rel="noopener" target="_blank">Energiföretagen – Kundens elkostnader 2026</a></li><li><a href="https://www.ekonomifakta.se/Fakta/elfakta/Styrmedel/Konsumtionsskatter-pa-el/" rel="noopener" target="_blank">Ekonomifakta – Konsumtionsskatter på el</a></li></ul><p>Din Elvakt är en oberoende tjänst. Uppgifterna kontrolleras mot källorna ovan men kan ändras – kontrollera alltid villkoren hos ditt elbolag och elnätsbolag.</p></div>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+
+</body>
+</html>
