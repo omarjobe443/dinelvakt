@@ -1,0 +1,330 @@
+# Genererar Energiguiden för Din Elvakt (statiska sidor, samma stil som övriga sajten)
+import json, re, os
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+UPD = '1 december 2026'
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cold)}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);margin:.2em 0 .3em}h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .4em}h3{font-size:20px;margin:1.4em 0 .3em;font-stretch:90%}
+p,li{max-width:68ch}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+.wide{max-width:1100px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:0}
+.meta{font-size:13.5px;color:var(--mute)}
+.short{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0}
+.short b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.short ul{margin:6px 0 0;padding-left:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:34px 0}
+.cta b{font-stretch:78%;font-size:22px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--cold);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.stack{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 10px}.stack i{display:block;height:100%}
+.legend{display:grid;gap:6px;font-size:15px}.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}.legend i{width:14px;height:14px;border-radius:4px}
+.legend b{white-space:nowrap}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}.src li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+a.gcard{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px;color:var(--ink);text-decoration:none;min-height:190px}
+a.gcard:hover,a.gcard:focus-visible{border-color:var(--cold);outline:none}
+a.gcard h3{margin:0;font-size:22px}a.gcard span{color:var(--mute);font-size:15.5px}a.gcard em{margin-top:auto;font-style:normal;color:var(--cold);font-weight:700}
+a.gcard.big{background:var(--ink);color:var(--bg);border-color:var(--ink)}a.gcard.big span{color:inherit;opacity:.85}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);width:max-content}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{height:22px;border-radius:99px;background:var(--line);position:relative;overflow:visible;margin:16px 0 30px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--cold)}
+.meter s{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--hot);text-decoration:none}
+.meter s::after{content:'1,50 kr';position:absolute;top:30px;left:-22px;font-size:12.5px;color:var(--hot);font-weight:700;white-space:nowrap}
+.bignum{font-stretch:75%;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}
+footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+"""
+
+NAV_ITEMS = [('/idag', 'Dagens elpris'), ('/avtal', 'Kolla ditt avtal'), ('/nyheter', 'Elprisnytt'), ('/guide', 'Energiguide')]
+def nav(cur):
+    s = '<nav class="top"><a class="brand" href="/">Din Elvakt</a>'
+    for h, t in NAV_ITEMS:
+        s += '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t)
+    return s + '</nav>'
+FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
+
+def page(slug, title, desc, body, script=''):
+    return f"""<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} – Din Elvakt</title>
+<meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kunnig vän, vanlig svenska, aldrig säljig
+   IDEA: en guide i fickformat – kort svar först, sen förklaringen
+   PICTURE: varje artikel har en egen bild av sin sak (stapel, tabell, mätare)
+   COLOUR and TYPE: samma som Din Elvakt: frostvit/nattsvart, is-turkos, rödorange; Archivo
+   LAYOUT: en läsbar kolumn, kort svar-ruta, CTA till verktygen, källor sist */
+{CSS}
+</style>
+</head>
+<body>
+{nav('/guide')}
+{body}
+{FOOT}
+{('<script>{' + script + '}</script>') if script else ''}
+</body>
+</html>"""
+
+def article(slug, title, desc, crumb, lead, short, content, cta, sources):
+    src = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in sources)
+    body = f"""<main class="wrap">
+<div class="crumb"><a href="/guide">Energiguide</a> / {crumb}</div>
+<h1>{title}</h1>
+<p class="lead">{lead}</p>
+<p class="meta">Senast uppdaterad {UPD}</p>
+<div class="short"><b>Kort svar</b>{short}</div>
+{content}
+<div class="cta"><div><b>{cta[0]}</b><span style="opacity:.85">{cta[1]}</span></div><a class="btn" href="{cta[2]}">{cta[3]}</a></div>
+<div class="src"><b>Källor</b><ul>{src}</ul><p>Din Elvakt är en oberoende tjänst. Uppgifterna kontrolleras mot källorna ovan men kan ändras – kontrollera alltid villkoren hos ditt elbolag och elnätsbolag.</p></div>
+</main>"""
+    return body
+
+pages = {}
+
+# ---------- 1. Elräkningen ----------
+ex = [('Spotpris (själva elen)', 1600*1.40, '#17a2c6', 'Elhandel'),
+      ('Elbolagets påslag, 6 öre/kWh', 1600*0.06, '#7c5cff', 'Elhandel'),
+      ('Elbolagets månadsavgift', 39, '#a78bfa', 'Elhandel'),
+      ('Överföringsavgift, 30 öre/kWh', 1600*0.30, '#8a9aa3', 'Elnät'),
+      ('Fast nätavgift (abonnemang)', 400, '#b5c1c8', 'Elnät'),
+      ('Energiskatt, 36 öre/kWh', 1600*0.36, '#c9a227', 'Staten')]
+exmoms = sum(x[1] for x in ex)*0.25
+ex.append(('Moms 25 % på allt ovan', exmoms, '#ff4f1f', 'Staten'))
+extot = sum(x[1] for x in ex)
+kr = lambda v: f"{round(v):,}".replace(',', ' ') + ' kr'
+stack = ''.join(f'<i style="width:{x[1]/extot*100:.1f}%;background:{x[2]}" title="{x[0]}"></i>' for x in ex)
+legend = ''.join(f'<div><i style="background:{x[2]}"></i><span>{x[0]} <span style="color:var(--mute)">· {x[3]}</span></span><b>{kr(x[1])}</b></div>' for x in ex)
+staten = ex[5][1]+ex[6][1]
+pages['guide-elrakningen'] = page('guide-elrakningen', 'Så läser du din elräkning', 'Elräkningen förklarad rad för rad: elhandel, elnät, energiskatt och moms. Se vart varje krona går – och vilka delar du själv kan påverka.', article(
+ 'guide-elrakningen', 'Så läser du din elräkning', '', 'Elräkningen',
+ 'Två fakturor, tio rader och en massa förkortningar. Här är vad allt betyder – och vilka delar du faktiskt kan påverka.',
+ '<ul><li>Du betalar två företag: <b>elhandelsbolaget</b> för själva elen och <b>elnätsbolaget</b> för att elen kommer fram till dig.</li><li>Elhandelsbolaget kan du byta när du vill. Elnätsbolaget beror på var du bor.</li><li>Energiskatt och moms är en stor del av totalen – i vårt exempel ungefär var tredje krona.</li></ul>',
+ f"""
+<h2>Varför får jag två fakturor?</h2>
+<p>Sedan elmarknaden avreglerades är det två olika företag som tar betalt för din el. <b>Elhandelsbolaget</b> köper el på elbörsen och säljer den till dig. <b>Elnätsbolaget</b> äger ledningarna fram till din mätare och har monopol i sitt område. Vissa bolag samlar allt på en faktura, men det är fortfarande två avtal.</p>
+
+<h2>Vart går pengarna? Ett räkneexempel</h2>
+<p>En villa med värmepump som använder 1 600 kWh en vintermånad, med ett snittpris på elbörsen på 1,40 kr/kWh och rörligt avtal. Nätavgifterna är ett påhittat men typiskt exempel – ditt nätbolag har egna priser.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b>Elkostnad för månaden</b><span class="bignum" style="font-size:40px">{kr(extot)}</span></div>
+<div class="stack" role="img" aria-label="Fördelning av elkostnaden">{stack}</div>
+<div class="legend">{legend}</div>
+<p class="meta" style="margin:12px 0 0">Räkneexempel. Statens del (energiskatt + moms) blir {kr(staten)}, ungefär {round(staten/extot*100)} % av totalen.</p>
+</div>
+
+<h2>Fakturan från elhandelsbolaget</h2>
+<h3>Elpris eller spotpris</h3>
+<p>Priset på själva elen, i öre per kWh. Har du rörligt avtal följer det elbörsen Nord Pool; har du fast pris står det pris du avtalat. Det här är den enda delen som rör sig kraftigt med kyla, vind och vattennivåer.</p>
+<h3>Påslag</h3>
+<p>Elbolagets egen avgift ovanpå spotpriset, oftast några öre per kWh. Här skiljer sig bolagen åt – och här sparar du på att byta.</p>
+<h3>Månadsavgift eller fast avgift</h3>
+<p>En fast summa per månad oavsett hur mycket el du använder. För en lägenhet med låg förbrukning kan den betyda mer än påslaget.</p>
+<h3>Elcertifikat och ursprungsgarantier</h3>
+<p>Små avgifter kopplade till förnybar el. Elcertifikatet motsvarar normalt högst ungefär en halv öre per kWh. Ibland ingår de i påslaget.</p>
+
+<h2>Fakturan från elnätsbolaget</h2>
+<h3>Fast nätavgift (abonnemang)</h3>
+<p>Beror på hur stor huvudsäkring du har, till exempel 16, 20 eller 25 ampere. Större säkring kostar mer. Har du onödigt stor säkring kan du sänka den – prata med en elektriker först.</p>
+<h3>Överföringsavgift (rörlig nätavgift)</h3>
+<p>Ett pris per kWh för att elen transporteras till dig. Hos vissa nätbolag varierar den med tid på dygnet eller året.</p>
+<h3>Effektavgift</h3>
+<p>Finns bara hos vissa nätbolag. Den baseras på dina högsta förbrukningstoppar, inte på hur mycket el du använder totalt. <a href="/guide-effektavgift">Läs vår guide om effektavgift</a>.</p>
+<h3>Energiskatt</h3>
+<p>Skatten till staten är 36,0 öre per kWh under 2026, eller 45 öre med moms. Den tas ut via elnätsfakturan. I vissa kommuner i norra Sverige är den 9,6 öre lägre.</p>
+<h3>Moms</h3>
+<p>25 % läggs på allt – även på energiskatten.</p>
+
+<h2>Bra att hitta på fakturan</h2>
+<div class="scroll"><table>
+<tr><th>Det här</th><th>Står ofta som</th><th>Behövs när du</th></tr>
+<tr><td>Elområde</td><td>SE1, SE2, SE3 eller SE4</td><td>Jämför priser och avtal</td></tr>
+<tr><td>Anläggnings-ID</td><td>18 siffror, börjar ofta med 735999</td><td>Byter elhandelsbolag</td></tr>
+<tr><td>Förbrukning</td><td>kWh för perioden</td><td>Räknar ut vad du kan spara</td></tr>
+<tr><td>Avtalstyp</td><td>Kvartspris, rörligt, fast eller tillsvidare</td><td>Kollar om du har rätt avtal</td></tr>
+</table></div>
+""",
+ ('Se vad just du betalar', 'Svara på tre frågor och få din elräkning uppdelad på samma sätt.', '/avtal', 'Kolla mitt avtal'),
+ [('Skatteverket – Skatt på el (skattesats 2026)', 'https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/energiskatter/skattpael'),
+  ('Energiföretagen – Kundens elkostnader 2026', 'https://www.energiforetagen.se/49e6bf/globalassets/energiforetagen/energifakta/el/kundens-elkostnader_a4_2026.pdf'),
+  ('Ekonomifakta – Konsumtionsskatter på el', 'https://www.ekonomifakta.se/Fakta/elfakta/Styrmedel/Konsumtionsskatter-pa-el/')]))
+
+# ---------- 2. Avtalstyper ----------
+pages['guide-elavtal'] = page('guide-elavtal', 'Kvartspris, rörligt eller fast elavtal?', 'Så väljer du elavtal: kvartspris (timpris), rörligt månadspris, fast pris och tillsvidareavtal jämförda på vanlig svenska.', article(
+ 'guide-elavtal', 'Kvartspris, rörligt eller fast elavtal?', '', 'Välja elavtal',
+ 'Det finns fyra sorters elavtal. Vilket som är billigast beror mest på en sak: när på dygnet du använder elen.',
+ '<ul><li><b>Kvartspris</b> (tidigare timpris) lönar sig om du kan flytta förbrukning till billiga timmar.</li><li><b>Rörligt månadspris</b> är enklast – du betalar månadens snitt.</li><li><b>Fast pris</b> ger trygghet men brukar kosta mer över tid.</li><li><b>Tillsvidareavtal</b> får du om du aldrig valt – byt bort det.</li></ul>',
+ """
+<h2>De fyra avtalen</h2>
+<div class="scroll"><table>
+<tr><th>Avtal</th><th>Så funkar det</th><th>Passar dig som</th><th>Se upp för</th></tr>
+<tr><td><b>Kvartspris</b><br><span class="tag">förr timpris</span></td><td>Du betalar elbörsens pris för varje kvart, plus påslag.</td><td>Kan styra tvätt, disk, elbil och värme till natt och mitt på dagen.</td><td>Dyra kvällstoppar om du använder mycket el kl 17–20.</td></tr>
+<tr><td><b>Rörligt månadspris</b></td><td>Du betalar månadens snittpris, plus påslag.</td><td>Vill ha det enkelt och inte tänka på klockan.</td><td>Du tjänar inget på att använda el när den är billig.</td></tr>
+<tr><td><b>Fast pris</b></td><td>Samma pris under hela avtalstiden, ofta 1–3 år.</td><td>Vill veta exakt vad elen kostar, till exempel med snäv budget.</td><td>Avgift om du bryter i förtid. Ofta dyrare än rörligt i längden.</td></tr>
+<tr><td><b>Tillsvidare&shy;avtal</b><br><span class="tag">anvisat avtal</span></td><td>Det du automatiskt får om du inte valt själv.</td><td>Ingen.</td><td>Brukar vara bland de dyraste avtalen på marknaden.</td></tr>
+</table></div>
+
+<h2>Vad hände med timpriset?</h2>
+<p>Den 1 oktober 2025 gick elmarknaden över från timpriser till kvartspriser. Elpriset sätts nu för varje kvart i stället för varje timme, och de flesta timprisavtal blev automatiskt kvartsprisavtal. I praktiken fungerar det likadant: priset följer klockan, bara i finare steg. På <a href="/idag">Dagens elpris</a> ser du alla kvartar.</p>
+
+<h2>Så väljer du – tre frågor</h2>
+<h3>1. Kan du flytta en del av förbrukningen?</h3>
+<p>Har du elbil, varmvattenberedare, tvättmaskin eller värmepump som går att schemalägga är kvartspris ofta billigast. Ju mer du kan flytta, desto mer sparar du.</p>
+<h3>2. Använder du mest el på kvällen?</h3>
+<p>Är du borta på dagen och lagar mat, tvättar och duschar mellan 17 och 20 – precis när elen är dyrast – kan rörligt månadspris bli billigare än kvartspris. Ett månadspris jämnar ut topparna.</p>
+<h3>3. Hur mycket osäkerhet klarar du?</h3>
+<p>Ett fast pris skyddar mot chocker men du betalar för tryggheten. Jämför det fasta priset med vad du faktiskt har betalat det senaste året innan du binder dig.</p>
+
+<h2>Fyra saker att kolla innan du byter</h2>
+<ul>
+<li><b>Påslag och månadsavgift</b> – jämför totalen för din förbrukning, inte bara påslaget.</li>
+<li><b>Bindningstid och uppsägningstid</b> – rörliga avtal brukar gå att säga upp med en månad.</li>
+<li><b>Brytavgift</b> om du har fast pris i dag.</li>
+<li><b>Tilläggstjänster</b> som du inte behöver men betalar för.</li>
+</ul>
+<p>Själva bytet är enkelt: du tecknar avtal med det nya bolaget, och de sköter uppsägningen av det gamla. Elen bryts aldrig. Du behöver ditt anläggnings-ID, som står på fakturan.</p>
+""",
+ ('Vilket avtal är billigast för dig?', 'Ladda upp din förbrukning eller svara på tre frågor – vi räknar på riktiga priser.', '/avtal', 'Jämför avtal'),
+ [('SVT – Tre frågor om kvartspris i stället för timpris', 'https://www.svt.se/nyheter/lokalt/smaland/tre-fragor-om-kvartspris-i-staller-for-timpris-pa-el'),
+  ('TV4 – Premiär för ny elhandel med kvartspriser', 'https://www.tv4.se/artikel/tt-250930-elpris1-ea087753/premiar-for-ny-elhandel-har-ar-dyraste-kvarten'),
+  ('Energimarknadsbyrån (Konsumenternas) – oberoende råd om elavtal', 'https://www.energimarknadsbyran.se/')]))
+
+# ---------- 3. Effektavgift ----------
+pages['guide-effektavgift'] = page('guide-effektavgift', 'Effektavgift – vad gäller nu?', 'Effektavgiften förklarad: vad den är, vilka elnätsbolag som har den hösten 2026 och hur du håller nere dina effekttoppar.', article(
+ 'guide-effektavgift', 'Effektavgift – vad gäller nu?', '', 'Effektavgift',
+ 'Kravet på effektavgift slopades 2026, och flera stora nätbolag har pausat eller tagit bort den. Men alla har inte gjort det. Så här vet du vad som gäller för dig.',
+ '<ul><li>Effektavgift betalar du för dina <b>högsta förbrukningstoppar</b>, inte för hur mycket el du använder.</li><li>Regeringen stoppade kravet i mars 2026. Ellevio tog bort avgiften för vanliga hushåll 1 juni 2026, och E.ON och Vattenfall har pausat införandet.</li><li>Vissa nätbolag har den kvar. Kolla din elnätsfaktura eller ditt nätbolags prislista.</li></ul>',
+ """
+<h2>Vad är effektavgift?</h2>
+<p>Effekt är hur mycket el du drar <i>samtidigt</i>, mätt i kilowatt (kW). Kör du ugn, tvättmaskin, torktumlare och elbilsladdning på en gång blir effekten hög, även om det bara är en kort stund. Med effektavgift räknar nätbolaget fram dina högsta toppar under månaden – ofta ett snitt av några av de högsta timmarna – och tar betalt per kW.</p>
+<p>Tanken är att elnätet ska räcka längre om alla sprider ut sin användning, i stället för att nätbolagen bygger ut för de värsta topparna.</p>
+
+<h2>Vad har hänt under 2026?</h2>
+<p>Energimarknadsinspektionen (Ei) beslutade 2022 att alla elnätsbolag skulle ha infört en prismodell med effektavgift senast den 1 januari 2027. I mars 2026 beslutade regeringen att stoppa kravet och gav Ei i uppdrag att upphäva föreskrifterna och ta fram förslag på en ny modell till den 12 april 2027.</p>
+
+<h2>Så ser det ut hos de största nätbolagen</h2>
+<div class="scroll"><table>
+<tr><th>Elnätsbolag</th><th>Effektavgift för vanliga hushåll, hösten 2026</th></tr>
+<tr><td>Ellevio</td><td>Nej – togs bort 1 juni 2026 för säkringskunder 16–63 A</td></tr>
+<tr><td>E.ON Energidistribution</td><td>Nej – planerat införande pausat</td></tr>
+<tr><td>Vattenfall Eldistribution</td><td>Bred utrullning pausad, en mindre kundgrupp har den kvar</td></tr>
+<tr><td>Göteborg Energi</td><td>Ja – villa- och radhuskunder</td></tr>
+</table></div>
+<p class="meta">Sammanställt från nyhetsrapportering. Det finns omkring 170 nätbolag och reglerna ändras – kontrollera alltid ditt eget nätbolags prislista.</p>
+
+<h2>Så håller du nere topparna</h2>
+<p>Även utan effektavgift lönar det sig att sprida ut förbrukningen, eftersom kvällstopparna också är när elpriset är högst.</p>
+<ul>
+<li><b>Kör inte allt samtidigt</b> – starta disken när ugnen är klar, tvätta när laddningen är färdig.</li>
+<li><b>Schemalägg elbilen</b> till natten och sätt gärna en lägre laddström.</li>
+<li><b>Lastbalansering</b> i laddboxen sänker laddningen automatiskt när huset drar mycket.</li>
+<li><b>Varmvattenberedaren</b> kan ofta styras med en timer så att den värmer på natten.</li>
+<li><b>Förvärm huset</b> lite i billiga timmar och sänk något under kl 17–20.</li>
+</ul>
+""",
+ ('Se när elen är billig i dag', 'Dagens elpris visar billigaste timmarna och påminner dig.', '/idag', 'Dagens elpris'),
+ [('Hurbra.se – Effektavgift på el 2026, har ditt elnätsbolag kvar avgiften?', 'https://hurbra.se/effektavgift-2026/'),
+  ('TV4 – Eljätten slopar kritiserad effektavgift', 'https://www.tv4.se/artikel/2IArqzo25JZIqGQBiEzvMc/eljaetten-slopar-kritiserad-effektavgift'),
+  ('SVT – Dags för effektavgift igen? Så gör Dalaföretagen', 'https://www.svt.se/nyheter/lokalt/dalarna/dags-for-effektavgift-igen-sa-gor-dalaforetagen'),
+  ('SVT – Ebba Busch om effektavgifterna', 'https://www.svt.se/nyheter/inrikes/ebba-busch-om-effektavgifterna-ta-bort-dem')]))
+
+# ---------- 4. Högkostnadsskydd (med live-mätare) ----------
+HK_SCRIPT = r"""
+const TZ='Europe/Stockholm',Q=9e5,$=i=>document.getElementById(i);
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let area=st.get('ek_area')||'SE3';
+async function day(a,d){const k='hk_'+a+'_'+d,c=st.get(k);if(c)return c;const [y,m,dd]=d.split('-');
+ for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${dd}_${a}.json`,`/api/prices?area=${a}&date=${d}`]){try{const r=await fetch(u);if(r.ok){const j=await r.json();const v=j.map(p=>+p.SEK_per_kWh);if(d<ymd(Date.now()))st.set(k,v);return v}}catch(e){}}return null}
+async function run(){
+ document.querySelectorAll('#hkA button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
+ const now=new Date(),today=ymd(now),[y,m]=today.split('-'),days=[];for(let d=1;d<=+today.slice(8);d++)days.push(`${y}-${m}-${String(d).padStart(2,'0')}`);
+ $('hkStatus').textContent='Hämtar priser…';
+ const res=await Promise.all(days.map(d=>day(area,d)));const ok=res.filter(Boolean),all=ok.flat();
+ if(!all.length){$('hkStatus').textContent='Kunde inte hämta priser just nu. Försök igen om en stund.';return}
+ const avg=all.reduce((a,b)=>a+b,0)/all.length;
+ $('hkAvg').textContent=(avg).toFixed(2).replace('.',',')+' kr';
+ $('hkBar').style.width=Math.min(100,avg/2*100)+'%';$('hkBar').style.background=avg>1.5?'var(--hot)':'var(--cold)';
+ const mon=now.toLocaleDateString('sv-SE',{month:'long',timeZone:TZ});
+ $('hkStatus').innerHTML=`Snittspotpris i ${area} för ${mon} hittills (${ok.length} av ${new Date(+y,+m,0).getDate()} dagar). `+(avg>1.5?`<b style="color:var(--hot)">Över gränsen just nu.</b> Om det håller hela månaden kan högkostnadsskyddet aktiveras.`:`Under gränsen med ${Math.round((1.5-avg)*100)} öre just nu.`)+' Preliminärt – månaden är inte slut och det officiella snittet räknas av myndigheterna.';
+}
+document.getElementById('hkA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
+run();
+"""
+pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
+ 'guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', '', 'Högkostnadsskydd',
+ 'Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.',
+ '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li></ul>',
+ """
+<h2>Så ligger din månad till just nu</h2>
+<div class="card">
+<div class="seg" id="hkA" role="group" aria-label="Elområde"><button data-a="SE1">SE1</button><button data-a="SE2">SE2</button><button data-a="SE3">SE3</button><button data-a="SE4">SE4</button></div>
+<div class="bignum" id="hkAvg">–</div>
+<div class="meter" aria-hidden="true"><i id="hkBar" style="width:0"></i><s style="left:75%"></s></div>
+<p id="hkStatus" class="meta" style="margin:0" aria-live="polite">Hämtar priser…</p>
+</div>
+
+<h2>Hur fungerar skyddet?</h2>
+<p>Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.</p>
+<p>Enligt regeringens presentation den 3 november 2026 beräknas ersättningen på 90 % av den el du använt, och utgår från månadsmedelpriset – nätavgift, skatter och moms räknas inte in.</p>
+
+<h2>Ett förenklat räkneexempel</h2>
+<p>Säg att snittet i ditt elområde blir 1,60 kr/kWh en månad och att du använder 1 600 kWh. Då ligger priset 10 öre över gränsen. Ersättningen skulle bli ungefär 0,10 kr × 1 600 kWh × 90 % = <b>cirka 144 kr</b>. Det är alltså ett skydd mot extrema månader, inte en rabatt på en vanlig vinter.</p>
+<p class="meta">Förenklat exempel för att visa principen. De exakta villkoren bestäms i en förordning.</p>
+
+<h2>Vem får pengarna och när?</h2>
+<p>För oktober 2026 gäller skyddet hushåll i elområde 4. Enligt rapporteringen väntas utbetalningen för oktober först under vårvintern 2027, och de exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – ska fastställas i en särskild förordning.</p>
+<p>Tidigare elstöd har betalats ut av Försäkringskassan utan ansökan. Elstödet för januari–februari 2026, 14 till 29 öre per kWh beroende på elområde, betalades till exempel ut till den som stod på elnätsavtalet den 28 februari 2026.</p>
+""",
+ ('Följ priset varje dag', 'Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.', '/idag', 'Dagens elpris'),
+ [('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
+  ('Regeringen – Högkostnadsskyddet aktiveras för elområde 4', 'https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/'),
+  ('Regeringen – Presentation 3 november 2026 om högkostnadsskyddets utformning', 'https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/'),
+  ('Hurbra.se – Elstöd 2026: vem får ersättning och när?', 'https://hurbra.se/elstod-2026-hogkostnadsskydd/'),
+  ('Regeringen – Frågor och svar om det tillfälliga el- och gasstödet', 'https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/')]), HK_SCRIPT)
+
+# ---------- Hub ----------
+ARTS = [('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Får du pengar tillbaka i december? Live-mätare för ditt elområde.', 'Aktuellt', True),
+        ('guide-elrakningen', 'Så läser du din elräkning', 'Två fakturor, tio rader – vart varje krona går och vad du kan påverka.', 'Börja här', False),
+        ('guide-elavtal', 'Kvartspris, rörligt eller fast?', 'De fyra elavtalen jämförda – och tre frågor som avgör vilket du ska välja.', 'Välja avtal', False),
+        ('guide-effektavgift', 'Effektavgift – vad gäller nu?', 'Kravet slopades 2026. Så ser det ut hos Ellevio, E.ON, Vattenfall och andra.', 'Elnät', False)]
+cards = ''.join(f'<a class="gcard{" big" if b else ""}" href="/{s}"><span class="tag">{tg}</span><h3>{t}</h3><span>{d}</span><em>Läs guiden →</em></a>' for s, t, d, tg, b in ARTS)
+pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: elräkningen, elavtal, effektavgift och högkostnadsskydd förklarat på vanlig svenska.', f"""<main class="wrap wide">
+<h1>Energiguide</h1>
+<p class="lead">Allt om el och elräkningen – förklarat på vanlig svenska, faktakollat och uppdaterat för vintern 2026.</p>
+<div class="grid">{cards}</div>
+<h2>Snabba svar</h2>
+<div class="scroll"><table>
+<tr><th>Fråga</th><th>Svar</th></tr>
+<tr><td>Hur hög är energiskatten?</td><td>36,0 öre/kWh under 2026, 45 öre med moms.</td></tr>
+<tr><td>När släpps morgondagens elpris?</td><td>Runt kl 13 dagen innan. <a href="/idag">Se dem här</a>.</td></tr>
+<tr><td>Kan jag byta elnätsbolag?</td><td>Nej, det beror på var du bor. Elhandelsbolaget kan du byta fritt.</td></tr>
+<tr><td>Bryts elen när jag byter elavtal?</td><td>Nej, aldrig. Det nya bolaget sköter bytet.</td></tr>
+</table></div>
+</main>""")
+
+for slug, html in pages.items():
+    open(OUT + slug + '.html', 'w').write(html)
+print('ok', list(pages), round(extot), round(staten/extot*100))
