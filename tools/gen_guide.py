@@ -288,7 +288,7 @@ run();
 pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
  'guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', '', 'Högkostnadsskydd',
  'Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.',
- '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>I november ser både SE3 och SE4 ut att ha passerat gränsen – regeringens officiella besked väntas.</li><li>Skyddet gäller bara 2026. Enligt finansministern blir det inget nytt i budgeten för 2027.</li></ul>',
+ '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>I november ser SE3 och SE4 ut att ha passerat gränsen – regeringens officiella besked väntas. SE1 och SE2 ligger långt under.</li><li>Skyddet gäller bara 2026. Enligt finansministern blir det inget nytt i budgeten för 2027.</li></ul>',
  """
 <h2>Så ligger din månad till just nu</h2>
 <div class="card">
@@ -299,8 +299,14 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 </div>
 
 <h2>Läget för november 2026</h2>
-<p>November blev en mycket dyr elmånad. Enligt TT:s genomgång av Nord Pools priser mer än fördubblades snittpriset i <b>SE3</b> – där bland annat Stockholm och Göteborg ligger – till cirka <b>1,77 kr/kWh</b>, upp från 82 öre i oktober. I <b>SE4</b> låg snittet på cirka <b>2,65 kr/kWh</b> för 1–25 november.</p>
-<p>Båda ligger alltså över gränsen på 1,50 kr. Det talar för att hushåll i SE3 och SE4 får ersättning för november, men <b>regeringen har ännu inte lämnat något officiellt besked</b>. Vi uppdaterar sidan när det kommer.</p>
+<p>November blev en mycket dyr elmånad i södra halvan av landet. Så här låg snittpriset på elbörsen 1–27 november, enligt Hurbra.se:s sammanställning av Nord Pools priser:</p>
+<table><thead><tr><th>Elområde</th><th>Snittpris 1–27 nov</th><th>Över gränsen 1,50 kr?</th></tr></thead><tbody>
+<tr><td>SE1 Norra Norrland</td><td>cirka 0,53 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE2 Södra Norrland</td><td>cirka 0,52 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE3 Mellersta Sverige</td><td>cirka 1,88 kr/kWh</td><td><b>Ja</b></td></tr>
+<tr><td>SE4 Södra Sverige</td><td>cirka 2,71 kr/kWh</td><td><b>Ja</b></td></tr>
+</tbody></table>
+<p>I <b>SE1 och SE2</b> ligger snittet långt under gränsen, så där blir det ingen ersättning för november. I <b>SE3 och SE4</b> ligger det över – det talar för att hushåll där får ersättning för november, men <b>regeringen har ännu inte lämnat något officiellt besked</b>. De sista dagarna i månaden kan också flytta snittet lite. Vi uppdaterar sidan när beskedet kommer.</p>
 
 <h2>Gäller skyddet efter nyår?</h2>
 <p>Nej, inte som det ser ut nu. Högkostnadsskyddet gäller kalenderåret 2026. Finansminister Elisabeth Svantesson har sagt att det inte blir något nytt högkostnadsskydd i budgeten för 2027 och att stödet löper ut den sista december. Januari och februari 2027 kan alltså bli dyra utan något skydd.</p>
@@ -322,6 +328,7 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
   ('Regeringen – Högkostnadsskyddet aktiveras för elområde 4', 'https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/'),
   ('Regeringen – Presentation 3 november 2026 om högkostnadsskyddets utformning', 'https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/'),
   ('Hurbra.se – Elstöd 2026: vem får ersättning och när?', 'https://hurbra.se/elstod-2026-hogkostnadsskydd/'),
+  ('Hurbra.se – Elprischocken i november: så mycket kan du få i elstöd', 'https://hurbra.se/elstod-november-2026/'),
   ('TT via Realtid – Elprischocken: dyraste räkningen på fyra år (november 2026)', 'https://www.realtid.se/tt-nyhet/elprischocken-dyraste-rakningen-pa-fyra-ar/'),
   ('TT via TV4 – Busch: elstöd för oktober betalas ut senare', 'https://www.tv4.se/artikel/tt-261103-elstod1-30844914/busch-elstod-for-oktober-betalas-ut-senare'),
   ('Regeringen – Frågor och svar om det tillfälliga el- och gasstödet', 'https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/')]), HK_SCRIPT)
