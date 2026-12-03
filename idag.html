@@ -161,7 +161,7 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
     <li>Har du timpris? Ett rörligt månadspris tjänar inte på att flytta förbrukning, men timpris gör det.</li>
   </ul>
   <details class="small mute"><summary>Så räknar vi</summary>
-    <p>Uppskattad rörlig kostnad per kWh = (spotpris + elhandlarens påslag + rörlig överföringsavgift + energiskatt) × 1,25 i moms. Energiskatten är 36,0 öre/kWh, eller 26,4 öre/kWh med nedsatt energiskatt (välj i kalkylen). Fasta månadsavgifter och eventuell effektavgift ingår inte. Skattesatserna gäller 2026. Spotpriserna hämtas via elprisetjustnu.se, baserat på data från ENTSO-E. Priserna räknas om från euro och kan därför avvika något från elbolagens appar och andra prisvisningar. Förbrukningsprofilen är ett typiskt hushåll med toppar morgon och kväll. Allt är uppskattningar – din faktura kan skilja sig.</p>
+    <p>Uppskattad rörlig kostnad per kWh = (spotpris + elhandlarens påslag + rörlig överföringsavgift + energiskatt) × 1,25 i moms. Energiskatten är 36,0 öre/kWh 2026 och 36,2 öre/kWh 2027, eller 26,4 respektive 26,6 öre/kWh med nedsatt energiskatt (välj i kalkylen). Sidan byter skattesats automatiskt vid årsskiftet. Fasta månadsavgifter och eventuell effektavgift ingår inte. Spotpriserna hämtas via elprisetjustnu.se, baserat på data från ENTSO-E. Priserna räknas om från euro och kan därför avvika något från elbolagens appar och andra prisvisningar. Förbrukningsprofilen är ett typiskt hushåll med toppar morgon och kväll. Allt är uppskattningar – din faktura kan skilja sig.</p>
   </details>
 </div></section>
 
@@ -172,7 +172,10 @@ const SNAP={date:'2026-12-01',SE1:'0.47409,0.42477,0.35073,0.28546,0.37354,0.368
 SE2:'0.51521,0.45387,0.36174,0.28075,0.39118,0.38792,0.35411,0.38152,0.36287,0.34815,0.39769,0.38713,0.28906,0.35006,0.40522,0.45432,0.28086,0.30333,0.39724,0.46139,0.20390,0.33321,0.47746,0.60935,0.17200,0.43657,0.57239,0.61789,0.43084,0.55497,0.55790,0.61789,0.66204,0.67080,0.71439,0.78651,0.64137,0.68226,0.75270,1.00817,0.71967,0.70529,0.75259,1.04524,0.74708,0.77079,1.10152,1.11096,0.76169,0.76618,0.91964,1.10950,0.97491,1.24229,1.30520,1.25004,1.36182,1.51708,1.73278,1.19825,1.73121,1.72368,1.31655,1.25880,1.75266,1.42642,1.75244,1.11759,1.73143,1.72536,0.95660,0.75270,1.70615,1.63998,1.20578,0.88122,1.49832,1.24364,0.76472,0.64316,1.05917,0.89526,0.67395,0.61777,0.75259,0.65620,0.47970,0.41073,0.67058,0.61002,0.38657,0.25906,0.58227,0.42050,0.29906,0.19424',
 SE3:'1.09984,1.07377,1.04445,0.99322,0.97716,0.85695,0.84392,0.82224,1.00075,1.00041,1.02457,1.00322,0.81348,0.8428,0.91481,0.87526,0.9539,0.96154,1.01288,1.05468,0.92941,1.0076,1.09973,1.16646,0.97121,1.10916,1.18196,1.20949,1.13433,1.34744,1.46158,1.63875,1.43799,1.47956,1.48484,1.49517,1.41743,1.41608,1.48225,1.53292,1.51663,1.51663,1.51663,1.51663,1.44619,1.45552,1.51663,1.52045,1.62751,1.68166,1.72256,1.7412,1.68503,1.7412,1.7412,1.74132,1.78951,1.90781,1.94196,1.87332,1.94275,1.94601,1.89118,1.885,1.96589,1.91736,1.96612,1.87804,1.94118,1.93421,1.82647,1.79749,2.02892,2.02285,2.02847,1.89489,2.0069,1.93578,1.6001,1.46574,1.51663,1.41676,1.28666,1.23712,1.31374,1.25352,1.1432,1.10377,1.26049,1.22521,1.09085,1.01704,1.21038,1.09714,1.01794,0.8701',
 SE4:'1.35800,1.34711,1.34486,1.30610,1.23678,1.06479,1.06052,1.01738,1.28251,1.28835,1.30172,1.27543,1.04266,1.05861,1.13848,1.06041,1.24555,1.24701,1.28037,1.31284,1.25139,1.30756,1.37710,1.41563,1.32565,1.40889,1.45406,1.47372,1.45451,1.69469,1.90916,2.01982,1.94634,2.03375,1.95477,1.95960,1.89747,1.85433,1.94971,1.82748,1.90253,1.82209,1.80827,1.72469,1.72873,1.72918,1.70694,1.70818,1.91691,1.98308,2.08014,2.07924,1.96241,1.94578,2.05666,2.11508,1.94466,2.03341,2.01600,2.08071,2.02128,2.02790,2.08082,2.09037,2.04206,2.07374,2.04240,2.11227,2.01622,2.00903,2.09205,2.11373,2.09890,2.10407,2.19777,2.12396,2.13137,2.10239,1.83366,1.71705,1.69335,1.61707,1.52056,1.47327,1.52562,1.47866,1.39260,1.36407,1.48270,1.45653,1.35497,1.30060,1.44529,1.34969,1.28577,1.12130'};
-const TAXN=0.36,TAXR=0.264,VAT=1.25,TZ='Europe/Stockholm';
+const TAXTAB={2026:[.36,.264],2027:[.362,.266]};// energiskatt kr/kWh exkl. moms [normal, nedsatt]
+const taxPair=()=>{const y=+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric'});const ks=Object.keys(TAXTAB).map(Number).filter(k=>k<=y);return TAXTAB[ks.length?Math.max(...ks):2026]};
+const oreTxt=v=>(v*100).toFixed(1).replace('.',',');
+const VAT=1.25,TZ='Europe/Stockholm';
 const AREAS={SE1:'Norra Norrland',SE2:'Södra Norrland',SE3:'Mellersta Sverige',SE4:'Södra Sverige'},CITIES={SE1:'Luleå, Kiruna, Skellefteå',SE2:'Sundsvall, Östersund, Härnösand',SE3:'Stockholm, Göteborg, Uppsala',SE4:'Malmö, Helsingborg, Växjö'};
 const ACTS=[
  {id:'dusch',n:'Duscha',v:'duscha',kwh:4,min:15,d:'10 min, elberedare',w:[[6,9],[17,22]],thr:1,around:true},
@@ -193,7 +196,7 @@ const ymd=d=>d.toLocaleDateString('sv-SE',{timeZone:TZ});
 const dayLbl=d=>ymd(d)===ymd(new Date())?'i dag':'i morgon';
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
 let taxSel=(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})();
-const taxV=()=>taxSel==='north'?TAXR:TAXN;
+const taxV=()=>taxSel==='north'?taxPair()[1]:taxPair()[0];
 const total=spot=>(spot+num('fee')/100+num('net')/100+taxV())*VAT;
 let mode=store.get('ek_mode','total');const shown=s=>mode==='spot'?s:total(s);
 
@@ -304,7 +307,7 @@ function calc(today){const kwh=num('kwh'),deal=$('deal').value,heat=+$('home').v
 const sv=store.get('ek_calc',null);if(sv)for(const k in sv)if($(k)&&sv[k]!=null)$(k).value=sv[k];
 $('home').addEventListener('change',()=>{$('kwh').value=$('home').value.split('|')[0];render()});
 ['kwh','deal','net','fee','fixP','shift','deg'].forEach(id=>$(id).addEventListener('input',render));
-$('tax').value=taxSel;$('tax').addEventListener('change',()=>{taxSel=$('tax').value;try{localStorage.setItem('ek_tax',JSON.stringify(taxSel))}catch(e){}render()});
+$('tax').value=taxSel;try{const p=taxPair(),o=document.getElementById('tax').options;o[0].text=`Normal: ${oreTxt(p[0])} öre/kWh exkl. moms`;o[1].text=`Nedsatt: ${oreTxt(p[1])} öre/kWh exkl. moms`}catch(e){}$('tax').addEventListener('change',()=>{taxSel=$('tax').value;try{localStorage.setItem('ek_tax',JSON.stringify(taxSel))}catch(e){}render()});
 $('areas').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="false">${a} ${AREAS[a]}</button>`).join('');
 $('areas').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;store.set('ek_area',area);load()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;mode=b.dataset.m;store.set('ek_mode',mode);render()});
