@@ -58,6 +58,8 @@ ITEMS=[('/idag','Dagens elpris','När är elen billigast i dag?','<path d="M4 20
 ('/avtal','Kolla ditt avtal','Betalar du för mycket?','<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/>'),
 ('/nyheter','Elprisnytt','Morgondagens pris och veckans trend','<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'),
 ('/guide','Energiguide','Elräkningen förklarad enkelt','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>')]
+VA = "<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Dina besök räknas inte längre i statistiken på den här enheten.':'Dina besök räknas i statistiken igen.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>\n"
+
 def nav(cur):
     s='<nav class="top"><a class="brand" href="/">Din Elvakt</a>'
     s+='<button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',n.classList.contains(\'open\'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Meny</span></button><div class="menu" id="menu">'
@@ -97,7 +99,7 @@ nav.top .brand{{gap:9px}}nav.top .brand::before{{content:'';width:28px;height:28
 {body}
 {FOOT}
 {('<script>{' + script + '}</script>') if script else ''}
-<script defer src="/_vercel/insights/script.js"></script></body>
+{VA}<script defer src="/_vercel/insights/script.js"></script></body>
 </html>"""
 
 def article(slug, title, desc, crumb, lead, short, content, cta, sources):
