@@ -288,7 +288,7 @@ run();
 pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
  'guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', '', 'Högkostnadsskydd',
  'Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.',
- '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>I november ser SE3 och SE4 ut att ha passerat gränsen – regeringens officiella besked väntas. SE1 och SE2 ligger långt under.</li><li>Skyddet gäller bara 2026. Enligt finansministern blir det inget nytt i budgeten för 2027.</li></ul>',
+ '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>Regeringen har bekräftat att skyddet aktiveras för november i SE3 (snitt cirka 1,85 kr) och SE4 (cirka 2,64 kr). SE1 och SE2 låg långt under.</li><li>December är inte avgjord – den omfattas bara om snittet även då överstiger 1,50 kr.</li><li>Skyddet gäller 2026. Det finns ännu inget beslut om ett motsvarande skydd för 2027.</li></ul>',
  """
 <h2>Så ligger din månad till just nu</h2>
 <div class="card">
@@ -299,17 +299,20 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 </div>
 
 <h2>Läget för november 2026</h2>
-<p>November blev en mycket dyr elmånad i södra halvan av landet. Så här låg snittpriset på elbörsen 1–27 november, enligt Hurbra.se:s sammanställning av Nord Pools priser:</p>
-<table><thead><tr><th>Elområde</th><th>Snittpris 1–27 nov</th><th>Över gränsen 1,50 kr?</th></tr></thead><tbody>
-<tr><td>SE1 Norra Norrland</td><td>cirka 0,53 kr/kWh</td><td>Nej</td></tr>
-<tr><td>SE2 Södra Norrland</td><td>cirka 0,52 kr/kWh</td><td>Nej</td></tr>
-<tr><td>SE3 Mellersta Sverige</td><td>cirka 1,88 kr/kWh</td><td><b>Ja</b></td></tr>
-<tr><td>SE4 Södra Sverige</td><td>cirka 2,71 kr/kWh</td><td><b>Ja</b></td></tr>
+<p>November blev en mycket dyr elmånad i södra halvan av landet. Så här blev snittpriset på elbörsen för hela månaden:</p>
+<table><thead><tr><th>Elområde</th><th>Snitt november</th><th>Stöd för november?</th></tr></thead><tbody>
+<tr><td>SE1 Norra Norrland</td><td>cirka 0,5 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE2 Södra Norrland</td><td>cirka 0,5 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE3 Mellersta Sverige</td><td>cirka 1,85 kr/kWh</td><td><b>Ja</b> – 35 öre över gränsen</td></tr>
+<tr><td>SE4 Södra Sverige</td><td>cirka 2,64 kr/kWh</td><td><b>Ja</b> – 1,14 kr över gränsen</td></tr>
 </tbody></table>
-<p>I <b>SE1 och SE2</b> ligger snittet långt under gränsen, så där blir det ingen ersättning för november. I <b>SE3 och SE4</b> ligger det över – det talar för att hushåll där får ersättning för november, men <b>regeringen har ännu inte lämnat något officiellt besked</b>. De sista dagarna i månaden kan också flytta snittet lite. Vi uppdaterar sidan när beskedet kommer.</p>
+<p>Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i <b>SE3 och SE4</b>. I <b>SE1 och SE2</b> låg snittet långt under gränsen, så där blir det ingen ersättning för november.</p>
+<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4. Om månadsmedelpriset även överstiger 1,50 kr/kWh under december omfattas den månaden också. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027.</p>
+<p>Ersättningen beräknas på 90 % av den el du använt, för den del av månadssnittet som ligger över 1,50 kr. Stödet inkluderar inte moms.</p>
+<p>Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten. Utbetalningen kommer ändå, men kan ta längre tid utan registrerat konto.</p>
 
 <h2>Gäller skyddet efter nyår?</h2>
-<p>Nej, inte som det ser ut nu. Högkostnadsskyddet gäller kalenderåret 2026. Finansminister Elisabeth Svantesson har sagt att det inte blir något nytt högkostnadsskydd i budgeten för 2027 och att stödet löper ut den sista december. Januari och februari 2027 kan alltså bli dyra utan något skydd.</p>
+<p>Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027. Något nytt skydd finns inte med i regeringens aviserade budget för 2027.</p>
 
 <h2>Hur fungerar skyddet?</h2>
 <p>Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.</p>
@@ -468,34 +471,33 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
  dict(slug='nyhet-elstod-november-se3-se4', date='2026-12-03', datestr='3 december 2026',
-  title='Elstöd för november: SE3 och SE4 över gränsen',
-  lead='November blev dyr i södra halvan av Sverige. I två av fyra elområden låg snittpriset över gränsen för högkostnadsskyddet – men något officiellt besked har ännu inte kommit.',
+  title='Elstöd för november: aktiverat i SE3 och SE4',
+  lead='Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i SE3 och SE4. I norra Sverige låg priset långt under gränsen.',
   body="""
 <p>Högkostnadsskyddet för el gäller under 2026 och utgår när månadsmedelpriset på elbörsen i ett elområde överstiger 1,50 kr per kWh. I oktober hände det bara i SE4, där snittet blev cirka 1,57 kr.</p>
-<p>I november ser det annorlunda ut. Enligt Hurbra.se:s sammanställning av Nord Pools priser för 1–27 november låg snittet över gränsen i både SE3 och SE4, medan norra Sverige låg långt under.</p>
-<table><thead><tr><th>Elområde</th><th>Snittpris 1–27 nov</th><th>Över 1,50 kr?</th></tr></thead><tbody>
-<tr><td>SE1 Norra Norrland</td><td>cirka 0,53 kr/kWh</td><td>Nej</td></tr>
-<tr><td>SE2 Södra Norrland</td><td>cirka 0,52 kr/kWh</td><td>Nej</td></tr>
-<tr><td>SE3 Mellersta Sverige</td><td>cirka 1,88 kr/kWh</td><td><b>Ja</b></td></tr>
-<tr><td>SE4 Södra Sverige</td><td>cirka 2,71 kr/kWh</td><td><b>Ja</b></td></tr>
+<p>I november passerade både SE3 och SE4 gränsen, medan norra Sverige låg långt under. Regeringen har bekräftat att skyddet aktiveras för november i båda områdena.</p>
+<table><thead><tr><th>Elområde</th><th>Snitt november</th><th>Stöd för november?</th></tr></thead><tbody>
+<tr><td>SE1 Norra Norrland</td><td>cirka 0,5 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE2 Södra Norrland</td><td>cirka 0,5 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE3 Mellersta Sverige</td><td>cirka 1,85 kr/kWh</td><td><b>Ja</b> – 35 öre över gränsen</td></tr>
+<tr><td>SE4 Södra Sverige</td><td>cirka 2,64 kr/kWh</td><td><b>Ja</b> – 1,14 kr över gränsen</td></tr>
 </tbody></table>
 <h2>Vad betyder det för dig?</h2>
-<p>Bor du i SE3 eller SE4 talar siffrorna för att du får ersättning för november. Men det är regeringens besked som avgör, och det har inte kommit ännu. De sista dagarna i månaden kan också flytta snittet lite.</p>
-<p>Ersättningen motsvarar 90 % av den el du använt, för den del av månadsmedelpriset som ligger över 1,50 kr. Ett förenklat exempel: med ett snitt på 1,88 kr och 1 600 kWh blir det ungefär 0,38 kr × 1 600 × 90 % = <b>cirka 550 kr</b>.</p>
-<p>Enligt elbolaget GodEL behöver hushållen inte göra något – stödet betalas ut automatiskt. Utbetalningen för oktober väntas enligt regeringen under vårvintern 2027.</p>
+<p>Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i SE3 och SE4. Bor du där får du ersättning för november. Ett förenklat exempel i SE3: 0,35 kr × 1 600 kWh × 90 % = <b>cirka 500 kr</b>, utan moms.</p>
+<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4. Om månadsmedelpriset även överstiger 1,50 kr/kWh under december omfattas den månaden också. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027.</p>
+<p>Ersättningen beräknas på 90 % av den el du använt, för den del av månadssnittet som ligger över 1,50 kr. Stödet inkluderar inte moms.</p>
+<p>Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten. Utbetalningen kommer ändå, men kan ta längre tid utan registrerat konto.</p>
 """,
-  cta=('Följ månaden i ditt elområde', 'Guiden om högkostnadsskyddet visar hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  cta=('Följ december i ditt elområde', 'Guiden om högkostnadsskyddet visar hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
   sources=[('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
-   ('Regeringen – Högkostnadsskyddet aktiveras för elområde 4', 'https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/'),
-   ('Hurbra.se – Elprischocken i november: så mycket kan du få i elstöd', 'https://hurbra.se/elstod-november-2026/'),
-   ('TT via Realtid – Elprischocken: dyraste räkningen på fyra år', 'https://www.realtid.se/tt-nyhet/elprischocken-dyraste-rakningen-pa-fyra-ar/'),
-   ('GodEL – Dyr elvinter framför oss', 'https://godel.se/nyheter-fakta/senaste-nytt/dyr-elvinter-framfor-oss/')]),
+   ('Regeringen – Presentationsbilder från pressträffen 3 november 2026', 'https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/'),
+    ('Hurbra.se – Elprischocken i november: så mycket kan du få i elstöd', 'https://hurbra.se/elstod-november-2026/')]),
  dict(slug='nyhet-hogkostnadsskyddet-upphor', date='2026-12-03', datestr='3 december 2026',
   title='Högkostnadsskyddet försvinner vid nyår – det här kan du göra',
   lead='Skyddet mot extrema elpriser gäller bara 2026. Inför januari och februari, som ofta är årets kallaste månader, är det du själv som behöver hålla nere kostnaden.',
   body="""
-<p>Högkostnadsskyddet för el gäller kalenderåret 2026. Finansminister Elisabeth Svantesson har sagt att det inte blir något nytt högkostnadsskydd i budgeten för 2027 och att stödet löper ut den sista december.</p>
-<p>Läget kan ändras, men i dagsläget finns inget besked om en förlängning. Blir januari och februari dyra får hushållen alltså ta hela kostnaden själva.</p>
+<p>Högkostnadsskyddet för el gäller kalenderåret 2026 och löper ut den 31 december. Det finns ännu inget beslut om ett motsvarande skydd för 2027, och något nytt skydd finns inte med i regeringens aviserade budget för 2027.</p>
+<p>Läget kan ändras, men som det ser ut i dag får hushållen själva bära hela kostnaden om januari och februari blir dyra.</p>
 <h2>Tre saker du kan göra redan nu</h2>
 <p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – har du troligen ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv, och det har ingen bindningstid, så du kan byta när du vill. <a href="/avtal">Kolla ditt avtal här.</a></p>
 <p><b>2. Flytta förbrukningen till billiga timmar.</b> Elpriset kan skilja mycket mellan natt och kväll. Tvätt, disk och laddning av elbil gör störst skillnad. Med timpris eller kvartspris märks det direkt på räkningen. <a href="/idag">Se dagens billigaste timmar.</a></p>
