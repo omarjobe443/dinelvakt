@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="description" content="Gratis koll på ditt elavtal. Se vad du betalar i dag, vad du kan spara och förstå din elräkning – för privatpersoner och företag.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations'),url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}</style>
 <style>
 /* VOICE: lugn, rak, utan facktermer – en kunnig vän som går igenom elräkningen med dig
    IDEA: elräkningen plockad isär: tre steg in, ett kvitto ut som visar vart varje krona går
@@ -50,6 +50,7 @@ input[type=range]{width:100%;accent-color:var(--cold);min-height:32px}
 .hint{font-size:13.5px;color:var(--mute);margin-top:4px}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:150px;border:2px dashed var(--cold);border-radius:12px;padding:18px;cursor:pointer;position:relative}
 .drop.over{background:var(--soft)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.prev{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.prev h3{margin:0 0 10px;font-size:17px}.pl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.pl span{color:var(--mute);flex:none}.pl b,.pl select{text-align:right;min-width:0;overflow-wrap:anywhere}.pl select{max-width:62%;width:auto;padding:6px 8px}.pvwhy{margin:4px 0 0}.pvt{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:13.5px;font-variant-numeric:tabular-nums}.pvt th,.pvt td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}.pvt th:last-child,.pvt td:last-child{text-align:right}.pvwarn,.pverr{margin:10px 0 0;padding:9px 12px;border-radius:9px;font-size:14px;background:color-mix(in srgb,#e8a400 16%,var(--panel))}.pverr{background:color-mix(in srgb,var(--hot) 14%,var(--panel))}.prev .go{margin-top:14px}.lnk{background:none;border:0;padding:0;color:var(--cold);text-decoration:underline;cursor:pointer;font:inherit}
 .status{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:14.5px}
 .status.err{background:color-mix(in srgb,var(--hot) 14%,var(--panel))}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--cold)}
@@ -111,9 +112,10 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
       <div class="fields"><div><label class="f" for="kwh">Förbrukning per månad (kWh)</label><input type="number" id="kwh" min="0" step="10"><div class="hint">Vet du exakt? Skriv in siffran från fakturan, annars använder vi en typisk vintermånad.</div></div><div><label class="f" for="annual">Årsförbrukning, kWh (valfritt)</label><input type="number" id="annual" min="0" step="100" placeholder="t.ex. 18000"><div class="hint">Står ofta på fakturan som beräknad årsförbrukning. Behövs för en årsjämförelse.</div></div></div>
     </div>
     <div class="sub" id="filebox" hidden>
-      <label class="drop" id="drop"><b>Släpp filen här eller tryck för att välja</b><span class="small mute">CSV eller Excel med timvärden. Filen stannar i din webbläsare.</span><input type="file" id="file" accept=".csv,.txt,.xlsx,.xls,text/csv"></label>
-      <details class="q"><summary>Hur får jag tag på filen?</summary><p>Logga in på ditt <b>elnätsbolags</b> Mina sidor – företaget som äger ledningarna till dig, t.ex. Ellevio, Vattenfall Eldistribution, E.ON eller ditt lokala energibolag. Gå till förbrukning eller mätvärden, välj <b>timvärden</b>, helst ett helt år, och exportera som CSV eller Excel.</p></details>
+      <label class="drop" id="drop"><b>Släpp filen här eller tryck för att välja</b><span class="small mute">CSV-fil med tim- eller kvartsvärden. Filen läses i din webbläsare och du får granska tolkningen innan den används.</span><input type="file" id="file" accept=".csv,.txt,text/csv"></label>
+      <details class="q"><summary>Hur får jag tag på filen?</summary><p>Logga in på ditt <b>elnätsbolags</b> Mina sidor – företaget som äger ledningarna till dig, t.ex. Ellevio, Vattenfall Eldistribution, E.ON eller ditt lokala energibolag. Gå till förbrukning eller mätvärden, välj <b>timvärden</b>, helst ett helt år, och exportera som CSV.</p></details>
     </div>
+    <div class="prev" id="prev" hidden></div>
     <div class="status" id="status" hidden></div>
   </div>
 
@@ -166,7 +168,6 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
   <div class="go"><button class="btn" id="copy">Kopiera mitt resultat</button><button class="btn" id="again">Ändra mina svar</button><span class="small mute" id="copied"></span></div>
 </div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Spotpriser via elprisetjustnu.se (data från ENTSO-E)</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
 <script>
 {
@@ -220,10 +221,10 @@ function ui(){
     :`<div><label class="f" for="fee">Elhandlarens påslag, öre/kWh exkl. moms</label><input type="number" id="fee" min="0" step="0.1" value="${esc(S.fee)}" placeholder="t.ex. 6"><div class="hint">Elbolagets avgift utöver spotpriset. Står på fakturan eller i avtalet.</div></div>
       <div><label class="f" for="avg">Månadsavgift hos elhandlaren, kr/mån ${vatTxt()}</label><input type="number" id="avg" min="0" step="1" value="${esc(S.avg)}" placeholder="t.ex. 39"><div class="hint">Fast avgift från elhandelsbolaget, inte elnätet. Skriv 0 om du inte har någon.</div></div>`;
   $('dealField').innerHTML+=S.deal==='dunno'?'':`<div><label class="f" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="bound" ${S.bound?'checked':''} style="width:auto"> Avtalet har bindningstid</label>${S.bound?`<label class="f" for="brk" style="margin-top:8px">Brytavgift, kr (om du vet)</label><input type="number" id="brk" min="0" step="10" value="${esc(S.brk)}" placeholder="valfritt">`:''}</div>`;
-  $('goNote').textContent=S.mode==='file'&&!FILE?'Ladda upp filen i steg 2 först':'';
+  $('goNote').textContent=S.mode==='file'&&!FILE?'Ladda upp och godkänn filen i steg 2 först':'';
 }
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.who){S.who=d.who;$('kwh').value='';}else if(d.area)S.area=d.area;else if(d.mode)S.mode=d.mode;else if(d.type){S.type=d.type;$('kwh').value=''}else if(d.deal)S.deal=d.deal;else return;
+  if(d.who){S.who=d.who;$('kwh').value='';}else if(d.area)S.area=d.area;else if(d.mode){S.mode=d.mode;if(d.mode==='file'&&XLSX_ON)loadXLSX().catch(()=>{})}else if(d.type){S.type=d.type;$('kwh').value=''}else if(d.deal)S.deal=d.deal;else return;
   save();ui();if(!$('res').hidden)calc()});
 document.body.addEventListener('input',e=>{const id=e.target.id;if(['fee','fix','avg','annual','brk'].includes(id)){S[id]=e.target.value;save()}if(id==='bound'){S.bound=e.target.checked;save();ui()}if(id==='tax'){taxSel=e.target.value;try{localStorage.setItem('ek_tax',JSON.stringify(taxSel))}catch(err){}}if(['fee','fix','avg','annual','brk','bound','newFee','newAvg','net','offer','shift','deg','tax'].includes(id)&&!$('res').hidden)analyse()});
 $('kwh').addEventListener('input',()=>{if(!$('res').hidden)calc()});
@@ -231,37 +232,105 @@ try{$('annual').value=S.annual||''}catch(e){}
 try{$('tax').value=taxSel}catch(e){}try{const p=taxPair(),o=document.getElementById('tax').options;o[0].text=`Normal: ${oreTxt(p[0])} öre/kWh exkl. moms`;o[1].text=`Nedsatt: ${oreTxt(p[1])} öre/kWh exkl. moms`}catch(e){}
 
 /* ---------- Fil ---------- */
-let FILE=null;
-function toNum(s){s=String(s).trim().replace(/[\s ]|kwh/gi,'');if(!/^-?[\d.,]+$/.test(s))return NaN;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');return parseFloat(s)}
+let FILE=null,PV=null;
+/* Excel-stöd av tills SheetJS 0.20.3 ligger lokalt. Sätt XLSX_ON=true och fyll i XLSX_SRC/XLSX_SRI. */
+const XLSX_ON=false,XLSX_SRC='',XLSX_SRI='',MAX_MB=10,MAX_ROWS=1e5;let xlsxP=null;
+function loadXLSX(){if(window.XLSX)return Promise.resolve();if(xlsxP)return xlsxP;
+  xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src=XLSX_SRC;s.integrity=XLSX_SRI;s.crossOrigin='anonymous';s.onload=()=>ok();s.onerror=()=>{xlsxP=null;no(new Error('Excel-läsaren kunde inte laddas. Kontrollera anslutningen och försök igen, eller spara filen som CSV.'))};document.head.appendChild(s)});return xlsxP}
+function toNum(s){s=String(s).trim().replace(/[\s ]|kwh|wh/gi,'');if(!/^-?[\d.,]+$/.test(s))return NaN;if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else s=s.replace(',','.');return parseFloat(s)}
 const RD=[/(\d{4})-(\d{1,2})-(\d{1,2})/,/(\d{4})(\d{2})(\d{2})(?!\d)/,/(\d{1,2})[./](\d{1,2})[./](\d{4})/];
-function parseRows(rows){
-  const out=[];
-  for(const r of rows){let di=-1,y,mo,d,h=0,mi=0,ti=-1;
-    for(let i=0;i<r.length&&di<0;i++){const c=String(r[i]);let m=c.match(RD[0])||c.match(RD[1]);if(m){[y,mo,d]=[+m[1],+m[2],+m[3]];di=i}else if(m=c.match(RD[2])){[d,mo,y]=[+m[1],+m[2],+m[3]];di=i}
-      if(di>=0){const tm=c.slice(c.indexOf(m[0])+m[0].length).match(/(\d{1,2})[:.](\d{2})/);if(tm){h=+tm[1];mi=+tm[2];ti=di}}}
-    if(di<0||y<2000||mo<1||mo>12||d<1||d>31)continue;
-    if(ti<0)for(let i=di+1;i<r.length;i++){const c=String(r[i]).trim(),m=c.match(/^(\d{1,2})(?:[:.](\d{2}))?(?:\s*[-–]\s*\d{1,2}(?:[:.]\d{2})?)?$/);if(m&&+m[1]<25&&c.length<=13&&(m[2]!=null||/[-–]/.test(c))){h=+m[1];mi=+(m[2]||0);ti=i;break}}
-    let v=NaN;for(let i=r.length-1;i>Math.max(di,ti);i--){const n=toNum(r[i]);if(isFinite(n)){v=n;break}}
-    if(!isFinite(v))continue;
-    out.push({t:h===24?local(y,mo,d,0,0)+864e5:local(y,mo,d,h,mi),v})}
-  const m=new Map();for(const r of out)m.set(r.t,(m.get(r.t)||0)+r.v);
-  const list=[...m].map(([t,v])=>({t,v})).sort((a,b)=>a.t-b.t),diffs=[];for(let i=1;i<list.length;i++)diffs.push(list[i].t-list[i-1].t);diffs.sort((a,b)=>a-b);
-  return {list,step:diffs.length?diffs[diffs.length>>1]:H}}
+function dateIn(c){c=String(c);let m=c.match(RD[0])||c.match(RD[1]),y,mo,d;if(m)[y,mo,d]=[+m[1],+m[2],+m[3]];else if(m=c.match(RD[2]))[d,mo,y]=[+m[1],+m[2],+m[3]];else return null;
+  if(y<2000||y>2100||mo<1||mo>12||d<1||d>31)return null;const tm=c.slice(c.indexOf(m[0])+m[0].length).match(/(\d{1,2})[:.](\d{2})/);return {y,mo,d,h:tm?+tm[1]:null,mi:tm?+tm[2]:0}}
+function timeIn(c){c=String(c).trim();const m=c.match(/^(\d{1,2})(?:[:.](\d{2}))?(?::\d{2})?(?:\s*[-–]\s*\d{1,2}(?:[:.]\d{2})?)?$/);if(m&&+m[1]<25&&c.length<=13&&(m[2]!=null||/[-–]/.test(c)))return {h:+m[1],mi:+(m[2]||0)};return null}
+const colName=(i,hdr)=>hdr&&String(hdr[i]||'').trim()?`${String(hdr[i]).trim()} (kolumn ${String.fromCharCode(65+i%26)})`:`Kolumn ${String.fromCharCode(65+i%26)}`;
+/* Steg 1: hitta kolumner */
+function inspect(rows){
+  const W=Math.max(0,...rows.map(r=>r.length)),dateHits=Array(W).fill(0);
+  rows.slice(0,400).forEach(r=>r.forEach((c,i)=>{if(dateIn(c))dateHits[i]++}));
+  const di=dateHits.indexOf(Math.max(...dateHits));if(dateHits[di]<1)throw new Error('Hittade ingen kolumn med datum. Filen behöver datum, tid och förbrukning på varje rad.');
+  const first=rows.findIndex(r=>dateIn(r[di])),hdr=first>0&&rows[first-1].some(c=>String(c).trim()&&!isFinite(toNum(c)))?rows[first-1]:null;
+  const data=rows.slice(first);let ti=-1;
+  const hasTimeInDate=data.slice(0,50).some(r=>{const x=dateIn(r[di]);return x&&x.h!=null});
+  if(!hasTimeInDate){let best=0;for(let i=0;i<W;i++){if(i===di)continue;const n=data.slice(0,200).filter(r=>timeIn(r[i])||(hdr&&/tim|hour|klock|^kl/i.test(hdr[i])&&/^\d{1,2}$/.test(String(r[i]).trim())&&+r[i]<25)).length;if(n>best){best=n;ti=i}}if(best<data.slice(0,200).length*.8)ti=-1}
+  const cands=[];for(let i=0;i<W;i++){if(i===di||i===ti)continue;const s=data.filter(r=>dateIn(r[di]));const n=s.filter(r=>isFinite(toNum(r[i]))).length;if(s.length&&n>=s.length*.8)cands.push(i)}
+  if(!cands.length)throw new Error('Hittade ingen kolumn med förbrukningsvärden bredvid datumen.');
+  return {di,ti,hdr,first,cands}}
+/* Steg 2: tolka med vald kolumn, enhet och typ */
+function build(rows,o,col,unit,meter){
+  const f={kwh:1,wh:.001,mwh:1000}[unit],pts=[];let bad=0,neg=0;
+  for(const r of rows.slice(o.first)){if(!r.some(c=>String(c).trim()))continue;
+    const x=dateIn(r[o.di]);if(!x){bad++;continue}let h=x.h,mi=x.mi;
+    if(h==null){if(o.ti>=0){const tt=timeIn(r[o.ti])||(/^\d{1,2}$/.test(String(r[o.ti]).trim())?{h:+r[o.ti],mi:0}:null);if(!tt){bad++;continue}h=tt.h;mi=tt.mi}else h=0}
+    const v=toNum(r[col]);if(!isFinite(v)){bad++;continue}
+    pts.push({t:h===24?local(x.y,x.mo,x.d,0,0)+864e5:local(x.y,x.mo,x.d,h,mi),v:v*f,raw:r})}
+  pts.sort((a,b)=>a.t-b.t);
+  let series=pts;
+  if(meter){series=[];for(let i=1;i<pts.length;i++){if(pts[i].t===pts[i-1].t)continue;series.push({t:pts[i-1].t,v:pts[i].v-pts[i-1].v,raw:pts[i].raw,rt:`${String(pts[i-1].raw[col]).trim()} → ${String(pts[i].raw[col]).trim()}`})}}
+  const m=new Map();let dup=0,dst=0;
+  for(const p of series){if(m.has(p.t)){const fall=new Date(p.t),mo=+parts(p.t).month;if(mo===10&&fall.getUTCDate()>=25&&fall.getUTCDay()===0&&+parts(p.t).hour===2){m.get(p.t).v+=p.v;dst++}else dup++;continue}m.set(p.t,{...p})}
+  let all=[...m.values()];const diffs=[];for(let i=1;i<all.length;i++)diffs.push(all[i].t-all[i-1].t);diffs.sort((a,b)=>a-b);const step=diffs.length?diffs[diffs.length>>1]:H;
+  let gaps=0;for(let i=1;i<all.length;i++){const d=all[i].t-all[i-1].t;if(d>step)gaps+=Math.round(d/step)-1}
+  neg=all.filter(p=>p.v<0).length;const list=all.filter(p=>p.v>=0);
+  return {list,step,bad,neg,dup,dst,gaps}}
+function looksMeter(rows,o,col){const v=rows.slice(o.first).filter(r=>dateIn(r[o.di])).map(r=>toNum(r[col])).filter(isFinite);if(v.length<5)return false;
+  let up=0;const d=[];for(let i=1;i<v.length;i++){if(v[i]>=v[i-1])up++;d.push(v[i]-v[i-1])}d.sort((a,b)=>a-b);const md=d[d.length>>1],mv=[...v].sort((a,b)=>a-b)[v.length>>1];
+  return up>=(v.length-1)*.98&&v[v.length-1]>v[0]&&md>0&&mv>md*50}
+function guessUnit(hdr,col,rows,o){const h=hdr?String(hdr[col]||''):'';if(/mwh/i.test(h))return['mwh','kolumnrubriken'];if(/kwh/i.test(h))return['kwh','kolumnrubriken'];if(/\bwh\b/i.test(h))return['wh','kolumnrubriken'];
+  const v=rows.slice(o.first).map(r=>toNum(r[col])).filter(x=>isFinite(x)&&x>0).sort((a,b)=>a-b),md=v[v.length>>1]||0;return md>200?['wh','värdenas storlek – kontrollera']:['kwh','antagande – kontrollera']}
+function status(html,err){const s=$('status');s.hidden=false;s.className='status'+(err?' err':'');s.innerHTML=html}
+async function readBook(f){
+  if(f.size>MAX_MB*1048576)throw new Error(`Filen är större än ${MAX_MB} MB. Exportera en kortare period, till exempel ett år med timvärden.`);
+  if(/\.xlsx?$/i.test(f.name)&&!XLSX_ON)throw new Error('Excel-filer kan inte läsas just nu. Öppna filen i Excel och spara den som CSV (Arkiv → Spara som → CSV), och ladda sedan upp CSV-filen.');
+  if(/\.xlsx?$/i.test(f.name)){status('Läser Excel-filen i din webbläsare…');await loadXLSX();
+    const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true,sheetRows:MAX_ROWS+50}),p=n=>String(n).padStart(2,'0');
+    const sheet=n=>{const ref=wb.Sheets[n]['!fullref'];if(ref&&XLSX.utils.decode_range(ref).e.r>MAX_ROWS+50)throw new Error(`Kalkylbladet har fler än ${MAX_ROWS.toLocaleString('sv-SE')} rader. Exportera en kortare period, till exempel ett år med timvärden.`);return XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}).map(r=>r.map(c=>c instanceof Date&&(c=new Date(Math.round(c.getTime()/6e4)*6e4))?`${c.getFullYear()}-${p(c.getMonth()+1)}-${p(c.getDate())} ${p(c.getHours())}:${p(c.getMinutes())}`:String(c)))};
+    return {sheets:wb.SheetNames,sheet}}
+  const rows=splitText(await f.text());if(rows.length>MAX_ROWS+50)throw new Error(`Filen har fler än ${MAX_ROWS.toLocaleString('sv-SE')} rader. Exportera en kortare period, till exempel ett år med timvärden.`);return {sheets:null,sheet:()=>rows}}
 function splitText(txt){const lines=txt.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim()),n=Math.min(30,lines.length),smp=lines.slice(0,30).join('\n'),cnt=c=>(smp.match(new RegExp(c,'g'))||[]).length;
   const dl=cnt(';')>=n?';':cnt('\t')>=n?'\t':',';return lines.map(l=>l.split(dl).map(c=>c.replace(/^"|"$/g,'')))}
-async function readFile(f){
-  if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)throw new Error('Excel-läsaren laddas fortfarande – försök igen om några sekunder.');
-    const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]],p=n=>String(n).padStart(2,'0');
-    return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}).map(r=>r.map(c=>c instanceof Date?`${c.getFullYear()}-${p(c.getMonth()+1)}-${p(c.getDate())} ${p(c.getHours())}:${p(c.getMinutes())}`:String(c)))}
-  return splitText(await f.text())}
-function status(html,err){const s=$('status');s.hidden=false;s.className='status'+(err?' err':'');s.innerHTML=html}
-async function handle(f){try{const p=parseRows(await readFile(f));
-  if(!p.list.length)return status('Hittade inga mätvärden. Filen behöver datum, tid och kWh på varje rad.',true);
-  if(p.step>H*1.5)return status('Filen innehåller dygns- eller månadsvärden. Välj <b>timvärden</b> när du exporterar från elnätsbolaget.',true);
-  FILE={...p,name:f.name};const k=p.list.reduce((a,r)=>a+r.v,0),dd=(p.list[p.list.length-1].t-p.list[0].t)/864e5+1;
-  status(`✓ <b>${esc(f.name)}</b>: ${p.list.length.toLocaleString('sv-SE')} mätvärden, ${fmtD(p.list[0].t)}–${fmtD(p.list[p.list.length-1].t)}, ${Math.round(k).toLocaleString('sv-SE')} kWh (≈ ${Math.round(k/dd*30.4).toLocaleString('sv-SE')} kWh/mån).`);ui()}
+function pickSheet(name){PV.sheetName=name;PV.err=null;let rows=[];
+  try{rows=PV.rows=PV.book.sheet(name);PV.o=inspect(rows);const o=PV.o;PV.col=o.cands.length===1?o.cands[0]:null;PV.meter=null;PV.unit=null;if(PV.col!=null)autoCol()}catch(e){PV.o=null;PV.err=e.message}}
+function autoCol(){const [u,why]=guessUnit(PV.o.hdr,PV.col,PV.rows,PV.o);PV.unit=u;PV.unitWhy=why;PV.meterGuess=looksMeter(PV.rows,PV.o,PV.col);PV.meter=PV.meterGuess}
+const dt=t=>new Date(t).toLocaleString('sv-SE',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const kw=v=>v.toLocaleString('sv-SE',{maximumFractionDigits:v<10?3:1});
+function renderPrev(){const el=$('prev');if(!PV){el.hidden=true;return}el.hidden=false;FILE=null;ui();
+  let h=`<h3>Kontrollera filen innan den används</h3><div class="pl"><span>Fil</span><b>${esc(PV.name)}</b></div>`;
+  if(PV.book.sheets)h+=`<div class="pl"><span>Kalkylblad</span>${PV.book.sheets.length>1?`<select id="pvSheet">${PV.book.sheets.map(n=>`<option${n===PV.sheetName?' selected':''}>${esc(n)}</option>`).join('')}</select>`:`<b>${esc(PV.sheetName)}</b>`}</div>`;
+  if(PV.err){el.innerHTML=h+`<p class="pverr">${esc(PV.err)}</p>`;return}
+  const o=PV.o;h+=`<div class="pl"><span>Datumkolumn</span><b>${esc(colName(o.di,o.hdr))}${o.ti>=0?' + tid i '+esc(colName(o.ti,o.hdr)):''}</b></div>`;
+  h+=`<div class="pl"><span>Förbrukningskolumn</span>${o.cands.length>1?`<select id="pvCol"><option value="">Välj kolumn…</option>${o.cands.map(i=>`<option value="${i}"${i===PV.col?' selected':''}>${esc(colName(i,o.hdr))} – t.ex. ${esc(String(PV.rows[o.first][i]).trim())}</option>`).join('')}</select>`:`<b>${esc(colName(PV.col,o.hdr))}</b>`}</div>`;
+  if(PV.col==null){el.innerHTML=h+`<p class="pvwarn">Filen har ${o.cands.length} kolumner med siffror. Välj vilken som är förbrukningen – vi gissar inte.</p>`;return}
+  h+=`<div class="pl"><span>Enhet</span><select id="pvUnit">${[['kwh','kWh'],['wh','Wh'],['mwh','MWh']].map(([k,t])=>`<option value="${k}"${k===PV.unit?' selected':''}>${t}</option>`).join('')}</select></div><p class="small mute pvwhy">Enheten är vald utifrån ${esc(PV.unitWhy)}.</p>`;
+  h+=`<div class="pl"><span>Värdena är</span><select id="pvMeter"><option value="0"${!PV.meter?' selected':''}>Förbrukning</option><option value="1"${PV.meter?' selected':''}>Mätarställning</option></select></div>`;
+  const b=build(PV.rows,o,PV.col,PV.unit,PV.meter);PV.b=b;const L=b.list,warn=[],stop=[];
+  if(PV.meterGuess&&!PV.meter)warn.push('Värdena ökar hela tiden och ser ut att vara en <b>mätarställning</b>, inte förbrukning per intervall. Kontrollera valet ovan.');
+  if(PV.meterGuess&&PV.meter)warn.push('Värdena ser ut att vara en mätarställning. Förbrukningen räknas därför som skillnaden mellan två avläsningar. Ändra ovan om det är fel.');
+  if(!L.length)stop.push('Inga godkända mätvärden hittades med de här valen.');
+  const min=Math.round(b.step/6e4),iv=min===15?'15 minuter':min===60?'60 minuter (timvärden)':null;
+  if(L.length&&b.step>H*1.5)stop.push('Filen innehåller dygns- eller månadsvärden. Välj <b>timvärden</b> eller kvartsvärden när du exporterar från elnätsbolaget.');
+  else if(L.length&&!iv)warn.push(`Ovanligt mätintervall: ${min} minuter. Kontrollera att filen innehåller tim- eller kvartsvärden.`);
+  if(b.neg)warn.push(`${b.neg===1?'Ett negativt värde räknas':b.neg.toLocaleString('sv-SE')+' negativa värden räknas'} inte med. Negativa värden kan till exempel vara solel som skickats ut på nätet.`);
+  if(b.bad)warn.push(`${b.bad===1?'En rad var tom eller kunde':b.bad.toLocaleString('sv-SE')+' rader var tomma eller kunde'} inte tolkas och räknas inte med.`);
+  if(b.dup)warn.push(`${b.dup===1?'En tidpunkt':b.dup.toLocaleString('sv-SE')+' tidpunkter'} förekom mer än en gång. Bara det första värdet används.`);
+  if(b.dst)warn.push(`Timmen 02–03 vid övergången till vintertid förekommer två gånger. Båda värdena räknas med.`);
+  if(b.gaps)warn.push(`Mätserien har luckor: ${b.gaps===1?'ett intervall saknas':b.gaps.toLocaleString('sv-SE')+' intervall saknas'} mellan första och sista värdet. Saknade intervall räknas inte med i beräkningen.`);
+  if(L.length){const k=L.reduce((a,r)=>a+r.v,0);
+    h+=`<div class="pl"><span>Mätintervall</span><b>${iv||min+' minuter'}</b></div><div class="pl"><span>Godkända rader</span><b>${L.length.toLocaleString('sv-SE')}</b></div><div class="pl"><span>Första värde</span><b>${dt(L[0].t)}</b></div><div class="pl"><span>Sista värde</span><b>${dt(L[L.length-1].t)}</b></div><div class="pl"><span>Total förbrukning</span><b>${Math.round(k).toLocaleString('sv-SE')} kWh</b></div>`;
+    const ex=L.length>6?[...L.slice(0,3),null,...L.slice(-2)]:L;
+    h+=`<table class="pvt"><thead><tr><th>Tidpunkt</th><th>I filen</th><th>Tolkat</th></tr></thead><tbody>${ex.map(r=>r?`<tr><td>${dt(r.t)}</td><td>${esc(r.rt||String(r.raw[PV.col]).trim())}</td><td>${kw(r.v)} kWh</td></tr>`:'<tr><td colspan="3" class="mute">…</td></tr>').join('')}</tbody></table>`}
+  h+=warn.map(w=>`<p class="pvwarn">${w}</p>`).join('')+stop.map(w=>`<p class="pverr">${w}</p>`).join('');
+  h+=stop.length?'':`<div class="go"><button class="btn main" id="pvUse">Använd dessa uppgifter</button><span class="small mute">Filen behandlas bara i din webbläsare och skickas inte till oss.</span></div>`;
+  el.innerHTML=h}
+$('prev').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
+  if(id==='pvSheet')pickSheet(v);else if(id==='pvCol'){PV.col=v===''?null:+v;if(PV.col!=null)autoCol()}else if(id==='pvUnit'){PV.unit=v;PV.unitWhy='ditt val'}else if(id==='pvMeter')PV.meter=v==='1';else return;renderPrev()});
+$('prev').addEventListener('click',e=>{if(e.target.id!=='pvUse')return;const b=PV.b;FILE={list:b.list.map(({t,v})=>({t,v})),step:b.step,name:PV.name};
+  const k=b.list.reduce((a,r)=>a+r.v,0);$('prev').hidden=true;
+  status(`✓ <b>${esc(PV.name)}</b> används: ${b.list.length.toLocaleString('sv-SE')} mätvärden, ${dt(b.list[0].t)} – ${dt(b.list[b.list.length-1].t)}, ${Math.round(k).toLocaleString('sv-SE')} kWh. <button class="lnk" id="pvEdit">Ändra tolkningen</button>`);ui()});
+$('status').addEventListener('click',e=>{if(e.target.id==='pvEdit'){$('status').hidden=true;renderPrev()}});
+async function handle(f){FILE=null;PV=null;$('prev').hidden=true;ui();
+  try{const book=await readBook(f);$('status').hidden=true;PV={name:f.name,book};pickSheet(book.sheets?(book.sheets.find(n=>{try{inspect(book.sheet(n));return true}catch(e){return false}})||book.sheets[0]):null);renderPrev();$('prev').scrollIntoView({block:'nearest'})}
   catch(e){status(esc(e.message||'Kunde inte läsa filen.'),true)}}
-$('file').addEventListener('change',e=>{if(e.target.files[0])handle(e.target.files[0])});
+$('file').addEventListener('change',e=>{if(e.target.files[0])handle(e.target.files[0]);e.target.value=''});
 const dz=$('drop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
 dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)handle(f)});
@@ -283,7 +352,7 @@ let CUR=null;
 async function calc(){
   let list,step,src;
   status('Hämtar elpriser…<div class="bar"><i id="pb"></i></div>');
-  if(S.mode==='file'){if(!FILE){status('Ladda upp din förbrukningsfil i steg 2, eller välj "Uppskatta åt mig".',true);return}({list,step}=FILE);src='file'}
+  if(S.mode==='file'){if(!FILE){status(PV?'Kontrollera filen i steg 2 och tryck på "Använd dessa uppgifter".':'Ladda upp din förbrukningsfil i steg 2, eller välj "Uppskatta åt mig".',true);return}({list,step}=FILE);src='file'}
   else{const days=[];for(let k=DAYS_QUICK;k>=1;k--)days.push(ymd(Date.now()-k*864e5));
     let pr=await prices(S.area,days);
     if(pr.map.size<96*3&&S.area==='SE3'){const dd=Object.keys(DEMO);pr=await prices('SE3',dd)}
@@ -297,7 +366,7 @@ async function calc(){
   CUR.list=list;CUR.step=step;CUR.src=src;
   $('status').hidden=src!=='file'||!FILE;if(FILE&&src==='file')handleStatus();
   analyse()}
-function handleStatus(){const p=FILE;status(`✓ <b>${esc(p.name)}</b> används.`)}
+function handleStatus(){const p=FILE;status(`✓ <b>${esc(p.name)}</b> används. <button class="lnk" id="pvEdit">Ändra tolkningen</button>`)}
 function analyse(){
   if(!CUR)return;const {list,step,map}=CUR,V=VAT(),biz=S.who==='b';
   const rows=[];for(const r of list){let s=0,n=0;for(let k=r.t;k<r.t+step;k+=Q){const p=map.get(k);if(p!=null){s+=p;n++}}if(n)rows.push({t:r.t,v:r.v,p:s/n,day:ymd(r.t),mon:ymd(r.t).slice(0,7)})}
