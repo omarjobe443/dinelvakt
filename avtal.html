@@ -149,7 +149,7 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
   <h2 style="margin-top:40px">Ordlista – elbegreppen förklarade</h2>
   <div id="gloss"></div>
 
-  <details class="q"><summary>Inställningar och så räknar vi</summary>
+  <details class="q" id="antaganden"><summary>Inställningar och så räknar vi</summary>
     <div class="fields">
       <div><label class="f" for="newFee">Påslag hos ett nytt elbolag, öre/kWh</label><input type="number" id="newFee" min="0" step="1" value="5"></div>
       <div><label class="f" for="net">Nätavgift (rörlig), öre/kWh</label><input type="number" id="net" min="0" step="1" value="30"></div>
@@ -313,7 +313,7 @@ function analyse(){
   $('vHead').textContent=good?'Bra – du har redan ett prisvärt avtal':`Du kan sänka elräkningen – byt till ${bn}`;
   $('vText').textContent=good?`Ditt avtal är i nivå med det billigaste alternativet. Störst effekt får du nu genom att ändra när och hur mycket el du använder – se tipsen nedan.`:`I dag betalar du ungefär ${krR(mine.total*mf)} i månaden för el och nät. Med ${bn} hade det blivit ${krR(best.total*mf)}.`;
   $('vBigL').textContent=good?'Din kostnad per månad':'Du kan spara per år';$('vBig').textContent=good?krR(mine.total*mf):krR(saveY);
-  $('vSub').textContent=good?`≈ ${krR(mine.total*mf*12)} per år med dagens prisnivå`:`≈ ${krR(saveM)} per månad · räknat på dagens prisnivå`;
+  $('vSub').innerHTML=good?`≈ ${krR(mine.total*mf*12)} per år med dagens prisnivå`:`≈ ${krR(saveM)} per månad. Uppskattning med dagens priser och ett typiskt påslag – <a href="#antaganden" onclick="document.getElementById('antaganden').open=true" style="color:inherit">se och ändra antagandena</a>.`;
   $('cta').innerHTML=PARTNER.url&&!good?`<div class="cta"><div><b>Byt till ${bn} på 5 minuter</b><div class="small mute">Annons · Bytet sker digitalt och elen bryts aldrig${PARTNER.name?' · '+esc(PARTNER.name):''}.</div></div><a class="btn main" href="${esc(PARTNER.url)}" target="_blank" rel="sponsored noopener">Se erbjudandet</a></div>`:'';
   const all=[mine,...alts];
   $('rcpts').innerHTML=all.map(o=>{const isB=o===best&&!good,isM=o===mine;return `<div class="rc ${isB?'win':''} ${isM?'mine':''}">${isB?'<span class="tag">Billigast</span>':isM?'<span class="tag">Du i dag</span>':''}<h3>${o.n}</h3><div class="sum">${krR(o.total*mf)}<span class="small mute" style="font-size:15px"> /mån</span></div>
