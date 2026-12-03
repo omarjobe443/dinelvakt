@@ -78,7 +78,7 @@ def page(slug, title, desc, body, script='', cur='/guide'):
 <meta property="og:site_name" content="Din Elvakt">
 <meta property="og:title" content="{title} – Din Elvakt">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://www.dinelvakt.se/img/og.png">
+<meta property="og:image" content="https://www.dinelvakt.se/img/og-v2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
