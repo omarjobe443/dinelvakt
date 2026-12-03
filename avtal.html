@@ -152,16 +152,16 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
   <details class="q" id="antaganden"><summary>Inställningar och så räknar vi</summary>
     <div class="fields">
       <div><label class="f" for="newFee">Påslag hos ett nytt elbolag, öre/kWh</label><input type="number" id="newFee" min="0" step="1" value="5"></div>
-      <div><label class="f" for="net">Nätavgift (rörlig), öre/kWh</label><input type="number" id="net" min="0" step="1" value="30"></div>
+      <div><label class="f" for="net">Rörlig överföringsavgift, öre/kWh exkl. moms</label><input type="number" id="net" min="0" step="1" value="30"></div>
       <div><label class="f" for="offer">Fast pris du erbjudits, öre/kWh</label><input type="number" id="offer" min="0" step="1" placeholder="valfritt"></div>
     </div>
-    <p class="small mute">Varje timme prissätts med spotpriset i ditt elområde (Nord Pool via elprisetjustnu.se). Timpris = spot + påslag. Månadspris = månadens snittspot + påslag (elbolag använder ofta ett förbrukningsviktat snitt som kan bli några öre högre). Fast pris = det pris du anger. Därtill rörlig nätavgift, energiskatt 36 öre/kWh och 25 % moms (företag ser priser utan moms). Fasta månadsavgifter, effektavgift och elcertifikat ingår inte. Utan fil används ett typiskt förbrukningsmönster för din typ av boende eller verksamhet. Allt är uppskattningar.</p>
+    <p class="small mute">Varje timme prissätts med spotpriset i ditt elområde (via elprisetjustnu.se, baserat på data från ENTSO-E – kan avvika något från elbolagens appar). Timpris = spot + påslag. Månadspris = månadens snittspot + påslag (elbolag använder ofta ett förbrukningsviktat snitt som kan bli några öre högre). Fast pris = det pris du anger. Därtill rörlig överföringsavgift, energiskatt 36 öre/kWh och 25 % moms (företag ser priser utan moms). Fasta månadsavgifter, effektavgift och elcertifikat ingår inte. Utan fil används ett typiskt förbrukningsmönster för din typ av boende eller verksamhet. Allt är uppskattningar.</p>
   </details>
   <div class="go"><button class="btn" id="copy">Kopiera mitt resultat</button><button class="btn" id="again">Ändra mina svar</button><span class="small mute" id="copied"></span></div>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
-<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Spotpriser via elprisetjustnu.se (data från ENTSO-E)</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>
 <script>
 {
 /* ===== Inställningar för din sajt ===== */
@@ -206,7 +206,7 @@ function ui(){
   $('deals').innerHTML=DEALS.map(d=>opt('deal',d[0],d[1],d[2],S.deal===d[0])).join('');
   $('dealField').innerHTML=S.deal==='fix'?`<div><label class="f" for="fix">Ditt fasta pris, öre/kWh ${vatTxt()}</label><input type="number" id="fix" min="0" step="1" value="${esc(S.fix)}" placeholder="t.ex. ${S.who==='b'?'120':'150'}"><div class="hint">Står på fakturan som elpris eller fast pris.</div></div>`
     :S.deal==='dunno'?`<p class="hint" style="margin:0">Vi räknar som rörligt avtal med 10 öre påslag. Kolla fakturan när du får chansen – svaret blir säkrare.</p>`
-    :`<div><label class="f" for="fee">Ditt påslag, öre/kWh</label><input type="number" id="fee" min="0" step="1" value="${S.fee}"><div class="hint">Elbolagets avgift utöver spotpriset. Ofta 3–10 öre. Vet du inte? Låt 6 stå.</div></div>`;
+    :`<div><label class="f" for="fee">Elhandlarens påslag, öre/kWh exkl. moms</label><input type="number" id="fee" min="0" step="1" value="${S.fee}"><div class="hint">Elbolagets avgift utöver spotpriset. Ofta 3–10 öre. Vet du inte? Låt 6 stå.</div></div>`;
   $('goNote').textContent=S.mode==='file'&&!FILE?'Ladda upp filen i steg 2 först':'';
 }
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

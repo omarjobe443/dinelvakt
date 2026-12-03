@@ -64,7 +64,7 @@ def nav(cur):
     for h,t,d,ic in ITEMS:
         s+='<a href="%s"%s><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg><b>%s</b><small>%s</small></a>'%(h,' aria-current="page"' if h==cur else '',ic,t,d)
     return s+'</div></nav>'
-FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Priser: Nord Pool via elprisetjustnu.se</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
+FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Spotpriser via elprisetjustnu.se (data från ENTSO-E)</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
 
 def page(slug, title, desc, body, script='', cur='/guide'):
     return f"""<!DOCTYPE html>
@@ -431,7 +431,7 @@ pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar Jobe, energi
 
 <h2>Därför kan du lita på Din Elvakt</h2>
 <ul>
-<li><b>Riktiga priser.</b> Elpriserna kommer från elbörsen Nord Pool och uppdateras varje dag.</li>
+<li><b>Riktiga priser.</b> Spotpriserna hämtas via elprisetjustnu.se, baserat på data från ENTSO-E, och uppdateras varje dag.</li>
 <li><b>Faktakollat.</b> Guiderna bygger på källor som Skatteverket, regeringen och Energimarknadsinspektionen och ses över varje månad. Källorna står under varje artikel.</li>
 <li><b>Oberoende.</b> Din Elvakt är inte knuten till något elbolag eller elnätsbolag, och jag säljer inga elavtal själv.</li>
 <li><b>Öppet om pengar.</b> Om sajten tjänar pengar via en länk är den alltid märkt som annons, och den påverkar aldrig uträkningarna.</li>
