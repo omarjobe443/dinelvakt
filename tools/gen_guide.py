@@ -1,7 +1,7 @@
 # Genererar Energiguiden för Din Elvakt (statiska sidor, samma stil som övriga sajten)
 import json, re, os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
-UPD = '1 december 2026'
+UPD = '3 december 2026'
 
 CSS = """
 :root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c);--soft:light-dark(#e3f4f9,#10303a)}
@@ -18,7 +18,7 @@ p,li{max-width:68ch}
 .lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:0}
 .meta{font-size:13.5px;color:var(--mute)}
 .short{background:var(--soft);border-radius:12px;padding:18px 22px;margin:22px 0}
-.short b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.short>b:first-child{display:block;font-stretch:78%;font-size:20px;margin-bottom:4px}
 .short ul{margin:6px 0 0;padding-left:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
@@ -288,7 +288,7 @@ run();
 pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
  'guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', '', 'Högkostnadsskydd',
  'Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.',
- '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li></ul>',
+ '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>I november ser både SE3 och SE4 ut att ha passerat gränsen – regeringens officiella besked väntas.</li><li>Skyddet gäller bara 2026. Enligt finansministern blir det inget nytt i budgeten för 2027.</li></ul>',
  """
 <h2>Så ligger din månad till just nu</h2>
 <div class="card">
@@ -297,6 +297,13 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <div class="meter" aria-hidden="true"><i id="hkBar" style="width:0"></i><s style="left:75%"></s></div>
 <p id="hkStatus" class="meta" style="margin:0" aria-live="polite">Hämtar priser…</p>
 </div>
+
+<h2>Läget för november 2026</h2>
+<p>November blev en mycket dyr elmånad. Enligt TT:s genomgång av Nord Pools priser mer än fördubblades snittpriset i <b>SE3</b> – där bland annat Stockholm och Göteborg ligger – till cirka <b>1,77 kr/kWh</b>, upp från 82 öre i oktober. I <b>SE4</b> låg snittet på cirka <b>2,65 kr/kWh</b> för 1–25 november.</p>
+<p>Båda ligger alltså över gränsen på 1,50 kr. Det talar för att hushåll i SE3 och SE4 får ersättning för november, men <b>regeringen har ännu inte lämnat något officiellt besked</b>. Vi uppdaterar sidan när det kommer.</p>
+
+<h2>Gäller skyddet efter nyår?</h2>
+<p>Nej, inte som det ser ut nu. Högkostnadsskyddet gäller kalenderåret 2026. Finansminister Elisabeth Svantesson har sagt att det inte blir något nytt högkostnadsskydd i budgeten för 2027 och att stödet löper ut den sista december. Januari och februari 2027 kan alltså bli dyra utan något skydd.</p>
 
 <h2>Hur fungerar skyddet?</h2>
 <p>Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.</p>
@@ -307,7 +314,7 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <p class="meta">Förenklat exempel för att visa principen. De exakta villkoren bestäms i en förordning.</p>
 
 <h2>Vem får pengarna och när?</h2>
-<p>För oktober 2026 gäller skyddet hushåll i elområde 4. Enligt rapporteringen väntas utbetalningen för oktober först under vårvintern 2027, och de exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – ska fastställas i en särskild förordning.</p>
+<p>För oktober 2026 gäller skyddet hushåll i elområde 4. Enligt regeringen sker utbetalningen för oktober under vårvintern 2027, och de exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – ska fastställas i en särskild förordning.</p>
 <p>Tidigare elstöd har betalats ut av Försäkringskassan utan ansökan. Elstödet för januari–februari 2026, 14 till 29 öre per kWh beroende på elområde, betalades till exempel ut till den som stod på elnätsavtalet den 28 februari 2026.</p>
 """,
  ('Följ priset varje dag', 'Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.', '/idag', 'Dagens elpris'),
@@ -315,6 +322,8 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
   ('Regeringen – Högkostnadsskyddet aktiveras för elområde 4', 'https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/'),
   ('Regeringen – Presentation 3 november 2026 om högkostnadsskyddets utformning', 'https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/'),
   ('Hurbra.se – Elstöd 2026: vem får ersättning och när?', 'https://hurbra.se/elstod-2026-hogkostnadsskydd/'),
+  ('TT via Realtid – Elprischocken: dyraste räkningen på fyra år (november 2026)', 'https://www.realtid.se/tt-nyhet/elprischocken-dyraste-rakningen-pa-fyra-ar/'),
+  ('TT via TV4 – Busch: elstöd för oktober betalas ut senare', 'https://www.tv4.se/artikel/tt-261103-elstod1-30844914/busch-elstod-for-oktober-betalas-ut-senare'),
   ('Regeringen – Frågor och svar om det tillfälliga el- och gasstödet', 'https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/')]), HK_SCRIPT)
 
 # ---------- 5. Varför stiger elen? ----------
