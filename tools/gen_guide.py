@@ -464,6 +464,86 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 </table></div>
 </main>""")
 
+# ---------- Senaste nytt (nyheter) ----------
+# Nyaste först. Lägg till nya nyheter överst i listan.
+NEWS = [
+ dict(slug='nyhet-elstod-november-se3-se4', date='2026-12-03', datestr='3 december 2026',
+  title='Elstöd för november: SE3 och SE4 över gränsen',
+  lead='November blev dyr i södra halvan av Sverige. I två av fyra elområden låg snittpriset över gränsen för högkostnadsskyddet – men något officiellt besked har ännu inte kommit.',
+  body="""
+<p>Högkostnadsskyddet för el gäller under 2026 och utgår när månadsmedelpriset på elbörsen i ett elområde överstiger 1,50 kr per kWh. I oktober hände det bara i SE4, där snittet blev cirka 1,57 kr.</p>
+<p>I november ser det annorlunda ut. Enligt Hurbra.se:s sammanställning av Nord Pools priser för 1–27 november låg snittet över gränsen i både SE3 och SE4, medan norra Sverige låg långt under.</p>
+<table><thead><tr><th>Elområde</th><th>Snittpris 1–27 nov</th><th>Över 1,50 kr?</th></tr></thead><tbody>
+<tr><td>SE1 Norra Norrland</td><td>cirka 0,53 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE2 Södra Norrland</td><td>cirka 0,52 kr/kWh</td><td>Nej</td></tr>
+<tr><td>SE3 Mellersta Sverige</td><td>cirka 1,88 kr/kWh</td><td><b>Ja</b></td></tr>
+<tr><td>SE4 Södra Sverige</td><td>cirka 2,71 kr/kWh</td><td><b>Ja</b></td></tr>
+</tbody></table>
+<h2>Vad betyder det för dig?</h2>
+<p>Bor du i SE3 eller SE4 talar siffrorna för att du får ersättning för november. Men det är regeringens besked som avgör, och det har inte kommit ännu. De sista dagarna i månaden kan också flytta snittet lite.</p>
+<p>Ersättningen motsvarar 90 % av den el du använt, för den del av månadsmedelpriset som ligger över 1,50 kr. Ett förenklat exempel: med ett snitt på 1,88 kr och 1 600 kWh blir det ungefär 0,38 kr × 1 600 × 90 % = <b>cirka 550 kr</b>.</p>
+<p>Enligt elbolaget GodEL behöver hushållen inte göra något – stödet betalas ut automatiskt. Utbetalningen för oktober väntas enligt regeringen under vårvintern 2027.</p>
+""",
+  cta=('Följ månaden i ditt elområde', 'Guiden om högkostnadsskyddet visar hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
+   ('Regeringen – Högkostnadsskyddet aktiveras för elområde 4', 'https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/'),
+   ('Hurbra.se – Elprischocken i november: så mycket kan du få i elstöd', 'https://hurbra.se/elstod-november-2026/'),
+   ('TT via Realtid – Elprischocken: dyraste räkningen på fyra år', 'https://www.realtid.se/tt-nyhet/elprischocken-dyraste-rakningen-pa-fyra-ar/'),
+   ('GodEL – Dyr elvinter framför oss', 'https://godel.se/nyheter-fakta/senaste-nytt/dyr-elvinter-framfor-oss/')]),
+ dict(slug='nyhet-hogkostnadsskyddet-upphor', date='2026-12-03', datestr='3 december 2026',
+  title='Högkostnadsskyddet försvinner vid nyår – det här kan du göra',
+  lead='Skyddet mot extrema elpriser gäller bara 2026. Inför januari och februari, som ofta är årets kallaste månader, är det du själv som behöver hålla nere kostnaden.',
+  body="""
+<p>Högkostnadsskyddet för el gäller kalenderåret 2026. Finansminister Elisabeth Svantesson har sagt att det inte blir något nytt högkostnadsskydd i budgeten för 2027 och att stödet löper ut den sista december.</p>
+<p>Läget kan ändras, men i dagsläget finns inget besked om en förlängning. Blir januari och februari dyra får hushållen alltså ta hela kostnaden själva.</p>
+<h2>Tre saker du kan göra redan nu</h2>
+<p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – har du troligen ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv, och det har ingen bindningstid, så du kan byta när du vill. <a href="/avtal">Kolla ditt avtal här.</a></p>
+<p><b>2. Flytta förbrukningen till billiga timmar.</b> Elpriset kan skilja mycket mellan natt och kväll. Tvätt, disk och laddning av elbil gör störst skillnad. Med timpris eller kvartspris märks det direkt på räkningen. <a href="/idag">Se dagens billigaste timmar.</a></p>
+<p><b>3. Håll koll på priset.</b> Morgondagens priser släpps runt kl 13 varje dag. Sätter du en påminnelse slipper du kolla själv.</p>
+""",
+  cta=('Kolla om du betalar för mycket', 'Tre frågor – se vad du betalar i dag och vad du kan spara.', '/avtal', 'Kolla mitt avtal'),
+  sources=[('TT via TV4 – Busch: elstöd för oktober betalas ut senare', 'https://www.tv4.se/artikel/tt-261103-elstod1-30844914/busch-elstod-for-oktober-betalas-ut-senare'),
+   ('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
+   ('Ekonomifokus – Högkostnadsskyddet för el kan aktiveras under resten av året', 'https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-aktiveras')]),
+]
+
+def news_article(n):
+    src = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in n['sources'])
+    c = n['cta']
+    return f"""<main class="wrap">
+<div class="crumb"><a href="/nyheter">Elprisnytt</a> / Nyhet</div>
+<h1>{n['title']}</h1>
+<p class="lead">{n['lead']}</p>
+<p class="meta">Publicerad {n['datestr']} · Av Din Elvakt</p>
+{n['body']}
+<div class="cta"><div><b>{c[0]}</b><span style="opacity:.85">{c[1]}</span></div><a class="btn" href="{c[2]}">{c[3]}</a></div>
+<div class="src"><b>Källor</b><ul>{src}</ul><p>Nyheten bygger på uppgifterna i källorna ovan, återgivna med egna ord. Kontrollera alltid aktuella villkor hos myndigheter och ditt elbolag.</p></div>
+</main>"""
+
+for n in NEWS:
+    pages[n['slug']] = page(n['slug'], n['title'], n['lead'], news_article(n), cur='/nyheter')
+
+NEWS_LIST = ''.join(f'<a class="nitem" href="/{n["slug"]}"><small>{n["datestr"]}</small><b>{n["title"]}</b><span>{n["lead"]}</span></a>' for n in NEWS[:6])
+
 for slug, html in pages.items():
     open(OUT + slug + '.html', 'w').write(html)
 print('ok', list(pages), round(extot), round(staten/extot*100))
+
+# Lista "Senaste nytt" på Elprisnytt
+import re as _re
+_p = OUT + 'nyheter.html'
+_s = open(_p).read()
+_s = _re.sub(r'<!--NYTT-->.*?<!--/NYTT-->', '<!--NYTT--><h2 class="nh">Senaste nytt</h2><div class="nlist">' + NEWS_LIST + '</div><h2 class="nh">Elpriset dag för dag</h2><!--/NYTT-->', _s, flags=_re.S)
+open(_p, 'w').write(_s)
+
+# Sajtkarta
+import glob as _g, datetime as _dt
+_today = _dt.date.today().isoformat()
+_prio = {'index': '1.0', 'idag': '0.9', 'avtal': '0.9', 'nyheter': '0.8', 'guide': '0.8'}
+_x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+for _f in sorted(_g.glob(OUT + '*.html')):
+    _sl = _f.rsplit('/', 1)[-1][:-5]
+    _u = 'https://www.dinelvakt.se/' + ('' if _sl == 'index' else _sl)
+    _pr = _prio.get(_sl, '0.7' if _sl.startswith('nyhet') else '0.6' if _sl.startswith('guide') else '0.4')
+    _x += f'  <url><loc>{_u}</loc><lastmod>{_today}</lastmod><priority>{_pr}</priority></url>\n'
+open(OUT + 'sitemap.xml', 'w').write(_x + '</urlset>\n')
