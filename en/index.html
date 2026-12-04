@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Din Elvakt – see when electricity is cheapest</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Din Elvakt">
+<meta property="og:title" content="Din Elvakt – see when electricity is cheapest">
+<meta property="og:description" content="Free electricity price check for Sweden: today's cheapest hours, when to shower and do laundry, and whether your electricity contract is too expensive.">
+<meta property="og:image" content="https://www.dinelvakt.se/img/og-v2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Free electricity price check for Sweden: today's cheapest hours, when to shower and do laundry, and whether your electricity contract is too expensive.">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations'),url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}</style>
+<style>
+/* VOICE: lugn och rak – hjälp, inte reklam
+   IDEA: dygnsremsan från Dagens elpris som affisch: kallt = billigt, varmt = dyrt
+   PICTURE: stor stiliserad prisremsa för ett vinterdygn med två markerade billiga fönster
+   COLOUR and TYPE: frostvit/nattsvart, is-turkos och rödorange; Archivo smal
+   LAYOUT: rubrik + två stora val, remsan som bild, tre steg, vanliga frågor */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--soft:light-dark(#e3f4f9,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,5vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-stretch:78%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{margin:0 0 4px;font-size:20px}
+p{margin:.3em 0 1em;max-width:62ch}.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:clamp(17px,1.6vw,19px)}
+.strip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.strip svg{display:block;width:100%;height:auto}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.ch{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:150px}
+.ch:hover,.ch:focus-visible{border-color:var(--cold);outline:none;box-shadow:0 0 0 2px var(--cold) inset}
+.ch.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ch .go{margin-top:auto;font-weight:700;color:var(--cold)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cold);color:#fff;font-weight:800;margin-bottom:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:50px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+details p{margin-top:0}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}nav.top{justify-content:flex-start;margin-bottom:0}@media(max-width:760px){nav.top{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px 10px}nav.top .brand{grid-column:1/-1;margin:0;min-height:40px}nav.top a:not(.brand){justify-content:center;min-height:40px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}nav.top a[aria-current]{background:var(--ink);color:var(--panel);border-color:var(--ink)}}footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+
+@media(max-width:760px){.hero,.choices,.steps{grid-template-columns:1fr}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{font:600 13.5px Archivo,sans-serif;min-height:36px;min-width:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.big{font-stretch:75%;font-weight:800;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--cold);white-space:nowrap}
+.trust{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--mute)}.trust b{color:var(--ink)}
+nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;flex:none;border-radius:7px;background:url(/img/icon.svg) center/contain no-repeat}:where(a:not([class])){color:var(--cold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}:where(a:not([class])):hover{text-decoration-color:currentColor}h1,h2{letter-spacing:-.02em}footer.ft a{text-decoration:none}footer.ft a:hover{color:var(--ink)}:root{--bg:light-dark(#f2f6f4,#0b1411);--brand:light-dark(#0b8a5c,#2fd38a);--hero:#081c17}:where(a:not([class])){color:var(--brand)}nav.top{background:var(--hero);border-bottom:1px solid rgba(255,255,255,.08)}nav.top a{color:rgba(255,255,255,.82)}nav.top a:hover{color:#fff}nav.top .brand{color:#fff}nav.top a[aria-current]{color:#2fd38a}@media(max-width:760px){nav.top a:not(.brand){background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}nav.top a[aria-current]{background:#2fd38a;color:#06231a;border-color:#2fd38a}}.ch .go{color:var(--brand)}section.band:first-of-type{position:relative;overflow:hidden;color:#fff;background:radial-gradient(700px 400px at 85% 10%,rgba(47,211,138,.26),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(23,162,198,.22),transparent 60%),var(--hero)}section.band:first-of-type::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}section.band:first-of-type .wrap{position:relative}section.band:first-of-type .lead{color:rgba(255,255,255,.78)}section.band:first-of-type .trust{color:rgba(255,255,255,.7)}section.band:first-of-type .trust b{color:#fff}section.band:first-of-type .trust a{color:#2fd38a}section.band:first-of-type .strip{color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);border:0}section.band:first-of-type .ch{border:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}section.band:first-of-type .ch.main{background:#0f7a55;color:#fff}section.band:first-of-type .ch.main .go{color:#fff}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:600;margin-bottom:16px}.eyebrow i{width:8px;height:8px;border-radius:50%;background:#2fd38a;box-shadow:0 0 0 4px rgba(47,211,138,.26)}nav.top .burger{display:none}nav.top .menu{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}nav.top .menu small,nav.top .menu svg{display:none}nav.top .menu b{font-weight:inherit}@media(max-width:760px){nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:8px 16px}nav.top .brand{margin-right:auto}nav.top .burger{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;cursor:pointer}nav.top .burger .x{display:none}nav.top.open .burger .x{display:inline}nav.top.open .burger .l{display:none}nav.top .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:8px;padding:12px 0 8px}nav.top.open .menu{display:flex}nav.top .menu a{display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:left;min-height:0;color:#fff}nav.top .menu svg{display:block;grid-row:span 2;width:42px;height:42px;padding:10px;box-sizing:border-box;border-radius:11px;background:rgba(47,211,138,.15);stroke:#2fd38a}nav.top .menu b{font-size:16.5px;font-weight:700;color:#fff}nav.top .menu small{display:block;color:rgba(255,255,255,.65);font-weight:500;font-size:13.5px}nav.top .menu a[aria-current]{background:rgba(47,211,138,.14);border-color:#2fd38a;color:#fff}}.trust span+span::before{content:'·';margin-right:22px;margin-left:-11px;opacity:.5}.news2{margin:12px 0 0;font-size:14.5px;color:rgba(255,255,255,.65)}.news2 a{color:#fff!important;text-decoration-color:rgba(255,255,255,.35)!important}h1{font-size:clamp(34px,4.4vw,50px)!important;line-height:1.08}.strip,.ch{border-radius:12px!important}@media(max-width:760px){.trust{flex-direction:column;gap:4px}.trust span+span::before{display:none}}.st::before{background:#0f7a55}.trust .by{display:inline-flex;align-items:center;gap:8px}.trust .by img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.5);flex:none}</style>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#081c17"><link rel="canonical" href="https://www.dinelvakt.se/en/"><link rel="alternate" hreflang="sv" href="https://www.dinelvakt.se/"><link rel="alternate" hreflang="en" href="https://www.dinelvakt.se/en/"><link rel="alternate" hreflang="x-default" href="https://www.dinelvakt.se/"></head>
+<body>
+<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="menu" id="menu"><a href="/en/today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><b>Today's price</b><small>When is power cheapest today?</small></a><a href="/en/contract-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/></svg><b>Check your contract</b><small>Are you paying too much?</small></a><a href="/nyheter" hreflang="sv"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><b>News (SV)</b><small>Price news in Swedish</small></a><a href="/guide" hreflang="sv"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>Guide (SV)</b><small>Your electricity bill explained, in Swedish</small></a></div><style>nav.top .langsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-left:auto;order:5}nav.top .langsw a{display:inline-flex!important;align-items:center;gap:6px;padding:5px 9px!important;min-height:0!important;border-radius:999px!important;border:0!important;background:none!important;color:rgba(255,255,255,.75)!important;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1}nav.top .langsw a[aria-current]{background:#fff!important;color:#06231a!important}nav.top .langsw svg{width:20px;height:13px;border-radius:2px;flex:none;display:block}@media(max-width:760px){nav.top .langsw{order:1;margin:0 8px 0 auto}nav.top .burger{order:2}nav.top .menu{order:3}nav.top .brand{margin-right:0!important}}nav.top .langsw a[aria-current]{box-shadow:inset 0 0 0 2px #2fd38a}@media(max-width:900px) and (min-width:761px){nav.top .menu{gap:6px 12px!important}nav.top{gap:6px 12px!important}}@media(max-width:1100px) and (min-width:761px){nav.top .langsw span{display:none}nav.top .langsw a{padding:6px 8px!important}}@media(max-width:470px){nav.top .langsw a{padding:6px 8px!important}nav.top .langsw span{display:none}}@media(max-width:360px){nav.top .langsw{margin-right:6px}nav.top .burger{padding:0 11px!important}nav.top .burger span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style><div class="langsw"><a href="/" hreflang="sv" lang="sv" aria-label="Svenska" title="Svenska"><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg><span>SV</span></a><a href="/en/" hreflang="en" lang="en" aria-current="true" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbclip"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbclip)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span></a></div></nav>
+<section class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><i></i>Today's and tomorrow's electricity price · SE1–SE4</span><h1>See when electricity is cheapest – and whether you pay too much.</h1>
+      <p class="lead">Find the cheapest hours where you live, understand your electricity bill and see how much you could save – free and explained in plain English.</p>
+    </div>
+    <div class="strip" aria-live="polite">
+      <div class="sh"><b id="stTitle">Cheapest 3 hours left today</b><div class="seg" id="stA" role="group" aria-label="Price area"></div></div>
+      <div class="big" id="stBig">–</div>
+      <p class="mute" id="stSub" style="margin:0 0 8px;font-size:14.5px">Fetching today's prices…</p>
+      <svg id="art" viewBox="0 0 480 220" role="img" aria-label="Electricity price hour by hour today"></svg>
+      <p class="mute" id="stFoot" style="font-size:13px;margin:6px 0 0">Blue = cheap, red = expensive. <a href="/en/today">See your estimated cost per kWh, every 15 minutes and reminders →</a></p>
+    </div>
+  </div>
+  <div class="choices">
+    <a class="ch main" href="/en/today"><h3>Today's electricity price</h3><span style="opacity:.85">The cheapest hours today and tomorrow. When should you shower, do laundry and charge the car? Reminders and a calculator.</span><span class="go">See today's prices →</span></a>
+    <a class="ch" href="/en/contract-check"><h3>Check your electricity contract</h3><span class="mute">Three simple questions. See what you pay, what you could save and where every krona goes. For households and businesses.</span><span class="go">Check my contract →</span></a>
+  </div>
+  <div class="trust"><span><b>Free</b>, no account</span><span>Spot prices from the <b>power exchange</b></span><span class="by"><img src="/img/omar.jpg" alt="" width="28" height="28"><span>Created by energy engineer <a href="/om" hreflang="sv">Omar Jobe</a></span></span></div>
+  <p class="news2">Also read (in Swedish): <a href="/nyheter" hreflang="sv">Price news</a> · <a href="/guide-hogkostnadsskydd" hreflang="sv">Sweden’s 2026 electricity price support</a> · <a href="/guide-varfor-dyr-el" hreflang="sv">Why is electricity so expensive?</a></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How to lower your electricity bill</h2>
+  <div class="steps">
+    <div class="st"><h3>Choose the right contract</h3><p class="mute" style="margin:0">If you have never chosen an electricity contract, you may have been given a default contract (anvisat avtal), which is often more expensive. Compare the mark-up, monthly fee and lock-in period before any switch.</p></div>
+    <div class="st"><h3>Use power when it is cheap</h3><p class="mute" style="margin:0">With an hourly price you can lower your cost by moving flexible use to cheaper hours. Run household appliances when you are at home and awake.</p></div>
+    <div class="st"><h3>Avoid the evening peak</h3><p class="mute" style="margin:0">Electricity is usually most expensive 17:00–20:00. Some grid companies also charge extra for high peaks.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Does it cost anything?</summary><p>No. Everything is free and you do not need an account.</p></details>
+  <details><summary>What happens to my consumption file?</summary><p>It is only read in your own browser and is never sent to us or anyone else.</p></details>
+  <details><summary>Why is electricity so expensive right now?</summary><p>Cold weather increases consumption while there is often little wind. More expensive power plants are then needed and the price rises, especially in southern Sweden and in the evenings.</p></details>
+  </div></section>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om" hreflang="sv">About (Swedish)</a><a href="/en/privacy">Privacy</a><a href="/guide" hreflang="sv">Energy guide (Swedish)</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span><span>Estimates – not financial advice</span></footer>
+<script>
+{
+const TZ='Europe/Stockholm',$=id=>document.getElementById(id),AREAS={SE1:'Northern Sweden',SE2:'North-central Sweden',SE3:'Central Sweden',SE4:'Southern Sweden'},CITIES={SE1:'Luleå, Kiruna, Skellefteå',SE2:'Sundsvall, Östersund, Härnösand',SE3:'Stockholm, Gothenburg, Uppsala',SE4:'Malmö, Helsingborg, Växjö'};
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ}),hh=h=>String(h%24).padStart(2,'0');
+const EX=[1.10,1.04,.98,.84,1.00,1.01,.87,.95,1.01,1.17,1.10,1.21,1.38,1.47,1.45,1.53,1.52,1.52,1.47,1.63,1.71,1.74,1.75,1.85];
+let area=st.get('ek_area')||'SE3';if(!AREAS[area])area='SE3';
+async function hours(a,d){const [y,m,dd]=d.split('-');for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${dd}_${a}.json`,`/api/prices?area=${a}&date=${d}`]){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();
+ const s=Array(24).fill(0),n=Array(24).fill(0);for(const p of j){const h=+new Date(p.time_start).toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2)%24;s[h]+=+p.SEK_per_kWh;n[h]++}
+ return s.map((v,i)=>n[i]?v/n[i]:null)}catch(e){}}return null}
+function draw(v,from,win){const W=480,H=190,bw=W/24,vals=v.map(x=>x??0),mx=Math.max(...vals,.01)*1.08,lo=Math.min(...vals),hi=Math.max(...vals);
+ const col=x=>{const r=(x-lo)/((hi-lo)||1),a=[23,162,198],b=[255,79,31];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
+ let o=win!=null?`<rect x="${win*bw}" y="0" width="${3*bw}" height="${H}" fill="#17a2c6" opacity=".14" rx="6"/><text x="${(win+1.5)*bw}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">cheapest</text>`:'';
+ o+=vals.map((x,i)=>`<rect x="${(i*bw+2).toFixed(1)}" y="${(H-Math.max(0,x)/mx*(H-20)).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(Math.max(0,x)/mx*(H-20)).toFixed(1)}" rx="2" fill="${col(x)}" opacity="${i<from?.35:1}"><title>${hh(i)}:00 – ${Math.round(x*100)} öre</title></rect>`).join('');
+ o+=[0,6,12,18].map(h=>`<text x="${h*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${hh(h)}</text>`).join('');
+ const s=$('art');s.style.color='var(--ink)';s.innerHTML=o}
+function best(v,from){let b=null;for(let i=from;i+3<=24;i++){const w=v.slice(i,i+3);if(w.some(x=>x==null))continue;const a=(w[0]+w[1]+w[2])/3;if(!b||a<b.a)b={i,a}}return b}
+async function run(){
+ $('stA').innerHTML=Object.keys(AREAS).map(a=>`<button data-a="${a}" aria-pressed="${a===area}" title="${AREAS[a]} – e.g. ${CITIES[a]}">${a}</button>`).join('');
+ const now=Date.now(),nowH=+new Date(now).toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2);
+ let v=await hours(area,ymd(now)),label='today',from=nowH,b=v&&best(v,nowH);
+ if(v&&(!b||nowH>=21)){const t=await hours(area,ymd(now+864e5));if(t){v=t;label='tomorrow';from=0;b=best(t,0)}}
+ if(!v){draw(EX,0,3);$('stTitle').textContent='Example';$('stBig').textContent='03–06';$('stSub').textContent='Could not fetch today\'s prices right now – here is an example from a winter day.';return}
+ if(!b)b=best(v,0);
+ const f0=label==='today'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
+ $('stTitle').textContent=`${label==='today'?'Cheapest 3 hours left today':'Cheapest 3 hours tomorrow'} · ${AREAS[area]}`;document.getElementById('art').setAttribute('aria-label',`Electricity price hour by hour ${label} in ${AREAS[area]}`);
+ $('stBig').textContent=`${hh(b.i)}:00–${hh(b.i+3)}:00`;
+ $('stSub').innerHTML=`Applies to e.g. ${CITIES[area]}. Average ${Math.round(b.a*100)} öre/kWh spot price, before VAT and fees (100 öre = 1 krona). Most expensive ${label==='today'?'for the rest of the day ':''}${hh(mx)}:00–${hh(mx+1)}:00, ${Math.round(v[mx]*100)} öre. With an hourly price you can move flexible use to the cheaper hours. Run household appliances when you are at home and awake.`;
+ draw(v,label==='today'?from:0,b.i)}
+$('stA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
+run();
+}
+</script>
+<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Your visits are no longer counted in the statistics on this device.':'Your visits are counted in the statistics again.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>
+<script defer src="/_vercel/insights/script.js"></script></body>
+</html>

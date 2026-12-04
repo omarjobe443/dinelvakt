@@ -60,12 +60,14 @@ ITEMS=[('/idag','Dagens elpris','När är elen billigast i dag?','<path d="M4 20
 ('/guide','Energiguide','Elräkningen förklarad enkelt','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>')]
 VA = "<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Dina besök räknas inte längre i statistiken på den här enheten.':'Dina besök räknas i statistiken igen.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>\n"
 
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import langsw as _langsw
+
 def nav(cur):
     s='<nav class="top"><a class="brand" href="/">Din Elvakt</a>'
     s+='<button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',n.classList.contains(\'open\'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Meny</span></button><div class="menu" id="menu">'
     for h,t,d,ic in ITEMS:
         s+='<a href="%s"%s><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg><b>%s</b><small>%s</small></a>'%(h,' aria-current="page"' if h==cur else '',ic,t,d)
-    return s+'</div></nav>'
+    return s+'</div>'+_langsw.pill('','/en/','sv',False)+'</nav>'
 FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Spotpriser via elprisetjustnu.se (data från ENTSO-E)</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
 
 def page(slug, title, desc, body, script='', cur='/guide'):
@@ -566,9 +568,10 @@ import glob as _g, datetime as _dt
 _today = _dt.date.today().isoformat()
 _prio = {'index': '1.0', 'idag': '0.9', 'avtal': '0.9', 'nyheter': '0.8', 'guide': '0.8'}
 _x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-for _f in sorted(_g.glob(OUT + '*.html')):
+for _f in sorted(_g.glob(OUT + '*.html')) + sorted(_g.glob(OUT + 'en/*.html')):
     _sl = _f.rsplit('/', 1)[-1][:-5]
-    _u = 'https://www.dinelvakt.se/' + ('' if _sl == 'index' else _sl)
+    _en = '/en/' in _f
+    _u = 'https://www.dinelvakt.se/' + ('en/' if _en else '') + ('' if _sl == 'index' else _sl)
     _pr = _prio.get(_sl, '0.7' if _sl.startswith('nyhet') else '0.6' if _sl.startswith('guide') else '0.4')
     _x += f'  <url><loc>{_u}</loc><lastmod>{_today}</lastmod><priority>{_pr}</priority></url>\n'
 open(OUT + 'sitemap.xml', 'w').write(_x + '</urlset>\n')
