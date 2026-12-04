@@ -1,0 +1,230 @@
+# Fortsättning på översättningsminnet: högkostnadsskydd, varför dyr el, Elprisnytt och nyheter.
+P2 = []
+def t(sv, en): P2.append((sv, en))
+
+# ---------- Högkostnadsskydd ----------
+t('''Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.''',
+  '''How Sweden's 2026 electricity price support (högkostnadsskydd) works: the 1.50 kr/kWh threshold, who gets compensation, and a live meter for your month.''')
+t('''Högkostnadsskyddet för el 2026 – Din Elvakt''', '''Sweden's 2026 electricity price support – Din Elvakt''')
+t('''<a href="/guide">Energiguide</a> / Högkostnadsskydd''', '''<a href="/guide">Energy guide</a> / Price support''')
+t('''Högkostnadsskyddet för el 2026''', '''Sweden's 2026 electricity price support''')
+t('''Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.''',
+  '''If electricity becomes really expensive for a whole month, you can get money back from the state. Here is how it works – and where your month stands right now.''')
+t('''Skyddet gäller hela 2026.''', '''The support (högkostnadsskydd) applies throughout 2026.''')
+t('''Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.''',
+  '''It is triggered if <b>the average spot price in a price area exceeds 1.50 kr/kWh during a calendar month</b>.''')
+t('''I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.''', '''In October 2026 this happened in SE4, where the average was about 1.57 kr.''')
+t('''Regeringen har bekräftat att skyddet aktiveras för november i SE3 (snitt cirka 1,85 kr) och SE4 (cirka 2,64 kr). SE1 och SE2 låg långt under.''',
+  '''The government has confirmed that the support is activated for November in SE3 (average about 1.85 kr) and SE4 (about 2.64 kr). SE1 and SE2 were far below.''')
+t('''December är inte avgjord – den omfattas bara om snittet även då överstiger 1,50 kr.''', '''December is not decided – it is only covered if the average also exceeds 1.50 kr then.''')
+t('''Skyddet gäller 2026. Det finns ännu inget beslut om ett motsvarande skydd för 2027.''', '''The support applies to 2026. There is not yet any decision on similar support for 2027.''')
+t('''Så ligger din månad till just nu''', '''Where your month stands right now''')
+t('''Hämtar priser…''', '''Fetching prices…''')
+t('''Läget för november 2026''', '''The situation for November 2026''')
+t('''November blev en mycket dyr elmånad i södra halvan av landet. Så här blev snittpriset på elbörsen för hela månaden:''',
+  '''November was a very expensive month for electricity in the southern half of the country. This was the average power exchange price for the whole month:''')
+t('''Snitt november''', '''November average'''); t('''Stöd för november?''', '''Support for November?''')
+t('''SE1 Norra Norrland''', '''SE1 Northern Sweden'''); t('''SE2 Södra Norrland''', '''SE2 North-central Sweden''')
+t('''SE3 Mellersta Sverige''', '''SE3 Central Sweden'''); t('''SE4 Södra Sverige''', '''SE4 Southern Sweden''')
+t('''cirka 0,5 kr/kWh''', '''about 0.5 kr/kWh'''); t('''Nej''', '''No''')
+t('''cirka 1,85 kr/kWh''', '''about 1.85 kr/kWh'''); t('''<b>Ja</b> – 35 öre över gränsen''', '''<b>Yes</b> – 35 öre above the threshold''')
+t('''cirka 2,64 kr/kWh''', '''about 2.64 kr/kWh'''); t('''<b>Ja</b> – 1,14 kr över gränsen''', '''<b>Yes</b> – 1.14 kr above the threshold''')
+t('''Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i <b>SE3 och SE4</b>. I <b>SE1 och SE2</b> låg snittet långt under gränsen, så där blir det ingen ersättning för november.''',
+  '''The government has confirmed that the price support is activated for November in <b>SE3 and SE4</b>. In <b>SE1 and SE2</b> the average was far below the threshold, so there is no compensation for November there.''')
+t('''Stöd betalas för oktober i SE4 och för november i SE3 och SE4. Om månadsmedelpriset även överstiger 1,50 kr/kWh under december omfattas den månaden också. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027.''',
+  '''Support is paid for October in SE4 and for November in SE3 and SE4. If the monthly average price also exceeds 1.50 kr/kWh in December, that month is covered too. The Swedish Social Insurance Agency (Försäkringskassan) plans a combined payment in late winter/early spring 2027.''')
+t('''Ersättningen beräknas på 90 % av den el du använt, för den del av månadssnittet som ligger över 1,50 kr. Stödet inkluderar inte moms.''',
+  '''The compensation is calculated on 90 % of the electricity you used, for the part of the monthly average that is above 1.50 kr. The support does not include VAT.''')
+t('''Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten. Utbetalningen kommer ändå, men kan ta längre tid utan registrerat konto.''',
+  '''You do not need to apply for the support. If you have not previously registered a bank account with Försäkringskassan, you may need to provide account details when they open that option. The payment will still come, but may take longer without a registered account.''')
+t('''Gäller skyddet efter nyår?''', '''Does the support continue after New Year?''')
+t('''Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027. Något nytt skydd finns inte med i regeringens aviserade budget för 2027.''',
+  '''Not as things stand today. The price support applies to the calendar year 2026, and there is not yet any decision on similar support for 2027. No new support is included in the government's announced budget for 2027.''')
+t('''Hur fungerar skyddet?''', '''How does the support work?''')
+t('''Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.''',
+  '''The government has decided on price support (högkostnadsskydd) during 2026. It is paid if the monthly average power exchange price in a price area exceeds 1.50 kr per kWh during a calendar month. So it is <b>the average for the whole month</b> that counts, not individual expensive hours.''')
+t('''Enligt regeringens presentation den 3 november 2026 beräknas ersättningen på 90 % av den el du använt, och utgår från månadsmedelpriset – nätavgift, skatter och moms räknas inte in.''',
+  '''According to the government's presentation on 3 November 2026, the compensation is calculated on 90 % of the electricity you used and is based on the monthly average price – grid fees, taxes and VAT are not included.''')
+t('''Ett förenklat räkneexempel''', '''A simplified worked example''')
+t('''Säg att snittet i ditt elområde blir 1,60 kr/kWh en månad och att du använder 1 600 kWh. Då ligger priset 10 öre över gränsen. Ersättningen skulle bli ungefär 0,10 kr × 1 600 kWh × 90 % = <b>cirka 144 kr</b>. Det är alltså ett skydd mot extrema månader, inte en rabatt på en vanlig vinter.''',
+  '''Say the average in your price area is 1.60 kr/kWh one month and you use 1,600 kWh. The price is then 10 öre above the threshold. The compensation would be roughly 0.10 kr × 1,600 kWh × 90 % = <b>about 144 kr</b>. So it is protection against extreme months, not a discount in an ordinary winter.''')
+t('''Förenklat exempel för att visa principen. De exakta villkoren bestäms i en förordning.''', '''A simplified example to show the principle. The exact terms are set in a regulation.''')
+t('''Vem får pengarna och när?''', '''Who gets the money, and when?''')
+t('''Stöd betalas för oktober i SE4 och för november i SE3 och SE4, och för december om även decembers månadsmedelpris överstiger 1,50 kr/kWh. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027. Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten.''',
+  '''Support is paid for October in SE4 and for November in SE3 and SE4, and for December if December's monthly average price also exceeds 1.50 kr/kWh. The Swedish Social Insurance Agency (Försäkringskassan) plans a combined payment in late winter/early spring 2027. You do not need to apply for the support. If you have not previously registered a bank account with Försäkringskassan, you may need to provide account details when they open that option.''')
+t('''De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning.''',
+  '''The exact terms – for example which date decides who is entitled to compensation – are set in a separate regulation.''')
+t('''<b>Följ priset varje dag</b><span style="opacity:.85">Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.</span>''',
+  '''<b>Follow the price every day</b><span style="opacity:.85">Today's electricity price shows the 15-minute prices in your price area – today and tomorrow.</span>''')
+t('''<a href="https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/" rel="noopener" target="_blank">Regeringen – Frågor och svar om högkostnadsskyddet för el</a>''',
+  '''<a href="https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/" rel="noopener" target="_blank">Government Offices of Sweden – Q&amp;A on the electricity price support</a>''')
+t('''<a href="https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/" rel="noopener" target="_blank">Regeringen – Högkostnadsskyddet aktiveras för elområde 4</a>''',
+  '''<a href="https://www.regeringen.se/pressmeddelanden/2026/10/hogkostnadsskyddet-aktiveras-for-elomrade-4/" rel="noopener" target="_blank">Government Offices of Sweden – Price support activated for price area 4</a>''')
+t('''<a href="https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/" rel="noopener" target="_blank">Regeringen – Presentation 3 november 2026 om högkostnadsskyddets utformning</a>''',
+  '''<a href="https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/" rel="noopener" target="_blank">Government Offices of Sweden – Presentation of 3 November 2026 on the design of the price support</a>''')
+t('''<a href="https://hurbra.se/elstod-2026-hogkostnadsskydd/" rel="noopener" target="_blank">Hurbra.se – Elstöd 2026: vem får ersättning och när?</a>''',
+  '''<a href="https://hurbra.se/elstod-2026-hogkostnadsskydd/" rel="noopener" target="_blank">Hurbra.se – Electricity support 2026: who gets compensation and when?</a>''')
+t('''<a href="https://hurbra.se/elstod-november-2026/" rel="noopener" target="_blank">Hurbra.se – Elprischocken i november: så mycket kan du få i elstöd</a>''',
+  '''<a href="https://hurbra.se/elstod-november-2026/" rel="noopener" target="_blank">Hurbra.se – The November price shock: how much support you can get</a>''')
+t('''<a href="https://www.realtid.se/tt-nyhet/elprischocken-dyraste-rakningen-pa-fyra-ar/" rel="noopener" target="_blank">TT via Realtid – Elprischocken: dyraste räkningen på fyra år (november 2026)</a>''',
+  '''<a href="https://www.realtid.se/tt-nyhet/elprischocken-dyraste-rakningen-pa-fyra-ar/" rel="noopener" target="_blank">TT via Realtid – The price shock: the most expensive bill in four years (November 2026)</a>''')
+t('''<a href="https://www.tv4.se/artikel/tt-261103-elstod1-30844914/busch-elstod-for-oktober-betalas-ut-senare" rel="noopener" target="_blank">TT via TV4 – Busch: elstöd för oktober betalas ut senare</a>''',
+  '''<a href="https://www.tv4.se/artikel/tt-261103-elstod1-30844914/busch-elstod-for-oktober-betalas-ut-senare" rel="noopener" target="_blank">TT via TV4 – Busch: October support will be paid later</a>''')
+t('''<a href="https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/" rel="noopener" target="_blank">Regeringen – Frågor och svar om det tillfälliga el- och gasstödet</a>''',
+  '''<a href="https://regeringen.se/regeringens-politik/energi/fragor-och-svar-om-det-tillfalliga-el--och-gasstodet/" rel="noopener" target="_blank">Government Offices of Sweden – Q&amp;A on the temporary electricity and gas support</a>''')
+
+# ---------- Varför dyr el ----------
+t('''Därför stiger elpriset: kyla, vind, vattenmagasin, kärnkraft och gaspriser i Europa – förklarat enkelt, med läget i december 2026.''',
+  '''Why the Swedish electricity price rises: cold, wind, hydro reservoirs, nuclear power and gas prices in Europe – explained simply, with the situation in December 2026.''')
+t('''Varför är elen så dyr just nu? – Din Elvakt''', '''Why is electricity so expensive right now? – Din Elvakt''')
+t('''<a href="/guide">Energiguide</a> / Varför dyr el''', '''<a href="/guide">Energy guide</a> / Why expensive''')
+t('''Elpriset kan tredubblas från en dag till en annan. Det beror nästan alltid på samma fem saker – och på hur priset räknas fram.''',
+  '''The electricity price can triple from one day to the next. It almost always comes down to the same five things – and to how the price is set.''')
+t('''Elpriset sätts av det <b>dyraste kraftslaget som behövs</b> för att täcka efterfrågan just den kvarten.''',
+  '''The price is set by the <b>most expensive type of power needed</b> to meet demand in that particular 15-minute period.''')
+t('''Kyla, svag vind, låga vattenmagasin och kärnkraft som står still gör att dyrare el – ofta från gas i Europa – måste in.''',
+  '''Cold, weak wind, low hydro reservoirs and nuclear plants standing still mean that more expensive electricity – often from gas in Europe – is needed.''')
+t('''Södra Sverige blir dyrare än norra eftersom ledningarna mellan norr och söder inte räcker till och södra Sverige är tätare kopplat till Europa.''',
+  '''Southern Sweden becomes more expensive than the north because the lines between north and south are not enough and the south is more closely connected to Europe.''')
+t('''Så sätts elpriset – budtrappan''', '''How the price is set – the merit order''')
+t('''Varje dag lämnar elproducenterna bud på elbörsen Nord Pool för varje kvart nästa dygn. Budet speglar vad det kostar dem att producera. De billigaste budsen används först: vattenkraft, kärnkraft och vindkraft. Räcker de inte måste dyrare kraft in – kraftvärme, och import från länder där el görs av gas eller kol.''',
+  '''Every day, producers submit bids on the Nord Pool power exchange for every 15 minutes of the next day. The bid reflects what it costs them to produce. The cheapest bids are used first: hydro, nuclear and wind. If they are not enough, more expensive power is needed – combined heat and power, and imports from countries where electricity is made from gas or coal.''')
+t('''<b>Den sista, dyraste kraften som behövs sätter priset för alla.</b> Därför kan priset rusa fast det mesta av elen i Sverige är billig att producera: det räcker att lite dyr el behövs för att hela priset höjs.''',
+  '''<b>The last, most expensive power needed sets the price for everyone.</b> That is why the price can soar even though most electricity in Sweden is cheap to produce: it only takes a little expensive power for the whole price to rise.''')
+t('''Vattenkraft''', '''Hydro'''); t('''Kärnkraft''', '''Nuclear'''); t('''Vindkraft''', '''Wind'''); t('''Kraftvärme''', '''CHP'''); t('''Import''', '''Imports''')
+t('''Mild, blåsig dag''', '''Mild, windy day'''); t('''Kall, vindstilla kväll''', '''Cold, still evening''')
+t('''Kostnad att producera ↑''', '''Production cost ↑'''); t('''Mängd el som behövs →''', '''Amount of electricity needed →''')
+t('''Förenklad bild för att visa principen – inte verkliga kostnader eller mängder. En mild, blåsig dag räcker den billiga elen. En kall, vindstilla kväll behövs den dyraste.''',
+  '''A simplified picture to show the principle – not real costs or volumes. On a mild, windy day the cheap electricity is enough. On a cold, still evening the most expensive is needed.''')
+t('''De fem sakerna som styr priset''', '''The five things that drive the price''')
+t('''1. Kyla''', '''1. Cold''')
+t('''När det är kallt går värmepumpar och elelement för fullt. Efterfrågan stiger, och dyrare kraft behövs för att täcka den. Kalla dagar i hela Europa samtidigt är värst, eftersom grannländerna då också behöver mer el.''',
+  '''When it is cold, heat pumps and electric radiators run at full power. Demand rises, and more expensive power is needed to meet it. Cold days across all of Europe at once are the worst, because neighbouring countries then also need more electricity.''')
+t('''2. Vind''', '''2. Wind''')
+t('''Vindkraften kostar nästan ingenting att köra när det blåser. Kalla, gråa och vindstilla dagar – det som på danska kallas <i>dunkelflaute</i> – faller den bort precis när den behövs mest.''',
+  '''Wind power costs almost nothing to run when it is windy. On cold, grey, still days – what is called <i>dunkelflaute</i> – it disappears exactly when it is needed most.''')
+t('''3. Vatten i magasinen''', '''3. Water in the reservoirs''')
+t('''Vattenkraften är Nordens batteri. När magasinen är lägre än normalt efter en torr period blir vattnet mer värt att spara, och producenterna lägger högre bud.''',
+  '''Hydropower is the Nordic battery. When reservoirs are lower than normal after a dry period, the water is worth more to save, and producers bid higher.''')
+t('''4. Kärnkraft som står still''', '''4. Nuclear plants standing still''')
+t('''Sveriges sex reaktorer står för en stor del av elen i södra halvan av landet. Revisioner och oplanerade fel tar bort mycket billig el på en gång, och det märks direkt i SE3 och SE4.''',
+  '''Sweden's six reactors supply a large share of the electricity in the southern half of the country. Maintenance outages and unplanned faults remove a lot of cheap power at once, and it is felt immediately in SE3 and SE4.''')
+t('''5. Europa och gaspriset''', '''5. Europe and the gas price''')
+t('''Sverige är ihopkopplat med grannländerna via kablar. Där sätts elpriset ofta av gaskraftverk, så ett högre gaspris kan dra upp priset även här – särskilt i södra Sverige.''',
+  '''Sweden is connected to its neighbours by cables. There the price is often set by gas-fired power plants, so a higher gas price can push up the price here too – especially in southern Sweden.''')
+t('''Varför är södra Sverige dyrare?''', '''Why is southern Sweden more expensive?''')
+t('''Det mesta av vattenkraften finns i norr, men de flesta som använder el bor i söder. Ledningarna mellan norr och söder har ett tak. När de är fulla kan billig norrländsk el inte flyttas söderut, och SE3 och SE4 får i stället närma sig priserna i Danmark och Tyskland. Det är därför Sverige är uppdelat i fyra elområden med olika pris. Jämför områdena i <a href="/nyheter">Elprisnytt</a>.''',
+  '''Most of the hydropower is in the north, but most electricity users live in the south. The lines between north and south have a cap. When they are full, cheap power from the north cannot be moved south, and SE3 and SE4 instead move closer to prices in Denmark and Germany. That is why Sweden is divided into four price areas with different prices. Compare the areas in <a href="/nyheter">Price news</a>.''')
+t('''Varför är kvällen dyrast?''', '''Why is the evening most expensive?''')
+t('''Mellan ungefär 17 och 20 lagar folk mat, tvättar, laddar bilen och kommer hem till kalla hus – samtidigt som industrin fortfarande går och solelen är borta. Natten och mitt på dagen är ofta billigare. <a href="/idag">Dagens elpris</a> visar exakt när.''',
+  '''Between about 17:00 and 20:00 people cook, do laundry, charge their cars and come home to cold houses – while industry is still running and solar power is gone. Night-time and the middle of the day are often cheaper. <a href="/idag">Today's electricity price</a> shows exactly when.''')
+t('''Läget i början av december 2026''', '''The situation in early December 2026''')
+t('''<b>Lägre vattenmagasin</b> än normalt i Norden efter perioder med lite nederbörd, enligt branschbedömningar under hösten.''',
+  '''<b>Lower hydro reservoirs</b> than normal in the Nordics after periods of little rainfall, according to industry assessments during the autumn.''')
+t('''<b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 21 december enligt besked via Nord Pool. Forsmark 2 hade ett planerat kortstopp 27 november–2 december.''',
+  '''<b>Nuclear:</b> Ringhals 3, which has been offline since May, has had its restart postponed to 21 December according to a notice via Nord Pool. Forsmark 2 had a planned short stop from 27 November to 2 December.''')
+t('''<b>Kyla och svag vind i Europa:</b> i Danmark var november den dyraste månaden sedan 2022, med vindstilla, kalla dagar och dyr gas som förklaringar, och prognoserna pekar på en kall start på december.''',
+  '''<b>Cold and weak wind in Europe:</b> in Denmark, November was the most expensive month since 2022, explained by still, cold days and expensive gas, and forecasts point to a cold start to December.''')
+t('''Läget ändras snabbt. Uppgifterna gäller när artikeln uppdaterades.''', '''The situation changes quickly. The information applies as of when the article was updated.''')
+t('''Vad kan du göra?''', '''What can you do?''')
+t('''<b>Flytta förbrukning</b> till de billigaste timmarna – med kvartspris lönar det sig direkt.''', '''<b>Shift consumption</b> to the cheapest hours – with 15-minute pricing it pays off directly.''')
+t('''<b>Kolla ditt avtal</b> – ett tillsvidareavtal eller högt påslag kostar dig mer än det behöver.''', '''<b>Check your contract</b> – a default contract or a high mark-up can cost you more than necessary.''')
+t('''<b>Håll koll på högkostnadsskyddet</b> – blir december dyr nog kan du få pengar tillbaka.''', '''<b>Keep an eye on the price support</b> – if December is expensive enough you may get money back.''')
+t('''<b>Se när elen är billigast i dag</b><span style="opacity:.85">Kvart för kvart, i ditt elområde – med påminnelser.</span>''',
+  '''<b>See when power is cheapest today</b><span style="opacity:.85">Every 15 minutes, in your price area – with reminders.</span>''')
+t('''<a href="https://via.tt.se/pressmeddelande/4585224/elpriserna-stiger-darfor-ar-det-dyrare-just-nu?publisherId=3237273&lang=sv" rel="noopener" target="_blank">TT/Via – Elpriserna stiger, därför är det dyrare just nu</a>''',
+  '''<a href="https://via.tt.se/pressmeddelande/4585224/elpriserna-stiger-darfor-ar-det-dyrare-just-nu?publisherId=3237273&lang=sv" rel="noopener" target="_blank">TT/Via – Electricity prices are rising: why it is more expensive right now</a>''')
+t('''<a href="https://www.tv4.se/artikel/tt-261119-karnkraft1-5e95f49d/aterstart-av-reaktor-forsenas-ytterligare" rel="noopener" target="_blank">TV4/TT – Återstart av reaktor försenas ytterligare (Ringhals 3)</a>''',
+  '''<a href="https://www.tv4.se/artikel/tt-261119-karnkraft1-5e95f49d/aterstart-av-reaktor-forsenas-ytterligare" rel="noopener" target="_blank">TV4/TT – Reactor restart delayed further (Ringhals 3)</a>''')
+t('''<a href="https://hurbra.se/karnreaktorer-i-drift-16-november-2026/" rel="noopener" target="_blank">Hurbra.se – Vilka svenska kärnreaktorer är i drift?</a>''',
+  '''<a href="https://hurbra.se/karnreaktorer-i-drift-16-november-2026/" rel="noopener" target="_blank">Hurbra.se – Which Swedish nuclear reactors are running?</a>''')
+t('''<a href="https://nyheder.tv2.dk/samfund/2026-11-29-elprisen-rammer-hoejeste-niveau-i-fire-aar" rel="noopener" target="_blank">TV 2 (Danmark) – Elprisen rammer højeste niveau i fire år</a>''',
+  '''<a href="https://nyheder.tv2.dk/samfund/2026-11-29-elprisen-rammer-hoejeste-niveau-i-fire-aar" rel="noopener" target="_blank">TV 2 (Denmark, in Danish) – Electricity price hits its highest level in four years</a>''')
+t('''<a href="https://nyheter24.se/nyheter/ekonomi/privatekonomi/1518475-ny-prognos-sa-blir-elpriserna-vintern-2026-pekar-at-ett-hall" rel="noopener" target="_blank">Nyheder24 – Så blir elpriset i vinter (Svenska kraftnäts bedömning)</a>''',
+  '''<a href="https://nyheter24.se/nyheter/ekonomi/privatekonomi/1518475-ny-prognos-sa-blir-elpriserna-vintern-2026-pekar-at-ett-hall" rel="noopener" target="_blank">Nyheter24 – The electricity price this winter (Svenska kraftnät's assessment)</a>''')
+t('''Budtrappan: billig vatten-, kärn- och vindkraft först, dyr import sist. När efterfrågan är hög sätts priset av det dyraste kraftslaget som behövs.''',
+  '''The merit order: cheap hydro, nuclear and wind first, expensive imports last. When demand is high, the price is set by the most expensive type of power needed.''')
+
+# ---------- Elprisnytt ----------
+t('''Dagliga elprisnyheter för SE1–SE4: morgondagens elpris, veckans utveckling och läget för högkostnadsskyddet. Uppdateras automatiskt varje dag.''',
+  '''Daily Swedish electricity price news for SE1–SE4: tomorrow's price, the week's trend and the status of the 2026 price support. Updated automatically every day.''')
+t('''Elprisnytt – Din Elvakt''', '''Price news – Din Elvakt''')
+t('''Elprisnytt''', '''Price news''')
+t('''Dagliga uppdateringar om morgondagens elpris, veckans trend och läget för högkostnadsskyddet. Uppdateras varje dag när Nord Pool släpper priserna runt kl 13.''',
+  '''Daily updates on tomorrow's electricity price, the week's trend and the status of the price support. Updated every day when Nord Pool publishes the prices at around 13:00.''')
+t('''Senaste nytt''', '''Latest news''')
+t('''Elpriset dag för dag''', '''The price day by day''')
+t('''Hämtar elpriser…''', '''Fetching electricity prices…''')
+t('''Alla priser är spotpris i öre/kWh exklusive moms, påslag, överföringsavgift och skatt. Spotpriserna hämtas via elprisetjustnu.se, baserat på data från ENTSO-E. Priserna räknas om från euro och kan därför avvika något från elbolagens appar och andra prisvisningar. Vill du se vad du faktiskt betalar, gå till <a href="/idag">Dagens elpris</a>.''',
+  '''All prices are spot prices in öre/kWh (100 öre = 1 krona) excluding VAT, mark-up, transfer fee and tax. Spot prices are fetched via elprisetjustnu.se, based on data from ENTSO-E. They are converted from euro and may therefore differ slightly from electricity companies' apps and other price displays. To see what you actually pay, go to <a href="/idag">Today's electricity price</a>.''')
+
+# ---------- Nyheter (gemensamt) ----------
+t('''<a href="/nyheter">Elprisnytt</a> / Nyhet''', '''<a href="/nyheter">Price news</a> / News''')
+t('''Publicerad 4 december 2026 · Av Din Elvakt''', '''Published 4 December 2026 · By Din Elvakt''')
+t('''Publicerad 3 december 2026 · Av Din Elvakt''', '''Published 3 December 2026 · By Din Elvakt''')
+
+# ---------- Nyhet: elpriset rusar 4 december ----------
+t('''Elpriset rusar i södra Sverige – dyraste dagen på flera år – Din Elvakt''', '''Electricity price soars in southern Sweden – most expensive day in years – Din Elvakt''')
+t('''Elpriset rusar i södra Sverige – dyraste dagen på flera år''', '''Electricity price soars in southern Sweden – most expensive day in years''')
+t('''Fredagens elpris i SE4 blir i snitt 5,40 kr per kWh och i SE3 3,39 kr. Det är de högsta dygnspriserna på flera år, medan norra Sverige har låga priser.''',
+  '''Friday's electricity price averages 5.40 kr per kWh in SE4 and 3.39 kr in SE3. These are the highest daily prices in several years, while northern Sweden has low prices.''')
+t('''Elpriset på elbörsen för fredagen den 4 december blev mycket högt i södra och mellersta Sverige. Priserna nedan gäller elbörsen, utan nätavgift, energiskatt och moms.''',
+  '''The power exchange price for Friday 4 December was very high in southern and central Sweden. The prices below are power exchange prices, without grid fee, energy tax and VAT.''')
+t('''Snitt fredag 4 december''', '''Average Friday 4 December''')
+t('''3,39 kr/kWh – högsta dygnspriset på fyra år''', '''3.39 kr/kWh – highest daily price in four years''')
+t('''5,40 kr/kWh – med toppar över 8 kr''', '''5.40 kr/kWh – with peaks above 8 kr''')
+t('''I SE3 steg dygnssnittet med 1,44 kr jämfört med torsdagen. Under timmen 07–08 kostar elen där 5,30 kr/kWh, eller 7,15 kr med energiskatt och moms. I norra Sverige väntas däremot periodvis negativa priser.''',
+  '''In SE3 the daily average rose by 1.44 kr compared with Thursday. In the hour 07–08, electricity there costs 5.30 kr/kWh, or 7.15 kr including energy tax and VAT. In northern Sweden, by contrast, prices are expected to be negative at times.''')
+t('''Varför så dyrt?''', '''Why so expensive?''')
+t('''Enligt TT beror de höga priserna på svag vind på kontinenten och höga gaspriser, som gör elen dyrare att producera i bland annat Tyskland. Samtidigt står flera kärnkraftsreaktorer still. Ringhals 4 stoppades den 1 december på grund av ett läckage i en reaktorkylpump, med planerad återstart den 15 december. Ringhals 3 är också ur drift efter en försenad revision.''',
+  '''According to the TT news agency, the high prices are due to weak wind on the continent and high gas prices, which make electricity more expensive to produce in Germany among other places. At the same time several nuclear reactors are offline. Ringhals 4 was stopped on 1 December because of a leak in a reactor coolant pump, with a planned restart on 15 December. Ringhals 3 is also out of operation after a delayed maintenance outage.''')
+t('''Vad betyder det för dig?''', '''What does it mean for you?''')
+t('''Har du timpris eller kvartspris märks dagar som denna direkt. Undvik i möjligaste mån tvätt, disk och elbilsladdning på morgon och tidig kväll, då priset är som högst. Med fast pris påverkas du inte direkt.''',
+  '''If you have hourly or 15-minute pricing, days like this are felt directly. As far as possible, avoid laundry, dishwashing and car charging in the morning and early evening, when the price is highest. With a fixed price you are not directly affected.''')
+t('''Högkostnadsskyddet gäller även december. Om månadens medelpris i ditt elområde hamnar över 1,50 kr/kWh får du ersättning för den delen. Om det blir så avgörs av hela månadens priser, inte av enskilda dagar.''',
+  '''The price support also applies to December. If the month's average price in your price area ends up above 1.50 kr/kWh, you get compensation for that part. Whether that happens is decided by the whole month's prices, not by individual days.''')
+t('''<b>Se dagens billigaste timmar</b><span style="opacity:.85">Kolla när elen är billigast i ditt elområde i dag och i morgon.</span>''',
+  '''<b>See today's cheapest hours</b><span style="opacity:.85">Check when power is cheapest in your price area today and tomorrow.</span>''')
+t('''<a href="https://placera.se/nyheter/elpriset-i-sodra-sverige-rusar-till-hogsta-nivan-pa-flera-ar-2026-12-03" rel="noopener" target="_blank">TT via Placera – Elpriset i södra Sverige rusar till högsta nivån på flera år</a>''',
+  '''<a href="https://placera.se/nyheter/elpriset-i-sodra-sverige-rusar-till-hogsta-nivan-pa-flera-ar-2026-12-03" rel="noopener" target="_blank">TT via Placera – Electricity price in southern Sweden soars to its highest level in years</a>''')
+t('''<a href="https://www.ekuriren.se/nyheter/eskilstuna/strangnas/artikel/elpriset-hogsta-dagspris-pa-fyra-ar-i-elomrade-3/r1wnkkxl" rel="noopener" target="_blank">Eskilstuna-Kuriren – Elpriset: högsta dagspris på fyra år i elområde 3</a>''',
+  '''<a href="https://www.ekuriren.se/nyheter/eskilstuna/strangnas/artikel/elpriset-hogsta-dagspris-pa-fyra-ar-i-elomrade-3/r1wnkkxl" rel="noopener" target="_blank">Eskilstuna-Kuriren – Highest daily price in four years in price area 3</a>''')
+t('''<a href="https://finanstid.se/nytt-stopp-i-karnkraftsreaktor" rel="noopener" target="_blank">TT via Finanstid – Nytt stopp i kärnkraftsreaktor</a>''',
+  '''<a href="https://finanstid.se/nytt-stopp-i-karnkraftsreaktor" rel="noopener" target="_blank">TT via Finanstid – New stop at a nuclear reactor</a>''')
+
+# ---------- Nyhet: elstöd november ----------
+t('''Elstöd för november: aktiverat i SE3 och SE4 – Din Elvakt''', '''November price support activated in SE3 and SE4 – Din Elvakt''')
+t('''Elstöd för november: aktiverat i SE3 och SE4''', '''November price support activated in SE3 and SE4''')
+t('''Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i SE3 och SE4. I norra Sverige låg priset långt under gränsen.''',
+  '''The government has confirmed that the price support is activated for November in SE3 and SE4. In northern Sweden the price was far below the threshold.''')
+t('''Högkostnadsskyddet för el gäller under 2026 och utgår när månadsmedelpriset på elbörsen i ett elområde överstiger 1,50 kr per kWh. I oktober hände det bara i SE4, där snittet blev cirka 1,57 kr.''',
+  '''The electricity price support applies during 2026 and is paid when the monthly average power exchange price in a price area exceeds 1.50 kr per kWh. In October this only happened in SE4, where the average was about 1.57 kr.''')
+t('''I november passerade både SE3 och SE4 gränsen, medan norra Sverige låg långt under. Regeringen har bekräftat att skyddet aktiveras för november i båda områdena.''',
+  '''In November both SE3 and SE4 passed the threshold, while northern Sweden was far below. The government has confirmed that the support is activated for November in both areas.''')
+t('''Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i SE3 och SE4. Bor du där får du ersättning för november. Ett förenklat exempel i SE3: 0,35 kr × 1 600 kWh × 90 % = <b>cirka 500 kr</b>, utan moms.''',
+  '''The government has confirmed that the price support is activated for November in SE3 and SE4. If you live there, you will get compensation for November. A simplified example in SE3: 0.35 kr × 1,600 kWh × 90 % = <b>about 500 kr</b>, excluding VAT.''')
+t('''<b>Följ december i ditt elområde</b><span style="opacity:.85">Guiden om högkostnadsskyddet visar hur din månad ligger till just nu.</span>''',
+  '''<b>Follow December in your price area</b><span style="opacity:.85">The price support guide shows where your month stands right now.</span>''')
+t('''<a href="https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/" rel="noopener" target="_blank">Regeringen – Presentationsbilder från pressträffen 3 november 2026</a>''',
+  '''<a href="https://www.regeringen.se/contentassets/e505fd0dfd63491d90b8ac210629a0d8/presentationsbilder-fran-presstraff-den-3-november-2026-om-hogkostnadsskyddets-utformning/" rel="noopener" target="_blank">Government Offices of Sweden – Slides from the press conference on 3 November 2026</a>''')
+
+# ---------- Nyhet: högkostnadsskyddet upphör ----------
+t('''Högkostnadsskyddet försvinner vid nyår – det här kan du göra – Din Elvakt''', '''The price support ends at New Year – here is what you can do – Din Elvakt''')
+t('''Högkostnadsskyddet försvinner vid nyår – det här kan du göra''', '''The price support ends at New Year – here is what you can do''')
+t('''Skyddet mot extrema elpriser gäller bara 2026. Inför januari och februari, som ofta är årets kallaste månader, är det du själv som behöver hålla nere kostnaden.''',
+  '''The protection against extreme electricity prices only applies to 2026. Ahead of January and February, often the coldest months of the year, it is up to you to keep the cost down.''')
+t('''Högkostnadsskyddet för el gäller kalenderåret 2026 och löper ut den 31 december. Det finns ännu inget beslut om ett motsvarande skydd för 2027, och något nytt skydd finns inte med i regeringens aviserade budget för 2027.''',
+  '''The electricity price support applies to the calendar year 2026 and expires on 31 December. There is not yet any decision on similar support for 2027, and no new support is included in the government's announced budget for 2027.''')
+t('''Läget kan ändras, men som det ser ut i dag får hushållen själva bära hela kostnaden om januari och februari blir dyra.''',
+  '''This may change, but as things stand today households will carry the full cost themselves if January and February are expensive.''')
+t('''Tre saker du kan göra redan nu''', '''Three things you can do right now''')
+t('''<b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – kan du ha ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv, och det har ingen bindningstid, så du kan byta när du vill. <a href="/avtal">Kolla ditt avtal här.</a>''',
+  '''<b>1. Check which contract you have.</b> If you have never chosen a contract yourself – for example after moving – you may have a so-called default contract (anvisat avtal). It is often more expensive than a contract you choose yourself, and it has no lock-in period, so you can switch whenever you like. <a href="/avtal">Check your contract here.</a>''')
+t('''<b>2. Flytta förbrukningen till billiga timmar.</b> Elpriset kan skilja mycket mellan natt och kväll. Tvätt, disk och laddning av elbil gör störst skillnad. Med timpris eller kvartspris märks det direkt på räkningen. <a href="/idag">Se dagens billigaste timmar.</a>''',
+  '''<b>2. Shift consumption to cheap hours.</b> The price can differ a lot between night and evening. Laundry, dishwashing and charging an electric car make the biggest difference. With hourly or 15-minute pricing it shows directly on your bill. <a href="/idag">See today's cheapest hours.</a>''')
+t('''<b>3. Håll koll på priset.</b> Morgondagens priser släpps runt kl 13 varje dag. Sätter du en påminnelse slipper du kolla själv.''',
+  '''<b>3. Keep an eye on the price.</b> Tomorrow's prices are published at around 13:00 every day. If you set a reminder, you don't have to check yourself.''')
+t('''<b>Kolla om du betalar för mycket</b><span style="opacity:.85">Tre frågor – se vad du betalar i dag och vad du kan spara.</span>''',
+  '''<b>Check whether you pay too much</b><span style="opacity:.85">Three questions – see what you pay today and how contract types compare.</span>''')
+t('''<a href="https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-aktiveras" rel="noopener" target="_blank">Ekonomifokus – Högkostnadsskyddet för el kan aktiveras under resten av året</a>''',
+  '''<a href="https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-aktiveras" rel="noopener" target="_blank">Ekonomifokus – The electricity price support may be activated for the rest of the year</a>''')

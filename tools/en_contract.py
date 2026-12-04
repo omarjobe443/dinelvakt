@@ -183,8 +183,8 @@ CONTRACT = [
  ("$('chHead').textContent=`Elhandel per ${byM?'månad':'dag'}: ditt avtal och lägsta alternativ`;", "$('chHead').textContent=`Electricity supply per ${byM?'month':'day'}: your contract and the lowest alternative`;"),
  ("`<span><i style=\"background:#8a9aa3\"></i>Ditt avtal</span>", "`<span><i style=\"background:#8a9aa3\"></i>Your contract</span>"),
  # --- glossary
- ("const G=[['Elhandel och elnät – varför två räkningar?','Du betalar två företag. Elhandelsbolaget säljer själva elen – det kan du välja och byta fritt. Elnätsbolaget äger ledningarna till dig – det bestäms av var du bor och går inte att byta.'],",
-  "const G=[['Elhandel and elnät – why two bills?','You pay two companies. The electricity supplier (elhandelsbolag) sells the electricity itself – you can choose and switch freely. The grid company (elnätsbolag) owns the power lines to you – it is determined by where you live and cannot be changed.'],"),
+ ("const G=[['Elhandel och elnät – varför två räkningar?','Du betalar två företag. Elhandelsbolaget säljer själva elen – det kan du välja själv, men kolla uppsägningstid, bindningstid och eventuell brytavgift innan du byter. Elnätsbolaget äger ledningarna till dig – det bestäms av var du bor och går inte att byta.'],",
+  "const G=[['Elhandel and elnät – why two bills?','You pay two companies. The electricity supplier (elhandelsbolag) sells the electricity itself – you can choose it yourself, but check the notice period, fixed term and any termination fee before you switch. The grid company (elnätsbolag) owns the power lines to you – it is determined by where you live and cannot be changed.'],"),
  (" ['Spotpris','Elens grundpris, som sätts dagen innan på elbörsen Nord Pool för varje kvart. Kyla, lite vind och torrår gör det dyrt; blåsiga, milda dagar gör det billigt.'],",
   " ['Spot price (spotpris)','The base price of electricity, set the day before on the Nord Pool power exchange for every 15 minutes. Cold, little wind and dry years make it expensive; windy, mild days make it cheap.'],"),
  (" ['Elområde (SE1–SE4)','Sverige är indelat i fyra elområden. Norr har mest vattenkraft och oftast lägst pris, söder har oftast högst. Ditt område står på fakturan.'],",
@@ -200,7 +200,7 @@ CONTRACT = [
  (" ['Påslag','Elbolagets avgift utöver spotpriset, i öre per kWh. Ofta 3–10 öre. Vissa bolag har även en fast månadsavgift.'],",
   " ['Mark-up (påslag)','The supplier\\'s fee on top of the spot price, in öre per kWh. Often 3–10 öre. Some companies also charge a fixed monthly fee.'],"),
  (" ['Effektavgift','Nätavgift som beror på din högsta förbrukningstopp under månaden. Kravet på effektavgift slopades 2026 och flera stora nätbolag har pausat eller tagit bort den – men inte alla. <a href=\"/guide-effektavgift\">Läs mer</a>.'],",
-  " ['Capacity charge (effektavgift)','A grid fee based on your highest consumption peak during the month. The requirement for capacity charges was dropped in 2026 and several large grid companies have paused or removed it – but not all. <a href=\"/guide-effektavgift\" hreflang=\"sv\">Read more (in Swedish)</a>.'],"),
+  " ['Capacity charge (effektavgift)','A grid fee based on your highest consumption peak during the month. The requirement for capacity charges was dropped in 2026 and several large grid companies have paused or removed it – but not all. <a href=\"/guide-effektavgift\">Read more</a>.'],"),
  (" ['kWh (kilowattimme)','Måttet för hur mycket el du använt. En ugn på i en timme ≈ 1,5 kWh. En lägenhet använder ofta 150–300 kWh i månaden, en eluppvärmd villa 1 500–3 000 på vintern.']];",
   " ['kWh (kilowatt-hour)','The measure of how much electricity you have used. An oven on for one hour ≈ 1.5 kWh. An apartment often uses 150–300 kWh per month, an electrically heated house 1,500–3,000 in winter.']];"),
  # --- copy

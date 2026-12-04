@@ -1,6 +1,7 @@
 # Skapar de engelska sidorna i /en/ från de svenska.
-# Kör efter varje ändring i index.html, idag.html, avtal.html eller integritet.html:
-#   python3 tools/make_en.py && python3 tools/gen_guide.py
+# Kör efter VARJE ändring av en svensk sida (även nya nyheter och guider):
+#   python3 tools/gen_guide.py && python3 tools/make_en.py && python3 tools/gen_guide.py
+# (gen_guide körs igen sist så att sajtkartan får med de engelska sidorna.)
 # Om en svensk text har ändrats stoppar skriptet med ett fel som visar vilken rad
 # som behöver uppdateras här.
 import os, re, sys
@@ -20,8 +21,8 @@ def svg(p): return f'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" strok
 def nav(cur, sv_href):
     items = [('/en/today', 'today', "Today's price", 'When is power cheapest today?'),
              ('/en/contract-check', 'deal', 'Check your contract', 'Are you paying too much?'),
-             ('/nyheter', 'news', 'News (SV)', "Price news in Swedish"),
-             ('/guide', 'guide', 'Guide (SV)', 'Your electricity bill explained, in Swedish')]
+             ('/en/news', 'news', 'Price news', "Tomorrow's price and the week's trend"),
+             ('/en/guide', 'guide', 'Energy guide', 'Your electricity bill explained')]
     s = ('<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" '
          'onclick="var n=this.parentNode;n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',n.classList.contains(\'open\'))">'
          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="menu" id="menu">')
@@ -33,7 +34,7 @@ def nav(cur, sv_href):
     return s + '</div>' + pill(sv_href, cur, 'en') + '</nav>'
 
 FOOT = ('<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om" hreflang="sv">About (Swedish)</a><a href="/en/privacy">Privacy</a>'
-        '<a href="/guide" hreflang="sv">Energy guide (Swedish)</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span>'
+        '<a href="/en/guide">Energy guide</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span>'
         '<span>Estimates – not financial advice</span></footer>')
 
 VA = [("'Dina besök räknas inte längre i statistiken på den här enheten.'", "'Your visits are no longer counted in the statistics on this device.'"),
@@ -51,6 +52,7 @@ COMMON = [('<html lang="sv">', '<html lang="en">'),
           ('<p class="small mute" style="margin:6px 0 0">Nedsatt energiskatt gäller hushåll i vissa kommuner i norra Sverige. Skatten är 9,6 öre/kWh lägre exklusive moms.</p><details class="kom"><summary>Se vilka kommuner som omfattas</summary><ul><li>Samtliga kommuner i Norrbottens, Västerbottens och Jämtlands län</li><li>Sollefteå, Ånge och Örnsköldsvik</li><li>Ljusdal</li><li>Malung-Sälen, Mora, Orsa och Älvdalen</li><li>Torsby</li></ul><p>Källa: <a href="https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/energiskatter/skattpael" target="_blank" rel="noopener">Skatteverket – Skatt på el</a>. Gäller 2026.</p></details>',
            '<p class="small mute" style="margin:6px 0 0">The reduced energy tax applies to households in certain municipalities in northern Sweden. The tax is 9.6 öre/kWh lower excluding VAT.</p><details class="kom"><summary>See which municipalities qualify</summary><ul><li>All municipalities in Norrbotten, Västerbotten and Jämtland counties</li><li>Sollefteå, Ånge and Örnsköldsvik</li><li>Ljusdal</li><li>Malung-Sälen, Mora, Orsa and Älvdalen</li><li>Torsby</li></ul><p>Source: <a href="https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/energiskatter/skattpael" target="_blank" rel="noopener">Swedish Tax Agency – Tax on electricity</a> (in Swedish). Applies to 2026.</p></details>'),
          ("o[0].text=`Normal: ${oreTxt(p[0])} öre/kWh exkl. moms`;o[1].text=`Nedsatt: ${oreTxt(p[1])} öre/kWh exkl. moms`", "o[0].text=`Standard rate: ${oreTxt(p[0])} öre/kWh excl. VAT`;o[1].text=`Reduced rate: ${oreTxt(p[1])} öre/kWh excl. VAT`"),
+          ("content:'1,50 kr'", "content:'1.50 kr'"),
           ] + VA
 
 def head(s, title, desc, en_path, sv_path):
@@ -80,6 +82,7 @@ def build(src, dst, en_path, sv_path, title, desc, pairs, main=None):
     s = head(s, title, desc, en_path, sv_path)
     s = apply(s, COMMON_FOR(s) + pairs, dst)
     s = links(s)
+    s = all_links(s)
     s = re.sub(r'<nav class="top">.*?</nav>', lambda m: nav(en_path, sv_path), s, count=1, flags=re.S)
     s = re.sub(r'<footer class="ft">.*?</footer>', lambda m: FOOT, s, count=1, flags=re.S)
     left = [w for w in re.findall(r'[A-Za-zÅÄÖåäö][^<>`\'"{}]*?[åäöÅÄÖ][^<>`\'"{}]*', strip_ok(s))]
@@ -100,6 +103,75 @@ def strip_ok(s):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from en_pages import PAGES
+
+
+# ================= Genererade sidor: guider, Elprisnytt och nyheter =================
+import glob
+from tm import translate
+from tm_en import TM
+from slugs import en_path, en_slug
+from en_scripts import SCRIPTS
+
+MONTHS = {'januari': 'January', 'februari': 'February', 'mars': 'March', 'april': 'April', 'maj': 'May', 'juni': 'June', 'juli': 'July',
+          'augusti': 'August', 'september': 'September', 'oktober': 'October', 'november': 'November', 'december': 'December'}
+def en_date(d):
+    m = re.match(r'(\d{1,2}) (\w+) (\d{4})', d)
+    return f'{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}' if m and m.group(2) in MONTHS else d
+
+def all_links(s):
+    def rep(m):
+        p = m.group(1)
+        if p.startswith('/en') or not p.startswith('/') or p.startswith('//'): return m.group(0)
+        path, frag = (p.split('#', 1) + [''])[:2]
+        e = en_path(path)
+        if e is None:
+            return f'href="{p}" hreflang="sv"'
+        return f'href="{e}{"#" + frag if frag else ""}"'
+    return re.sub(r'href="(/[^"]*)"(?! hreflang="sv")', rep, s)
+
+def gen_page(src, missing):
+    slug = os.path.basename(src)[:-5]
+    s = open(src).read()
+    if slug == 'nyheter':
+        def nl(m):
+            items = re.findall(r'<a class="nitem" href="/([^"]+)"><small>([^<]*)</small><b>([^<]*)</b><span>([^<]*)</span></a>', m.group(0))
+            out = ''
+            for h, d, t_, l in items:
+                for x in (t_, l):
+                    if x not in TM: missing.add(x)
+                out += f'<a class="nitem" href="/{h}"><small>{en_date(d)}</small><b>{TM.get(t_, t_)}</b><span>{TM.get(l, l)}</span></a>'
+            return m.group(0).split('<div class="nlist">')[0] + '<div class="nlist">' + out + '</div>' + m.group(0).split('</div>', 1)[1] if items else m.group(0)
+        s = re.sub(r'<!--NYTT-->.*?<!--/NYTT-->', nl, s, count=1, flags=re.S)
+    s = re.sub(r'<nav class="top">.*?</nav>', '@@NAV@@', s, count=1, flags=re.S)
+    s = re.sub(r'<footer class="ft">.*?</footer>', '@@FOOT@@', s, count=1, flags=re.S)
+    s = re.sub(r'(Publicerad|Senast uppdaterad) (\d{1,2} \w+ \d{4})', lambda m: ('Published ' if m.group(1) == 'Publicerad' else 'Last updated ') + en_date(m.group(2)), s)
+    s = s.replace(' · Av Din Elvakt', ' · By Din Elvakt')
+    def meta(m):
+        v = m.group(2)
+        if v in TM: return f'{m.group(1)}"{TM[v]}"'
+        missing.add(v); return m.group(0)
+    s = re.sub(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=)"([^"]*)"', meta, s)
+    s = translate(s, TM, missing, skip=lambda c: c.startswith('@@') or c.startswith('Published ') or c.startswith('Last updated ') or 'class="nitem"' in c)
+    s = re.sub(r'(<li><a href="https?://[^"/]+\.se/[^"]*"[^>]*>.*?</a>)(</li>)', r'\1 <small class="sv-src">(source in Swedish)</small>\2', s)
+    s = apply(s, COMMON_FOR(s) + SCRIPTS.get(slug, []), 'en/' + slug)
+    e = en_path('/' + slug)
+    s = s.replace(f'<link rel="canonical" href="{B}/{slug}">', f'<link rel="canonical" href="{B}{e}">', 1)
+    s = all_links(s)
+    cur = {'nyheter': '/en/news'}.get(slug, '/en/news' if slug.startswith('nyhet-') else '/en/guide')
+    s = s.replace('@@NAV@@', nav(cur, '/' + slug)).replace('@@FOOT@@', FOOT)
+    return e, s
+
+missing = set(); built = []
+for src in [ROOT + 'guide.html', ROOT + 'nyheter.html'] + sorted(glob.glob(ROOT + 'guide-*.html')) + sorted(glob.glob(ROOT + 'nyhet-*.html')):
+    e, s = gen_page(src, missing)
+    open(ROOT + e.strip('/') + '.html', 'w').write(s); built.append(e)
+if missing:
+    print('\nSAKNAR ÖVERSÄTTNING (lägg till i tools/tm_en*.py):')
+    for m in sorted(missing): print('  ', repr(m[:200]))
+    sys.exit(1)
+print('Genererade engelska sidor:', ', '.join(built))
+
+# Handskrivna sidor sist (behöver all_links ovan)
 report = {}
 for p in PAGES:
     report[p['dst']] = build(p['src'], p['dst'], p['en'], p['sv'], p['title'], p['desc'], p['pairs'], p.get('main'))

@@ -62,13 +62,22 @@ VA = "<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-
 
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import langsw as _langsw
 
-def nav(cur):
+import slugs as _slugs
+
+def nav(cur, slug=''):
     s='<nav class="top"><a class="brand" href="/">Din Elvakt</a>'
     s+='<button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',n.classList.contains(\'open\'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Meny</span></button><div class="menu" id="menu">'
     for h,t,d,ic in ITEMS:
         s+='<a href="%s"%s><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg><b>%s</b><small>%s</small></a>'%(h,' aria-current="page"' if h==cur else '',ic,t,d)
-    return s+'</div>'+_langsw.pill('','/en/','sv',False)+'</nav>'
+    _e = _slugs.en_path('/' + slug)
+    return s+'</div>'+_langsw.pill('/' + slug, _e or '/en/', 'sv', bool(_e))+'</nav>'
 FOOT = '<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/om">Om Din Elvakt</a><a href="/integritet">Integritet</a><a href="/guide">Energiguide</a><span>Spotpriser via elprisetjustnu.se (data från ENTSO-E)</span><span>Uppskattningar – inte ekonomisk rådgivning</span></footer>'
+
+def _alt(slug):
+    e = _slugs.en_path('/' + slug)
+    if not e: return ''
+    B = 'https://www.dinelvakt.se'
+    return f'<link rel="alternate" hreflang="sv" href="{B}/{slug}"><link rel="alternate" hreflang="en" href="{B}{e}"><link rel="alternate" hreflang="x-default" href="{B}/{slug}">'
 
 def page(slug, title, desc, body, script='', cur='/guide'):
     return f"""<!DOCTYPE html>
@@ -95,9 +104,9 @@ def page(slug, title, desc, body, script='', cur='/guide'):
    LAYOUT: en läsbar kolumn, kort svar-ruta, CTA till verktygen, källor sist */
 {CSS}
 nav.top .brand{{gap:9px}}nav.top .brand::before{{content:'';width:28px;height:28px;flex:none;border-radius:7px;background:url(/img/icon.svg) center/contain no-repeat}}:where(a:not([class])){{color:var(--cold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}}:where(a:not([class])):hover{{text-decoration-color:currentColor}}h1,h2{{letter-spacing:-.02em}}footer.ft a{{text-decoration:none}}footer.ft a:hover{{color:var(--ink)}}:root{{--bg:light-dark(#f2f6f4,#0b1411);--brand:light-dark(#0b8a5c,#2fd38a);--hero:#081c17}}:where(a:not([class])){{color:var(--brand)}}nav.top{{background:var(--hero);border-bottom:1px solid rgba(255,255,255,.08)}}nav.top a{{color:rgba(255,255,255,.82)}}nav.top a:hover{{color:#fff}}nav.top .brand{{color:#fff}}nav.top a[aria-current]{{color:#2fd38a}}@media(max-width:760px){{nav.top a:not(.brand){{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}}nav.top a[aria-current]{{background:#2fd38a;color:#06231a;border-color:#2fd38a}}}}nav.top .burger{{display:none}}nav.top .menu{{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}}nav.top .menu small,nav.top .menu svg{{display:none}}nav.top .menu b{{font-weight:inherit}}@media(max-width:760px){{nav.top{{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:8px 16px}}nav.top .brand{{margin-right:auto}}nav.top .burger{{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;cursor:pointer}}nav.top .burger .x{{display:none}}nav.top.open .burger .x{{display:inline}}nav.top.open .burger .l{{display:none}}nav.top .menu{{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:8px;padding:12px 0 8px}}nav.top.open .menu{{display:flex}}nav.top .menu a{{display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:left;min-height:0;color:#fff}}nav.top .menu svg{{display:block;grid-row:span 2;width:42px;height:42px;padding:10px;box-sizing:border-box;border-radius:11px;background:rgba(47,211,138,.15);stroke:#2fd38a}}nav.top .menu b{{font-size:16.5px;font-weight:700;color:#fff}}nav.top .menu small{{display:block;color:rgba(255,255,255,.65);font-weight:500;font-size:13.5px}}nav.top .menu a[aria-current]{{background:rgba(47,211,138,.14);border-color:#2fd38a;color:#fff}}}}.feat{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);margin:26px 0 8px;align-items:start}}.feat-main{{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:320px;padding:clamp(24px,3vw,36px);border-radius:12px;color:#fff;text-decoration:none;background:radial-gradient(500px 300px at 90% 0%,rgba(47,211,138,.22),transparent 60%),var(--hero)}}.feat-main small{{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2fd38a}}.feat-main h2{{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.1}}.feat-main p{{margin:0;color:rgba(255,255,255,.78);font-size:17px;max-width:46ch}}.feat-main em{{font-style:normal;font-weight:700;margin-top:6px}}.feat-main:hover em{{text-decoration:underline}}.feat-list{{display:flex;flex-direction:column;border-top:1px solid var(--line)}}.feat-list a{{display:flex;flex-direction:column;gap:3px;padding:16px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}}.feat-list a:hover b{{color:var(--brand)}}.feat-list small{{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}}.feat-list b{{font-size:18px}}.feat-list span{{color:var(--mute);font-size:14.5px}}@media(max-width:760px){{.feat{{grid-template-columns:1fr}}.feat-main{{min-height:240px}}}}.kick2{{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}}.aud{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:28px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}}.aud div{{padding:18px 18px 18px 0}}.aud div+div{{padding-left:18px;border-left:1px solid var(--line)}}.aud b{{display:block;margin-bottom:4px}}.aud span{{color:var(--mute);font-size:15px}}.offer{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 8px}}.o{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}}.o small{{font-weight:800;color:var(--brand);letter-spacing:.06em}}.o h3{{margin:6px 0 6px;font-size:19px}}.o p{{margin:0;color:var(--mute);font-size:15.5px}}.rules{{padding-left:20px}}.rules li{{margin:6px 0}}.cta2{{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:34px 0 0;padding:26px;border-radius:12px;background:var(--hero);color:#fff}}.cta2 h2{{margin:0 0 4px;color:#fff}}.cta2 p{{margin:0;color:rgba(255,255,255,.75);max-width:46ch}}@media(max-width:760px){{.aud{{grid-template-columns:1fr}}.aud div+div{{padding-left:0;border-left:0;border-top:1px solid var(--line)}}.offer{{grid-template-columns:1fr}}}}</style>
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#081c17"><link rel="canonical" href="https://www.dinelvakt.se/{slug}"></head>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#081c17"><link rel="canonical" href="https://www.dinelvakt.se/{slug}">{_alt(slug)}</head>
 <body>
-{nav(cur)}
+{nav(cur, slug)}
 {body}
 {FOOT}
 {('<script>{' + script + '}</script>') if script else ''}
@@ -137,7 +146,7 @@ staten = ex[5][1]+ex[6][1]
 pages['guide-elrakningen'] = page('guide-elrakningen', 'Så läser du din elräkning', 'Elräkningen förklarad rad för rad: elhandel, elnät, energiskatt och moms. Se vart varje krona går – och vilka delar du själv kan påverka.', article(
  'guide-elrakningen', 'Så läser du din elräkning', '', 'Elräkningen',
  'Två fakturor, tio rader och en massa förkortningar. Här är vad allt betyder – och vilka delar du faktiskt kan påverka.',
- '<ul><li>Du betalar två företag: <b>elhandelsbolaget</b> för själva elen och <b>elnätsbolaget</b> för att elen kommer fram till dig.</li><li>Elhandelsbolaget kan du byta när du vill. Elnätsbolaget beror på var du bor.</li><li>Energiskatt och moms är en stor del av totalen – i vårt exempel ungefär var tredje krona.</li></ul>',
+ '<ul><li>Du betalar två företag: <b>elhandelsbolaget</b> för själva elen och <b>elnätsbolaget</b> för att elen kommer fram till dig.</li><li>Elhandelsbolaget kan du byta, men kolla först uppsägningstid, bindningstid och eventuell brytavgift. Elnätsbolaget beror på var du bor.</li><li>Energiskatt och moms är en stor del av totalen – i vårt exempel ungefär var tredje krona.</li></ul>',
  f"""
 <h2>Varför får jag två fakturor?</h2>
 <p>Sedan elmarknaden avreglerades är det två olika företag som tar betalt för din el. <b>Elhandelsbolaget</b> köper el på elbörsen och säljer den till dig. <b>Elnätsbolaget</b> äger ledningarna fram till din mätare och har monopol i sitt område. Vissa bolag samlar allt på en faktura, men det är fortfarande två avtal.</p>
@@ -191,7 +200,7 @@ pages['guide-elrakningen'] = page('guide-elrakningen', 'Så läser du din elräk
 pages['guide-elavtal'] = page('guide-elavtal', 'Kvartspris, rörligt eller fast elavtal?', 'Så väljer du elavtal: kvartspris (timpris), rörligt månadspris, fast pris och tillsvidareavtal jämförda och enkelt förklarade.', article(
  'guide-elavtal', 'Kvartspris, rörligt eller fast elavtal?', '', 'Välja elavtal',
  'Det finns fyra sorters elavtal. Vilket som är billigast beror mest på en sak: när på dygnet du använder elen.',
- '<ul><li><b>Kvartspris</b> (tidigare timpris) lönar sig om du kan flytta förbrukning till billiga timmar.</li><li><b>Rörligt månadspris</b> är enklast – du betalar månadens snitt.</li><li><b>Fast pris</b> ger trygghet men brukar kosta mer över tid.</li><li><b>Tillsvidareavtal</b> får du om du aldrig valt – byt bort det.</li></ul>',
+ '<ul><li><b>Kvartspris</b> (tidigare timpris) lönar sig om du kan flytta förbrukning till billiga timmar.</li><li><b>Rörligt månadspris</b> är enklast – du betalar månadens snitt.</li><li><b>Fast pris</b> ger trygghet men brukar kosta mer över tid.</li><li><b>Tillsvidareavtal</b> får du om du aldrig valt – jämför villkoren med andra avtal.</li></ul>',
  """
 <h2>De fyra avtalen</h2>
 <div class="scroll"><table>
@@ -199,7 +208,7 @@ pages['guide-elavtal'] = page('guide-elavtal', 'Kvartspris, rörligt eller fast 
 <tr><td><b>Kvartspris</b><br><span class="tag">förr timpris</span></td><td>Du betalar elbörsens pris för varje kvart, plus påslag.</td><td>Kan styra tvätt, disk, elbil och värme till natt och mitt på dagen.</td><td>Dyra kvällstoppar om du använder mycket el kl 17–20.</td></tr>
 <tr><td><b>Rörligt månadspris</b></td><td>Du betalar månadens snittpris, plus påslag.</td><td>Vill ha det enkelt och inte tänka på klockan.</td><td>Du tjänar inget på att använda el när den är billig.</td></tr>
 <tr><td><b>Fast pris</b></td><td>Samma pris under hela avtalstiden, ofta 1–3 år.</td><td>Vill veta exakt vad elen kostar, till exempel med snäv budget.</td><td>Avgift om du bryter i förtid. Ofta dyrare än rörligt i längden.</td></tr>
-<tr><td><b>Tillsvidare&shy;avtal</b><br><span class="tag">anvisat avtal</span></td><td>Det du automatiskt får om du inte valt själv.</td><td>Ingen.</td><td>Brukar vara bland de dyraste avtalen på marknaden.</td></tr>
+<tr><td><b>Tillsvidare&shy;avtal</b><br><span class="tag">anvisat avtal</span></td><td>Det du automatiskt får om du inte valt själv.</td><td>Ingen.</td><td>Kan vara dyrare än avtal du väljer själv.</td></tr>
 </table></div>
 
 <h2>Vad hände med timpriset?</h2>
@@ -327,8 +336,8 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <p class="meta">Förenklat exempel för att visa principen. De exakta villkoren bestäms i en förordning.</p>
 
 <h2>Vem får pengarna och när?</h2>
-<p>För oktober 2026 gäller skyddet hushåll i elområde 4. Enligt regeringen sker utbetalningen för oktober under vårvintern 2027, och de exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – ska fastställas i en särskild förordning.</p>
-<p>Tidigare elstöd har betalats ut av Försäkringskassan utan ansökan. Elstödet för januari–februari 2026, 14 till 29 öre per kWh beroende på elområde, betalades till exempel ut till den som stod på elnätsavtalet den 28 februari 2026.</p>
+<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4, och för december om även decembers månadsmedelpris överstiger 1,50 kr/kWh. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027. Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten.</p>
+<p>De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning.</p>
 """,
  ('Följ priset varje dag', 'Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.', '/idag', 'Dagens elpris'),
  [('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
@@ -466,7 +475,7 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 <tr><th>Fråga</th><th>Svar</th></tr>
 <tr><td>Hur hög är energiskatten?</td><td>36,0 öre/kWh under 2026, 45 öre med moms.</td></tr>
 <tr><td>När släpps morgondagens elpris?</td><td>Runt kl 13 dagen innan. <a href="/idag">Se dem här</a>.</td></tr>
-<tr><td>Kan jag byta elnätsbolag?</td><td>Nej, det beror på var du bor. Elhandelsbolaget kan du byta fritt.</td></tr>
+<tr><td>Kan jag byta elnätsbolag?</td><td>Nej, det beror på var du bor. Elhandelsbolaget kan du byta, men kolla först uppsägningstid, bindningstid och eventuell brytavgift.</td></tr>
 <tr><td>Bryts elen när jag byter elavtal?</td><td>Nej, aldrig. Det nya bolaget sköter bytet.</td></tr>
 </table></div>
 </main>""")
@@ -524,7 +533,7 @@ NEWS = [
 <p>Högkostnadsskyddet för el gäller kalenderåret 2026 och löper ut den 31 december. Det finns ännu inget beslut om ett motsvarande skydd för 2027, och något nytt skydd finns inte med i regeringens aviserade budget för 2027.</p>
 <p>Läget kan ändras, men som det ser ut i dag får hushållen själva bära hela kostnaden om januari och februari blir dyra.</p>
 <h2>Tre saker du kan göra redan nu</h2>
-<p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – har du troligen ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv, och det har ingen bindningstid, så du kan byta när du vill. <a href="/avtal">Kolla ditt avtal här.</a></p>
+<p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – kan du ha ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv, och det har ingen bindningstid, så du kan byta när du vill. <a href="/avtal">Kolla ditt avtal här.</a></p>
 <p><b>2. Flytta förbrukningen till billiga timmar.</b> Elpriset kan skilja mycket mellan natt och kväll. Tvätt, disk och laddning av elbil gör störst skillnad. Med timpris eller kvartspris märks det direkt på räkningen. <a href="/idag">Se dagens billigaste timmar.</a></p>
 <p><b>3. Håll koll på priset.</b> Morgondagens priser släpps runt kl 13 varje dag. Sätter du en påminnelse slipper du kolla själv.</p>
 """,

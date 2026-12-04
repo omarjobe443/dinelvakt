@@ -21,7 +21,7 @@ INDEX = [
   '<span><b>Free</b>, no account</span><span>Spot prices from the <b>power exchange</b></span>'),
  ('<span>Skapad av energiingenjör <a href="/om">Omar Jobe</a></span>', '<span>Created by energy engineer <a href="/om" hreflang="sv">Omar Jobe</a></span>'),
  ('<p class="news2">Läs också: <a href="/nyheter">Elprisnytt</a> · <a href="/guide-hogkostnadsskydd">Högkostnadsskyddet 2026</a> · <a href="/guide-varfor-dyr-el">Varför är elen så dyr?</a></p>',
-  '<p class="news2">Also read (in Swedish): <a href="/nyheter" hreflang="sv">Price news</a> · <a href="/guide-hogkostnadsskydd" hreflang="sv">Sweden’s 2026 electricity price support</a> · <a href="/guide-varfor-dyr-el" hreflang="sv">Why is electricity so expensive?</a></p>'),
+  '<p class="news2">Also read: <a href="/nyheter">Price news</a> · <a href="/guide-hogkostnadsskydd">Sweden’s 2026 electricity price support</a> · <a href="/guide-varfor-dyr-el">Why is electricity so expensive?</a></p>'),
  ('<h2>Så sänker du elräkningen</h2>', '<h2>How to lower your electricity bill</h2>'),
  ('<h3>Ha rätt avtal</h3><p class="mute" style="margin:0">Har du aldrig valt elavtal kan du ha fått ett anvisat avtal, som ofta är dyrare. Jämför påslag, månadsavgift och bindningstid innan ett eventuellt byte.</p>',
   '<h3>Choose the right contract</h3><p class="mute" style="margin:0">If you have never chosen an electricity contract, you may have been given a default contract (anvisat avtal), which is often more expensive. Compare the mark-up, monthly fee and lock-in period before any switch.</p>'),
