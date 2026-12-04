@@ -472,6 +472,27 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elpriset-rusar-4-december', date='2026-12-04', datestr='4 december 2026',
+  title='Elpriset rusar i södra Sverige – dyraste dagen på flera år',
+  lead='Fredagens elpris i SE4 blir i snitt 5,40 kr per kWh och i SE3 3,39 kr. Det är de högsta dygnspriserna på flera år, medan norra Sverige har låga priser.',
+  body="""
+<p>Elpriset på elbörsen för fredagen den 4 december blev mycket högt i södra och mellersta Sverige. Priserna nedan gäller elbörsen, utan nätavgift, energiskatt och moms.</p>
+<table><thead><tr><th>Elområde</th><th>Snitt fredag 4 december</th></tr></thead><tbody>
+<tr><td>SE3 Mellersta Sverige</td><td>3,39 kr/kWh – högsta dygnspriset på fyra år</td></tr>
+<tr><td>SE4 Södra Sverige</td><td>5,40 kr/kWh – med toppar över 8 kr</td></tr>
+</tbody></table>
+<p>I SE3 steg dygnssnittet med 1,44 kr jämfört med torsdagen. Under timmen 07–08 kostar elen där 5,30 kr/kWh, eller 7,15 kr med energiskatt och moms. I norra Sverige väntas däremot periodvis negativa priser.</p>
+<h2>Varför så dyrt?</h2>
+<p>Enligt TT beror de höga priserna på svag vind på kontinenten och höga gaspriser, som gör elen dyrare att producera i bland annat Tyskland. Samtidigt står flera kärnkraftsreaktorer still. Ringhals 4 stoppades den 1 december på grund av ett läckage i en reaktorkylpump, med planerad återstart den 15 december. Ringhals 3 är också ur drift efter en försenad revision.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Har du timpris eller kvartspris märks dagar som denna direkt. Undvik i möjligaste mån tvätt, disk och elbilsladdning på morgon och tidig kväll, då priset är som högst. Med fast pris påverkas du inte direkt.</p>
+<p>Högkostnadsskyddet gäller även december. Om månadens medelpris i ditt elområde hamnar över 1,50 kr/kWh får du ersättning för den delen. Om det blir så avgörs av hela månadens priser, inte av enskilda dagar.</p>
+""",
+  cta=('Se dagens billigaste timmar', 'Kolla när elen är billigast i ditt elområde i dag och i morgon.', '/idag', 'Till dagens priser'),
+  sources=[('TT via Placera – Elpriset i södra Sverige rusar till högsta nivån på flera år', 'https://placera.se/nyheter/elpriset-i-sodra-sverige-rusar-till-hogsta-nivan-pa-flera-ar-2026-12-03'),
+   ('Eskilstuna-Kuriren – Elpriset: högsta dagspris på fyra år i elområde 3', 'https://www.ekuriren.se/nyheter/eskilstuna/strangnas/artikel/elpriset-hogsta-dagspris-pa-fyra-ar-i-elomrade-3/r1wnkkxl'),
+   ('TT via Finanstid – Nytt stopp i kärnkraftsreaktor', 'https://finanstid.se/nytt-stopp-i-karnkraftsreaktor'),
+   ('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/')]),
  dict(slug='nyhet-elstod-november-se3-se4', date='2026-12-03', datestr='3 december 2026',
   title='Elstöd för november: aktiverat i SE3 och SE4',
   lead='Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i SE3 och SE4. I norra Sverige låg priset långt under gränsen.',
