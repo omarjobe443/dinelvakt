@@ -76,14 +76,14 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
     <a class="ch" href="/avtal"><h3>Kolla ditt elavtal</h3><span class="mute">Tre enkla frågor. Se vad du betalar, vad du kan spara och vart varje krona går. För privatpersoner och företag.</span><span class="go">Kolla mitt avtal →</span></a>
   </div>
   <div class="trust"><span><b>Gratis</b>, inget konto</span><span>Spotpriser från <b>elbörsen</b></span><span class="by"><img src="/img/omar.jpg" alt="" width="28" height="28"><span>Skapad av energiingenjör <a href="/om">Omar Jobe</a></span></span></div>
-  <p class="news2">Läs också: <a href="/nyheter">Elprisnytt</a> · <a href="/guide-hogkostnadsskydd">Blir det högkostnadsskydd?</a> · <a href="/guide-varfor-dyr-el">Varför är elen så dyr?</a></p>
+  <p class="news2">Läs också: <a href="/nyheter">Elprisnytt</a> · <a href="/guide-hogkostnadsskydd">Högkostnadsskyddet 2026</a> · <a href="/guide-varfor-dyr-el">Varför är elen så dyr?</a></p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Så sänker du elräkningen</h2>
   <div class="steps">
-    <div class="st"><h3>Ha rätt avtal</h3><p class="mute" style="margin:0">Har du aldrig valt elavtal har du troligen det dyraste. Ett byte tar fem minuter och elen bryts aldrig.</p></div>
-    <div class="st"><h3>Använd el när den är billig</h3><p class="mute" style="margin:0">Med timpris betalar du mindre om tvätt, disk och laddning körs på natten eller mitt på dagen.</p></div>
+    <div class="st"><h3>Ha rätt avtal</h3><p class="mute" style="margin:0">Har du aldrig valt elavtal kan du ha fått ett anvisat avtal, som ofta är dyrare. Jämför påslag, månadsavgift och bindningstid innan ett eventuellt byte.</p></div>
+    <div class="st"><h3>Använd el när den är billig</h3><p class="mute" style="margin:0">Med timpris kan du sänka kostnaden genom att flytta flexibel elanvändning till billigare timmar. Kör hushållsmaskiner när du är hemma och vaken.</p></div>
     <div class="st"><h3>Undvik kvällstoppen</h3><p class="mute" style="margin:0">Kl 17–20 är elen oftast dyrast. Hos vissa nätbolag kostar höga toppar dessutom extra.</p></div>
   </div>
 </div></section>
@@ -122,7 +122,7 @@ async function run(){
  const f0=label==='i dag'?from:0;let mx=f0;for(let i=f0;i<24;i++)if(v[i]!=null&&v[i]>v[mx])mx=i;
  $('stTitle').textContent=`${label==='i dag'?'Billigaste 3 timmarna kvar i dag':'Billigaste 3 timmarna i morgon'} · ${AREAS[area]}`;document.getElementById('art').setAttribute('aria-label',`Elpriset timme för timme ${label} i ${AREAS[area]}`);
  $('stBig').textContent=`kl ${hh(b.i)}–${hh(b.i+3)}`;
- $('stSub').innerHTML=`Gäller t.ex. ${CITIES[area]}. Snitt ${Math.round(b.a*100)} öre/kWh i spotpris, före moms och avgifter. Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Lägg tvätt, disk och laddning i det blå fönstret.`;
+ $('stSub').innerHTML=`Gäller t.ex. ${CITIES[area]}. Snitt ${Math.round(b.a*100)} öre/kWh i spotpris, före moms och avgifter. Dyrast ${label==='i dag'?'resten av dagen ':''}kl ${hh(mx)}–${hh(mx+1)}, ${Math.round(v[mx]*100)} öre. Med timpris kan du flytta flexibel elanvändning till de billigare timmarna. Kör hushållsmaskiner när du är hemma och vaken.`;
  draw(v,label==='i dag'?from:0,b.i)}
 $('stA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
 run();

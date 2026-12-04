@@ -122,7 +122,7 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
   <div class="step"><h2><span>3</span>Vilket elavtal har du i dag?</h2>
     <div class="opts" id="deals"></div>
     <div class="fields" id="dealField"></div>
-    <details class="q"><summary>Hur ser jag vilket avtal jag har?</summary><p>Titta på fakturan från ditt <b>elhandelsbolag</b> (där du köper själva elen) eller på deras Mina sidor. Står det <b>timpris</b> eller <b>kvartspris</b> betalar du det aktuella priset varje timme. <b>Rörligt</b> eller <b>månadspris</b> betyder snittet för månaden. <b>Fast</b> betyder samma pris hela avtalstiden. Har du aldrig valt avtal har du troligen ett <b>tillsvidareavtal</b> – ofta det dyraste av alla.</p></details>
+    <details class="q"><summary>Hur ser jag vilket avtal jag har?</summary><p>Titta på fakturan från ditt <b>elhandelsbolag</b> (där du köper själva elen) eller på deras Mina sidor. Står det <b>timpris</b> eller <b>kvartspris</b> betalar du det aktuella priset varje timme. <b>Rörligt</b> eller <b>månadspris</b> betyder snittet för månaden. <b>Fast</b> betyder samma pris hela avtalstiden. Har du aldrig valt avtal kan du ha ett <b>tillsvidareavtal</b> (anvisat avtal), som ofta är dyrare.</p></details>
     <div class="go"><button class="btn main" id="calc">Visa mitt resultat</button><span class="small mute" id="goNote"></span></div>
   </div>
 </div></section>
@@ -448,10 +448,10 @@ function analyse(){
   $('cta').innerHTML=PARTNER.url&&scenRes&&scenRes.d>=15?`<div class="cta"><div><b>Se ett avtal med lägre påslag</b><div class="small mute">Annons${PARTNER.name?' · '+esc(PARTNER.name):''}.</div></div><a class="btn main" href="${esc(PARTNER.url)}" target="_blank" rel="sponsored noopener">Se erbjudandet</a></div>`:'';
   const all=[mine,...alts];
   $('rcpts').innerHTML=all.map(o=>{const isB=o===best&&best!==mine&&(mine.total-best.total)*mf>=15,isM=o===mine;return `<div class="rc ${isB?'win':''} ${isM?'mine':''}">${isB?'<span class="tag">Lägst i perioden</span>':isM?'<span class="tag">Du i dag</span>':''}<h3>${o.n}</h3><div class="sum">${krR(o.total*mf)}<span class="small mute" style="font-size:15px"> /mån</span></div>
-    ${[['Elen (elhandel)',krR(o.el*V*mf)],['Nät + energiskatt',krR(grid*V*mf)],['Pris allt inräknat',ore(o.total/kwh)+'/kWh']].map(l=>`<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')}</div>`}).join('');
+    ${[['Elen (elhandel)',krR(o.el*V*mf)],['Nät + energiskatt',krR(grid*V*mf)],['Rörlig kostnad per kWh',ore(o.total/kwh)+'/kWh']].map(l=>`<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')}</div>`}).join('');
   // vart går pengarna
   const P=[['Själva elen (spotpris)',mine.spot,'var(--cold)','Marknadspriset på elbörsen Nord Pool. Det enda som går upp och ner med kyla, vind och vatten.'],
-    ['Elbolagets påslag',mine.fee,'#7c5cff','Elhandelsbolagets avgift utöver spotpriset. Här kan du spara genom att byta bolag.'],
+    ['Elbolagets påslag',mine.fee,'#7c5cff','Elhandelsbolagets avgift utöver spotpriset. Påslag och månadsavgift kan skilja mellan olika elhandelsavtal.'],
     ['Elnätet',kwh*net,'#8a9aa3','Det du betalar för att elen transporteras till dig. Du kan inte välja nätbolag – det beror på var du bor.'],
     ['Energiskatt',kwh*taxV(),'#c9a227',`Skatt till staten, ${oreTxt(taxV())} öre per kWh exkl. moms. Samma oavsett avtal.`],
     ...(biz?[]:[['Moms',(mine.el+grid)*.25,'var(--hot)','25 % på allt ovan. Företag drar normalt av momsen.']])];
@@ -461,7 +461,7 @@ function analyse(){
   $('parts').innerHTML=P.map(p=>`<div class="part"><i style="background:${p[2]}"></i><div><b>${p[0]}</b> <span class="mute">· ${Math.round(p[1]/PT*100)} %</span><div class="small mute">${p[3]}</div></div><b>${krR(p[1]*mf)}</b></div>`).join('');
   // åtgärder
   const A=[];
-  A.push(['Scenario: flytta el till billiga timmar',`Kör ${biz?'maskiner, laddning och uppvärmning':'tvätt, disk, torktumlare, elbilsladdning och varmvatten'} när priset är lågt – oftast på natten och mitt på dagen. Vi räknar med att 15 % av förbrukningen flyttas. Kräver timpris – då lönar sig timpris ofta mer än månadspris.`,shiftSave]);
+  A.push(['Scenario: flytta el till billiga timmar',`Kör ${biz?'maskiner, laddning och uppvärmning':'tvätt, disk, torktumlare, elbilsladdning och varmvatten'} när priset är lågt. Natten är ofta billig, men inte alltid. Kör hushållsmaskiner när du är hemma och vaken. Vi räknar med att 15 % av förbrukningen flyttas. Kräver timpris – då lönar sig timpris ofta mer än månadspris.`,shiftSave]);
   if(tempSave>5)A.push(['Scenario: sänk innetemperaturen en grad',`Antagande: 5 % lägre värmebehov per grad, räknat på den del av förbrukningen som går till uppvärmning (uppskattat ${Math.round(heatShare*100)} %).`,tempSave]);
   A.push(biz?['Håll koll på effektavgiften','Vissa elnätsbolag tar betalt för din högsta förbrukningstopp under månaden – kolla din nätfaktura. Undvik att starta stora maskiner samtidigt, särskilt vardagar kl 7–20.',null]:['Undvik kvällstoppen kl 17–20','Då är elen oftast dyrast, och hos vissa nätbolag kostar höga toppar extra (effektavgift). Laga mat och duscha gärna, men vänta med tvätt och laddning.',null]);
   $('acts').innerHTML=A.map(a=>`<div class="act"><div><h3>${a[0]}</h3><p class="small mute" style="margin:0">${a[1]}</p></div><div>${a[2]!=null?`<div class="num">${krR(a[2])}</div><div class="small mute" style="text-align:right">per månad</div>`:''}</div></div>`).join('');
@@ -489,7 +489,7 @@ const G=[['Elhandel och elnät – varför två räkningar?','Du betalar två f�
  ['Timpris / kvartspris','Du betalar spotpriset just när du använder elen. Billigast för den som kan flytta förbrukning till natt och mitt på dagen.'],
  ['Rörligt månadspris','Du betalar månadens snittpris. Enkelt, men du tjänar inget på att använda el när den är billig.'],
  ['Fast pris','Samma pris under hela avtalstiden, ofta 1–3 år. Ger trygghet men brukar kosta mer i längden, och det kan kosta att bryta avtalet i förtid.'],
- ['Tillsvidareavtal (anvisat avtal)','Det du får om du aldrig valt något själv. Ofta det dyraste alternativet – värt att byta från direkt.'],
+ ['Tillsvidareavtal (anvisat avtal)','Det du får om du aldrig valt något själv. Ofta dyrare än avtal man väljer själv – jämför påslag, månadsavgift och bindningstid.'],
  ['Påslag','Elbolagets avgift utöver spotpriset, i öre per kWh. Ofta 3–10 öre. Vissa bolag har även en fast månadsavgift.'],
  ['Effektavgift','Nätavgift som beror på din högsta förbrukningstopp under månaden. Kravet på effektavgift slopades 2026 och flera stora nätbolag har pausat eller tagit bort den – men inte alla. <a href="/guide-effektavgift">Läs mer</a>.'],
  ['kWh (kilowattimme)','Måttet för hur mycket el du använt. En ugn på i en timme ≈ 1,5 kWh. En lägenhet använder ofta 150–300 kWh i månaden, en eluppvärmd villa 1 500–3 000 på vintern.']];
