@@ -1,15 +1,16 @@
 # Svenska sökvägar -> engelska sökvägar.
 SLUG_EN = {
     '': '', 'idag': 'today', 'avtal': 'contract-check', 'integritet': 'privacy',
-    'nyheter': 'news', 'guide': 'guide',
+    'nyheter': 'news', 'guide': 'guide', 'om': 'about',
     'guide-elrakningen': 'guide-electricity-bill', 'guide-elavtal': 'guide-contract-types',
     'guide-effektavgift': 'guide-capacity-charges', 'guide-hogkostnadsskydd': 'guide-price-support-2026',
     'guide-varfor-dyr-el': 'guide-why-electricity-is-expensive',
+    'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
     'nyhet-elpriset-rusar-4-december': 'news-price-soars-4-december',
     'nyhet-elstod-november-se3-se4': 'news-november-support-se3-se4',
     'nyhet-hogkostnadsskyddet-upphor': 'news-price-support-ends',
 }
-NO_EN = {'om'}  # sidor som bara finns på svenska
+NO_EN = set()  # sidor som bara finns på svenska
 
 def en_slug(sv):
     if sv in SLUG_EN: return SLUG_EN[sv]

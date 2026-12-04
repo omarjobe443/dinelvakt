@@ -43,7 +43,7 @@ t('''Runt kl 13 dagen innan. <a href="/idag">Se dem här</a>.''', '''Around 13:0
 t('''Kan jag byta elnätsbolag?''', '''Can I switch grid company?''')
 t('''Nej, det beror på var du bor. Elhandelsbolaget kan du byta, men kolla först uppsägningstid, bindningstid och eventuell brytavgift.''', '''No, it depends on where you live. You can choose another electricity supplier, but first check your notice period, fixed term and any termination fee.''')
 t('''Bryts elen när jag byter elavtal?''', '''Is the power cut off when I switch contract?''')
-t('''Nej, aldrig. Det nya bolaget sköter bytet.''', '''No, never. The new company handles the switch.''')
+t('''Nej. Ett vanligt byte av elhandelsföretag avbryter inte elleveransen. Det nya företaget anmäler bytet, men kontrollera om du själv behöver säga upp ditt nuvarande avtal.''', '''No. A normal change of electricity supplier does not interrupt your electricity supply. The new supplier registers the change, but check whether you need to cancel your current contract yourself.''')
 
 # ---------- Effektavgift ----------
 t('''Effektavgiften förklarad: vad den är, vilka elnätsbolag som har den hösten 2026 och hur du håller nere dina effekttoppar.''',
@@ -102,9 +102,9 @@ t('''<a href="https://www.svt.se/nyheter/inrikes/ebba-busch-om-effektavgifterna-
 # ---------- Elavtal ----------
 t('''Så väljer du elavtal: kvartspris (timpris), rörligt månadspris, fast pris och tillsvidareavtal jämförda och enkelt förklarade.''',
   '''How to choose an electricity contract in Sweden: 15-minute (hourly) pricing, variable monthly price, fixed price and default contracts compared and explained.''')
-t('''Kvartspris, rörligt eller fast elavtal? – Din Elvakt''', '''15-minute, variable or fixed price? – Din Elvakt''')
+t('''Kvartspris, rörligt eller fast elavtal? – Din Elvakt''', '''15-minute, monthly or fixed-price contract? – Din Elvakt''')
 t('''<a href="/guide">Energiguide</a> / Välja elavtal''', '''<a href="/guide">Energy guide</a> / Choosing a contract''')
-t('''Kvartspris, rörligt eller fast elavtal?''', '''15-minute, variable or fixed-price contract?''')
+t('''Kvartspris, rörligt eller fast elavtal?''', '''15-minute, monthly or fixed-price contract?''')
 t('''Det finns fyra sorters elavtal. Vilket som är billigast beror mest på en sak: när på dygnet du använder elen.''',
   '''There are four kinds of electricity contract. Which one is cheapest depends mostly on one thing: when during the day you use electricity.''')
 t('''<b>Kvartspris</b> (tidigare timpris) lönar sig om du kan flytta förbrukning till billiga timmar.''',
@@ -148,8 +148,8 @@ t('''<b>Påslag och månadsavgift</b> – jämför totalen för din förbrukning
 t('''<b>Bindningstid och uppsägningstid</b> – rörliga avtal brukar gå att säga upp med en månad.''', '''<b>Lock-in and notice period</b> – variable contracts can usually be cancelled with one month's notice.''')
 t('''<b>Brytavgift</b> om du har fast pris i dag.''', '''<b>Early termination fee</b> if you have a fixed price today.''')
 t('''<b>Tilläggstjänster</b> som du inte behöver men betalar för.''', '''<b>Add-on services</b> that you don't need but pay for.''')
-t('''Själva bytet är enkelt: du tecknar avtal med det nya bolaget, och de sköter uppsägningen av det gamla. Elen bryts aldrig. Du behöver ditt anläggnings-ID, som står på fakturan.''',
-  '''The switch itself is simple: you sign a contract with the new company, and they handle cancelling the old one. The power is never cut off. You need your facility ID (anläggnings-ID), which is on your bill.''')
+t('''Själva bytet är enkelt: du tecknar avtal med det nya bolaget, som anmäler bytet. Kontrollera om du själv behöver säga upp ditt nuvarande avtal. Ett vanligt byte avbryter inte elleveransen. Du behöver ditt anläggnings-ID, som står på fakturan.''',
+  '''The switch itself is simple: you sign a contract with the new company, which registers the change. Check whether you need to cancel your current contract yourself. A normal switch does not interrupt your electricity supply. You need your facility ID (anläggnings-ID), which is on your bill.''')
 t('''<b>Vilket avtal är billigast för dig?</b><span style="opacity:.85">Ladda upp din förbrukning eller svara på tre frågor – vi räknar på riktiga priser.</span>''',
   '''<b>Which contract is cheapest for you?</b><span style="opacity:.85">Upload your consumption or answer three questions – we calculate with real prices.</span>''')
 t('''<a href="https://www.svt.se/nyheter/lokalt/smaland/tre-fragor-om-kvartspris-i-staller-for-timpris-pa-el" rel="noopener" target="_blank">SVT – Tre frågor om kvartspris i stället för timpris</a>''',
@@ -162,9 +162,9 @@ t('''<a href="https://www.energimarknadsbyran.se/" rel="noopener" target="_blank
 # ---------- Elräkningen ----------
 t('''Elräkningen förklarad rad för rad: elhandel, elnät, energiskatt och moms. Se vart varje krona går – och vilka delar du själv kan påverka.''',
   '''The Swedish electricity bill explained line by line: supply, grid, energy tax and VAT. See where every krona goes – and which parts you can influence.''')
-t('''Så läser du din elräkning – Din Elvakt''', '''How to read your electricity bill – Din Elvakt''')
+t('''Så läser du din elräkning – Din Elvakt''', '''Understanding your Swedish electricity bill – Din Elvakt''')
 t('''<a href="/guide">Energiguide</a> / Elräkningen''', '''<a href="/guide">Energy guide</a> / The electricity bill''')
-t('''Så läser du din elräkning''', '''How to read your electricity bill''')
+t('''Så läser du din elräkning''', '''Understanding your Swedish electricity bill''')
 t('''Två fakturor, tio rader och en massa förkortningar. Här är vad allt betyder – och vilka delar du faktiskt kan påverka.''',
   '''Two bills, ten lines and lots of abbreviations. Here is what it all means – and which parts you can actually influence.''')
 t('''Du betalar två företag: <b>elhandelsbolaget</b> för själva elen och <b>elnätsbolaget</b> för att elen kommer fram till dig.''',
@@ -246,5 +246,6 @@ t('''Spotpris (själva elen)''', '''Spot price (the electricity itself)''')
 t('''Överföringsavgift, 30 öre/kWh''', '''Transfer fee, 30 öre/kWh''')
 
 from tm_en2 import P2
-P += P2
+from tm_en3 import P3
+P += P2 + P3
 TM = dict(P)

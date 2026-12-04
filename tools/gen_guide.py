@@ -229,7 +229,7 @@ pages['guide-elavtal'] = page('guide-elavtal', 'Kvartspris, rörligt eller fast 
 <li><b>Brytavgift</b> om du har fast pris i dag.</li>
 <li><b>Tilläggstjänster</b> som du inte behöver men betalar för.</li>
 </ul>
-<p>Själva bytet är enkelt: du tecknar avtal med det nya bolaget, och de sköter uppsägningen av det gamla. Elen bryts aldrig. Du behöver ditt anläggnings-ID, som står på fakturan.</p>
+<p>Själva bytet är enkelt: du tecknar avtal med det nya bolaget, som anmäler bytet. Kontrollera om du själv behöver säga upp ditt nuvarande avtal. Ett vanligt byte avbryter inte elleveransen. Du behöver ditt anläggnings-ID, som står på fakturan.</p>
 """,
  ('Vilket avtal är billigast för dig?', 'Ladda upp din förbrukning eller svara på tre frågor – vi räknar på riktiga priser.', '/avtal', 'Jämför avtal'),
  [('SVT – Tre frågor om kvartspris i stället för timpris', 'https://www.svt.se/nyheter/lokalt/smaland/tre-fragor-om-kvartspris-i-staller-for-timpris-pa-el'),
@@ -422,7 +422,8 @@ pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så
 # ---------- Om ----------
 pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar Jobe, energiingenjör i Stockholm som arbetar med solcells-, batteri- och laddboxprojekt. Raka svar om elen – utan säljsnack.', """<main class="wrap">
 <h1>Om Din Elvakt</h1>
-<p class="lead">Raka svar om elen – av en energiingenjör, utan säljsnack.</p>
+<p class="lead">Din Elvakt är en oberoende svensk informationssajt som har skapats av Omar Jobe, energiingenjör i Stockholm. Syftet är att göra elpriser, elavtal och elräkningar lättare att förstå och att hjälpa hushåll och småföretag att fatta välgrundade beslut om sin elanvändning.</p>
+<p class="meta">Senast uppdaterad """+UPD+"""</p>
 <div class="card" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:22px 0">
 <img src="/img/omar.jpg" alt="Omar Jobe, grundare av Din Elvakt" width="150" height="150" style="border-radius:50%;object-fit:cover;flex:none">
 <div style="flex:1 1 260px"><b style="font-size:22px;font-stretch:85%">Omar Jobe</b><br><span class="meta">Grundare av Din Elvakt · Stockholm</span>
@@ -451,16 +452,159 @@ pages['om'] = page('om', 'Om Din Elvakt', 'Din Elvakt drivs av Omar Jobe, energi
 <li><b>Din data stannar hos dig.</b> Din förbrukningsfil läses bara i din egen webbläsare. <a href="/integritet">Läs mer om integritet</a>.</li>
 </ul>
 
+<h2>Hur sajten finansieras</h2>
+<p>Din Elvakt har i dag inga intäkter: inga annonser, inga betalda samarbeten och inga provisioner. Om sajten i framtiden får intäkter, till exempel via annonslänkar, kommer de alltid att vara tydligt märkta och aldrig påverka uträkningarna. Integritetstexten uppdateras innan något sådant införs.</p>
+
 <h2>Hör av dig</h2>
 <p>Har du en fråga om din elräkning, ett tips eller hittat ett fel? Mejla <b>dinelvakt@gmail.com</b> eller skriv till mig på <a href="https://www.linkedin.com/in/omar-j-32abab380/" rel="noopener" target="_blank">LinkedIn</a> – jag läser allt.</p>
 </main>""", '', '/om')
 
 # ---------- Hub ----------
+# ---------- 6. Elområden ----------
+pages['guide-elomraden'] = page('guide-elomraden', 'Elområden SE1–SE4 – vad betyder de?', 'Sveriges fyra elområden förklarade: SE1 Luleå, SE2 Sundsvall, SE3 Stockholm och SE4 Malmö. Så vet du vilket du tillhör och varför priset kan skilja.', article(
+ 'guide-elomraden', 'Elområden SE1–SE4 – vad betyder de?', '', 'Elområden',
+ 'Sverige är uppdelat i fyra elområden med var sitt elpris. Så vet du vilket du tillhör – och varför priset ibland skiljer mycket mellan dem.',
+ '<ul><li>Sedan den 1 november 2011 är Sverige indelat i fyra elområden: <b>SE1 Luleå, SE2 Sundsvall, SE3 Stockholm och SE4 Malmö</b>.</li><li>Elområdet avgör vilket spotpris du betalar. Det beror på var elen används, inte på var ditt elbolag finns.</li><li>Ditt elområde står på fakturan. Bor du nära en gräns är det adressen som avgör.</li></ul>',
+ """
+<h2>De fyra elområdena</h2>
+<div class="scroll"><table>
+<tr><th>Elområde</th><th>Exempel på orter</th><th>Vanligt prisläge</th></tr>
+<tr><td><b>SE1</b> Luleå</td><td>Luleå, Kiruna, Skellefteå</td><td>Oftast lägst</td></tr>
+<tr><td><b>SE2</b> Sundsvall</td><td>Sundsvall, Östersund, Härnösand</td><td>Oftast lågt</td></tr>
+<tr><td><b>SE3</b> Stockholm</td><td>Stockholm, Göteborg, Uppsala, Karlstad</td><td>Ofta högre</td></tr>
+<tr><td><b>SE4</b> Malmö</td><td>Malmö, Helsingborg, Kalmar, Växjö</td><td>Oftast högst</td></tr>
+</table></div>
+<p class="meta">Prisläget är en generell bild. Vissa dagar är priset detsamma i flera elområden, och ibland kan ordningen se annorlunda ut.</p>
+
+<h2>Varför finns elområden?</h2>
+<p>Elområdena infördes av Svenska kraftnät den 1 november 2011. Gränserna går där överföringen i stamnätet ofta är begränsad. När ledningarna mellan områdena räcker till blir priset ofta detsamma i flera områden. När de inte räcker till kan priserna skilja sig åt.</p>
+<p>Prisskillnader mellan norra och södra Sverige kan bland annat uppstå när överföringskapaciteten mellan elområdena är begränsad. Priserna påverkas också av var elen produceras och används, vädret och handeln med omgivande elmarknader. Läs mer i <a href="/guide-varfor-dyr-el">Varför är elen så dyr just nu?</a></p>
+
+<h2>Hur vet jag vilket elområde jag bor i?</h2>
+<ul>
+<li><b>Titta på fakturan</b> från ditt elhandelsföretag. Elområdet står ofta som SE1–SE4 eller som elområde 1–4.</li>
+<li><b>Fråga ditt elnätsföretag</b> om du inte har någon faktura än, till exempel efter en flytt.</li>
+<li><b>Använd en jämförelsetjänst</b> som frågar efter postnummer, till exempel Elpriskollen hos Energimarknadsinspektionen.</li>
+</ul>
+<p>Några kommuner ligger på gränsen mellan två elområden. Där är det adressen som avgör.</p>
+
+<h2>Vad betyder elområdet för mig?</h2>
+<p>Med kvartspris eller timpris följer ditt pris spotpriset i elområdet för varje kvart eller timme. Med månadspris betalar du elhandlarens månadspris för området. Fastprisavtal kan också erbjudas till olika priser i olika elområden. Energiskatt och moms beror inte på elområdet. Högkostnadsskyddet 2026 räknas per elområde.</p>
+
+<h2>Kan indelningen ändras?</h2>
+<p>Svenska kraftnät utreder på regeringens uppdrag alternativa elområdesindelningar, bland annat en sammanslagning av SE1 och SE2. Det är en utredning, inget beslut.</p>
+""",
+ ('Jämför elområdena i dag', 'Elprisnytt visar dagens och morgondagens pris i alla fyra elområden.', '/nyheter', 'Till Elprisnytt'),
+ [('Nord Pool – Changes in Elspot from 1 November 2011 (engelska)', 'https://nordpoolgroup.com/en/message-center-container/newsroom/exchange-message-list/2011/Q4/No-562011---Changes-in-Elspot-from-1-November-2011'),
+  ('SVT – Elpriskollen: elpriset i olika elområden', 'https://www.svt.se/datajournalistik/elpriskollen/'),
+  ('Svenska kraftnät – Frågor och svar från aktörsmöte 5 november 2025 om elområdesindelning', 'https://www.svk.se/4af4b3/contentassets/1e1f7bbfa32d4894b8359bb44a65fd1a/fragor-och-svar-fran-aktorsmote-20251105.pdf'),
+  ('Energimarknadsinspektionen – Elpriskollen', 'https://elpriskollen.se/')]))
+
+# ---------- 7. Energiskatt ----------
+pages['guide-energiskatt'] = page('guide-energiskatt', 'Energiskatt på el – och nedsatt skatt i norr', 'Energiskatten på el 2026 och 2027, vem som tar ut den och vilka kommuner i norra Sverige som har nedsatt energiskatt.', article(
+ 'guide-energiskatt', 'Energiskatt på el – och nedsatt skatt i norr', '', 'Energiskatt',
+ 'Energiskatten är densamma oavsett elavtal och tas ut via elnätsfakturan. I vissa kommuner i norra Sverige är den lägre.',
+ '<ul><li>2026 är energiskatten <b>36,0 öre/kWh</b>, eller 45 öre med moms. Den sänktes från 43,9 öre den 1 januari 2026.</li><li>2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms.</li><li>I vissa kommuner i norra Sverige är skatten <b>9,6 öre lägre</b> för hushåll och företag i tjänstesektorn.</li></ul>',
+ """
+<h2>Vad är energiskatt?</h2>
+<p>Energiskatt är en skatt till staten för varje kilowattimme el du använder. Den är densamma oavsett vilket elhandelsföretag eller avtal du har. Elnätsföretaget redovisar skatten och tar ut den via elnätsfakturan. Moms på 25 % läggs även på energiskatten.</p>
+<p>Eftersom skatten tas ut per kWh sänker en lägre elanvändning den totala energiskatt du betalar.</p>
+
+<h2>Skattesatser</h2>
+<div class="scroll"><table>
+<tr><th>År</th><th>Exkl. moms</th><th>Inkl. moms</th><th>Nedsatt skatt, exkl. moms</th></tr>
+<tr><td>2026</td><td>36,0 öre/kWh</td><td>45,0 öre/kWh</td><td>26,4 öre/kWh</td></tr>
+<tr><td>2027</td><td>36,2 öre/kWh</td><td>45,25 öre/kWh</td><td>26,6 öre/kWh</td></tr>
+</table></div>
+
+<h2>Vilka kommuner har nedsatt energiskatt?</h2>
+<ul>
+<li>Samtliga kommuner i Norrbottens, Västerbottens och Jämtlands län</li>
+<li>Sollefteå, Ånge och Örnsköldsvik i Västernorrlands län</li>
+<li>Ljusdal i Gävleborgs län</li>
+<li>Malung-Sälen, Mora, Orsa och Älvdalen i Dalarnas län</li>
+<li>Torsby i Värmlands län</li>
+</ul>
+<p>Nedsättningen gäller hushåll och företag i tjänstesektorn. El som används i till exempel industriell verksamhet, yrkesmässigt jord- eller skogsbruk, yrkesmässig vattenbruksverksamhet, landström eller tåg omfattas inte.</p>
+
+<h2>Behöver jag ansöka?</h2>
+<p>Nej. Avdraget görs av den som överför elen till dig, oftast elnätsföretaget. Du kan kontrollera att det stämmer genom att titta på energiskatten på elnätsfakturan: 2026 ska den vara 26,4 öre/kWh exklusive moms, eller 33 öre med moms.</p>
+
+<h2>Räkneexempel för 2026</h2>
+<div class="scroll"><table>
+<tr><th>Förbrukning per år</th><th>Energiskatt inkl. moms</th><th>Med nedsatt skatt</th></tr>
+<tr><td>2 000 kWh (lägenhet)</td><td>900 kr</td><td>660 kr</td></tr>
+<tr><td>20 000 kWh (eluppvärmd villa)</td><td>9 000 kr</td><td>6 600 kr</td></tr>
+</table></div>
+""",
+ ('Räkna med rätt skattesats', 'I kalkylen på Dagens elpris kan du välja normal eller nedsatt energiskatt.', '/idag', 'Till Dagens elpris'),
+ [('Skatteverket – Skatt på el', 'https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/energiskatter/skattpael'),
+  ('Skatteverket – Sänkt skatt på el 1 januari 2026', 'https://www.skatteverket.se/foretag/skatterochavdrag/punktskatter/nyheterinompunktskatter/2025/nyheterinompunktskatter/sanktskattpael1januari2026.5.1522bf3f19aea8075ba96f.html'),
+  ('Svensk författningssamling – SFS 2026:1859 om energiskatt på el för 2027', 'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-11/SFS2026-1859.pdf')]))
+
+# ---------- 8. Ny i Sverige ----------
+pages['guide-ny-i-sverige'] = page('guide-ny-i-sverige', 'Ny i Sverige? Så fungerar elavtal och elräkningen', 'En enkel ingång för dig som är ny i Sverige eller har flyttat in i din första bostad: två fakturor, avtalsformer, elområden, skatt och vad du ska leta efter på fakturan.', article(
+ 'guide-ny-i-sverige', 'Ny i Sverige? Så fungerar elavtal och elräkningen', '', 'Ny i Sverige',
+ 'En snabb översikt för dig som är ny i Sverige eller har flyttat in i din första bostad: vem du betalar, vad du kan välja och vad du ska leta efter på fakturan.',
+ '<ul><li>Du betalar två företag: <b>elhandelsföretaget</b> för själva elen och <b>elnätsföretaget</b> för överföringen.</li><li>Elhandelsföretaget väljer du själv. Elnätsföretaget beror på var du bor.</li><li>Väljer du inget elavtal får du ett <b>anvisat avtal</b>, som ofta är dyrare än ett avtal du väljer själv.</li></ul>',
+ """
+<h2>1. Betalar du för elen själv?</h2>
+<p>Kontrollera först ditt hyresavtal eller fråga hyresvärden eller bostadsrättsföreningen om hushållselen ingår. I många hyreslägenheter betalar du hushållselen själv, medan värmen ofta ingår i hyran. Ansvarar du själv för elen behöver du normalt både ett elnätsavtal och ett elhandelsavtal.</p>
+
+<h2>2. Två företag, två avtal</h2>
+<p><b>Elnätsföretaget</b> äger ledningarna fram till din bostad. Det bestäms av adressen och går inte att byta. <b>Elhandelsföretaget</b> säljer elen till dig, och där kan du välja bland många företag. Vissa företag skickar en gemensam faktura, men det är fortfarande två avtal. <a href="/guide-elrakningen">Så läser du din elräkning</a>.</p>
+
+<h2>3. Välj avtalsform</h2>
+<ul>
+<li><b>Kvartspris eller timpris</b> – priset följer elbörsen varje kvart respektive timme.</li>
+<li><b>Rörligt månadspris</b> – du betalar månadens snittpris.</li>
+<li><b>Fast pris</b> – samma pris under hela avtalstiden.</li>
+<li><b>Anvisat avtal</b> – det du får om du inte väljer själv. Du kan när som helst välja ett annat elavtal, och uppsägningstiden får vara högst 14 dagar.</li>
+</ul>
+<p><a href="/guide-elavtal">Jämför avtalsformerna</a>.</p>
+
+<h2>4. Ta reda på ditt elområde</h2>
+<p>Sverige är indelat i fyra elområden, SE1–SE4, med olika elpris. Elområdet beror på var du bor. <a href="/guide-elomraden">Läs om elområdena</a>.</p>
+
+<h2>5. Skatt och moms</h2>
+<p>Ovanpå elpriset betalar du energiskatt och 25 % moms. Energiskatten tas ut via elnätsfakturan och är lägre i vissa kommuner i norra Sverige. <a href="/guide-energiskatt">Läs om energiskatten</a>.</p>
+
+<h2>Det här ska du leta efter på fakturan</h2>
+<div class="scroll"><table>
+<tr><th>Ord på fakturan</th><th>Vad det betyder</th></tr>
+<tr><td>Elområde (SE1–SE4)</td><td>Vilket elpris du följer</td></tr>
+<tr><td>Anläggnings-ID</td><td>Numret för din elanslutning, behövs när du tecknar elavtal</td></tr>
+<tr><td>Beräknad årsförbrukning</td><td>Hur mycket el du använder per år, i kWh</td></tr>
+<tr><td>Påslag</td><td>Elhandelsföretagets avgift ovanpå spotpriset</td></tr>
+<tr><td>Månadsavgift eller fast avgift</td><td>Fast avgift till elhandelsföretaget</td></tr>
+<tr><td>Överföringsavgift och nätabonnemang</td><td>Det du betalar elnätsföretaget</td></tr>
+<tr><td>Energiskatt och moms</td><td>Skatter till staten</td></tr>
+<tr><td>Anvisat avtal eller tillsvidareavtal</td><td>Du har inte valt något elavtal själv</td></tr>
+</table></div>
+
+<h2>Hitta din årsförbrukning</h2>
+<p>Den står ofta som beräknad årsförbrukning på fakturan. Du kan också logga in på elnätsföretagets Mina sidor och titta under förbrukning eller mätvärden. Har du nyss flyttat in kan du använda den tidigare förbrukningen för bostaden som en grov uppskattning, om du får tillgång till den.</p>
+
+<h2>Här kan du få hjälp</h2>
+<ul>
+<li><b>Energimarknadsbyrån</b> ger oberoende råd om elavtal och elmarknaden.</li>
+<li><b>Elpriskollen</b> hos Energimarknadsinspektionen jämför elavtal och finns även på engelska.</li>
+<li><b>Kommunens energi- och klimatrådgivning</b> ger kostnadsfria och opartiska råd.</li>
+</ul>
+""",
+ ('Kolla ditt elavtal', 'Svara på tre frågor och se vad du betalar och hur avtalsformerna jämför sig.', '/avtal', 'Kolla mitt avtal'),
+ [('Energimarknadsbyrån – oberoende råd om elavtal', 'https://www.energimarknadsbyran.se/'),
+  ('Energimarknadsinspektionen – About Elpriskollen (engelska)', 'https://elpriskollen.se/sidor-engelska/about-elpriskollen.html'),
+  ('Riksdagen – Prop. 2016/17:13 Anvisade elavtal (högst 14 dagars uppsägningstid)', 'https://data.riksdagen.se/dokument/H40313')]))
+
 ARTS = [('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Får du pengar tillbaka i december? Live-mätare för ditt elområde.', 'Aktuellt', True),
         ('guide-varfor-dyr-el', 'Varför är elen så dyr just nu?', 'Budtrappan, kylan, vinden och kärnkraften – därför hoppar priset, och läget i december.', 'Aktuellt', False),
         ('guide-elrakningen', 'Så läser du din elräkning', 'Två fakturor, tio rader – vart varje krona går och vad du kan påverka.', 'Börja här', False),
         ('guide-elavtal', 'Kvartspris, rörligt eller fast?', 'De fyra elavtalen jämförda – och tre frågor som avgör vilket du ska välja.', 'Välja avtal', False),
-        ('guide-effektavgift', 'Effektavgift – vad gäller nu?', 'Kravet slopades 2026. Så ser det ut hos Ellevio, E.ON, Vattenfall och andra.', 'Elnät', False)]
+        ('guide-effektavgift', 'Effektavgift – vad gäller nu?', 'Kravet slopades 2026. Så ser det ut hos Ellevio, E.ON, Vattenfall och andra.', 'Elnät', False),
+        ('guide-elomraden', 'Elområden SE1–SE4', 'Varför priset skiljer mellan norr och söder – och hur du ser vilket område du tillhör.', 'Elpriset', False),
+        ('guide-energiskatt', 'Energiskatt och nedsatt skatt i norr', 'Skattesatser 2026 och 2027, och vilka kommuner som har lägre energiskatt.', 'Skatt', False),
+        ('guide-ny-i-sverige', 'Ny i Sverige?', 'Två fakturor, avtalsformer, elområden och vad du ska leta efter på fakturan.', 'Börja här', False)]
 FEAT = 'guide-varfor-dyr-el'
 _f = [a for a in ARTS if a[0] == FEAT][0]
 cards = (f'<div class="feat"><a class="feat-main" href="/{_f[0]}"><small>Mest läst · {_f[3]}</small><h2>{_f[1]}</h2><p>{_f[2]}</p><em>Läs guiden →</em></a><div class="feat-list">'
@@ -476,7 +620,7 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 <tr><td>Hur hög är energiskatten?</td><td>36,0 öre/kWh under 2026, 45 öre med moms.</td></tr>
 <tr><td>När släpps morgondagens elpris?</td><td>Runt kl 13 dagen innan. <a href="/idag">Se dem här</a>.</td></tr>
 <tr><td>Kan jag byta elnätsbolag?</td><td>Nej, det beror på var du bor. Elhandelsbolaget kan du byta, men kolla först uppsägningstid, bindningstid och eventuell brytavgift.</td></tr>
-<tr><td>Bryts elen när jag byter elavtal?</td><td>Nej, aldrig. Det nya bolaget sköter bytet.</td></tr>
+<tr><td>Bryts elen när jag byter elavtal?</td><td>Nej. Ett vanligt byte av elhandelsföretag avbryter inte elleveransen. Det nya företaget anmäler bytet, men kontrollera om du själv behöver säga upp ditt nuvarande avtal.</td></tr>
 </table></div>
 </main>""")
 
