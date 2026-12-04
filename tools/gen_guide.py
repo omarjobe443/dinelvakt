@@ -370,7 +370,7 @@ def merit_svg():
 pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så dyr just nu?', 'Därför stiger elpriset: kyla, vind, vattenmagasin, kärnkraft och gaspriser i Europa – förklarat enkelt, med läget i december 2026.', article(
  'guide-varfor-dyr-el', 'Varför är elen så dyr just nu?', '', 'Varför dyr el',
  'Elpriset kan tredubblas från en dag till en annan. Det beror nästan alltid på samma fem saker – och på hur priset räknas fram.',
- '<ul><li>Elpriset sätts av det <b>dyraste kraftslaget som behövs</b> för att täcka efterfrågan just den kvarten.</li><li>Kyla, svag vind, låga vattenmagasin och kärnkraft som står still gör att dyrare el – ofta från gas i Europa – måste in.</li><li>Södra Sverige blir dyrare än norra eftersom ledningarna mellan norr och söder inte räcker till och södra Sverige är tätare kopplat till Europa.</li></ul>',
+ '<ul><li>Elpriset sätts av det <b>dyraste kraftslaget som behövs</b> för att täcka efterfrågan just den kvarten.</li><li>Kyla, svag vind, låga vattenmagasin och kärnkraft som står still gör att dyrare el – ofta från gas i Europa – måste in.</li><li>Prisskillnader mellan norra och södra Sverige kan bland annat uppstå när överföringskapaciteten mellan elområdena är begränsad. Priserna påverkas också av var elen produceras och används, vädret och handeln med omgivande elmarknader.</li></ul>',
  f"""
 <h2>Så sätts elpriset – budtrappan</h2>
 <p>Varje dag lämnar elproducenterna bud på elbörsen Nord Pool för varje kvart nästa dygn. Budet speglar vad det kostar dem att producera. De billigaste budsen används först: vattenkraft, kärnkraft och vindkraft. Räcker de inte måste dyrare kraft in – kraftvärme, och import från länder där el görs av gas eller kol.</p>
@@ -533,14 +533,15 @@ NEWS = [
 <p>Högkostnadsskyddet för el gäller kalenderåret 2026 och löper ut den 31 december. Det finns ännu inget beslut om ett motsvarande skydd för 2027, och något nytt skydd finns inte med i regeringens aviserade budget för 2027.</p>
 <p>Läget kan ändras, men som det ser ut i dag får hushållen själva bära hela kostnaden om januari och februari blir dyra.</p>
 <h2>Tre saker du kan göra redan nu</h2>
-<p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – kan du ha ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv, och det har ingen bindningstid, så du kan byta när du vill. <a href="/avtal">Kolla ditt avtal här.</a></p>
+<p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – kan du ha ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv. Om du har ett anvisat avtal kan du när som helst välja ett annat elavtal. Uppsägningstiden får vara högst 14 dagar. <a href="/avtal">Kolla ditt avtal här.</a></p>
 <p><b>2. Flytta förbrukningen till billiga timmar.</b> Elpriset kan skilja mycket mellan natt och kväll. Tvätt, disk och laddning av elbil gör störst skillnad. Med timpris eller kvartspris märks det direkt på räkningen. <a href="/idag">Se dagens billigaste timmar.</a></p>
 <p><b>3. Håll koll på priset.</b> Morgondagens priser släpps runt kl 13 varje dag. Sätter du en påminnelse slipper du kolla själv.</p>
 """,
   cta=('Kolla om du betalar för mycket', 'Tre frågor – se vad du betalar i dag och vad du kan spara.', '/avtal', 'Kolla mitt avtal'),
   sources=[('TT via TV4 – Busch: elstöd för oktober betalas ut senare', 'https://www.tv4.se/artikel/tt-261103-elstod1-30844914/busch-elstod-for-oktober-betalas-ut-senare'),
    ('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
-   ('Ekonomifokus – Högkostnadsskyddet för el kan aktiveras under resten av året', 'https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-aktiveras')]),
+   ('Ekonomifokus – Högkostnadsskyddet för el kan aktiveras under resten av året', 'https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-aktiveras'),
+   ('Riksdagen – Prop. 2016/17:13 Anvisade elavtal (högst 14 dagars uppsägningstid)', 'https://data.riksdagen.se/dokument/H40313')]),
 ]
 
 def news_article(n):
