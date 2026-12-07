@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cold);outline-offse
 .feed{display:grid;gap:14px}
 .news{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.6vw,26px)}
 .news.top{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.news.top .meta{color:inherit;opacity:.7}
+.news.top .meta{color:inherit;opacity:.7}.news.top a{color:light-dark(#2fd38a,#0b6b46)}.bars{position:relative;margin-left:30px}.bars .gl{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(127,127,127,.4);pointer-events:none}.bars .gl span{position:absolute;right:100%;margin-right:6px;transform:translateY(-50%);font-size:11px;font-weight:400;opacity:.75;white-space:nowrap}.hrs{margin-left:30px}
 .kick{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink);margin-bottom:8px}
 .news.top .kick{background:var(--cold);color:#fff}
 .bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:90px;margin:14px 0 4px}
@@ -79,7 +79,7 @@ const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
 const dayName=t=>new Date(t).toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long',timeZone:TZ});
-const ore=v=>Math.round(v*100)+' öre';
+const NLOC='sv-SE',ore=v=>Math.round(v*100)+' öre';
 const kr=v=>v.toFixed(2).replace('.',',')+' kr';
 const hh=h=>String(h).padStart(2,'0');
 let area=st.get('ek_area')||'SE3';if(!AREAS[area])area='SE3';
@@ -98,15 +98,16 @@ const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
 function stats(dd){const h=dd.h.map((v,i)=>[v,i]).filter(x=>x[0]!=null);const mx=h.reduce((a,b)=>b[0]>a[0]?b:a),mn=h.reduce((a,b)=>b[0]<a[0]?b:a);
   let best=null;for(let i=0;i+3<=24;i++){const w=dd.h.slice(i,i+3);if(w.some(v=>v==null))continue;const a=avg(w);if(!best||a<best.a)best={i,a}}
   return {avg:avg(dd.all),max:mx,min:mn,best}}
-function bars(dd,dark){const v=dd.h.map(x=>x??0),lo=Math.min(...v),hi=Math.max(...v),top=Math.max(hi,.01);
+function bars(dd,dark){const v=dd.h.map(x=>x??0),lo=Math.min(...v),hi=Math.max(...v),st=[.001,.002,.005,.01,.02,.025,.05,.1,.2,.25,.5,1,2,5].find(x=>Math.max(hi,.01)/x<=3)||5,top=Math.max(st,Math.ceil(hi/st-1e-9)*st);
+  let gl='';for(let t=st;t<=top+1e-9;t+=st)gl+=`<b class="gl" style="bottom:${(t/top*100).toFixed(1)}%"><span>${(Math.round(t*1e4)/100).toLocaleString(NLOC,{maximumFractionDigits:1})}</span></b>`;
   const col=x=>{const r=(x-lo)/((hi-lo)||1),a=[23,162,198],b=[255,79,31];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
-  return `<div class="bars" role="img" aria-label="Timpriser under dygnet">${v.map((x,i)=>`<i style="height:${Math.max(2,Math.max(0,x)/top*100).toFixed(0)}%;background:${col(x)}" title="${hh(i)}:00 ${ore(x)}"></i>`).join('')}</div><div class="hrs"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`}
+  return `<div class="bars" role="img" aria-label="Timpriser under dygnet">${gl}${v.map((x,i)=>`<i style="height:${Math.max(2,Math.max(0,x)/top*100).toFixed(0)}%;background:${col(x)}" title="${hh(i)}:00 ${ore(x)}"></i>`).join('')}</div><div class="hrs"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`}
 function dayStory(label,t,dd,ref,top){
   const s=stats(dd),name=LONG[area];let trend='';
   if(ref){const p=(s.avg/ref-1)*100;trend=Math.abs(p)<3?' – ungefär som dagen innan':` – ${Math.abs(Math.round(p))} % ${p>0?'dyrare':'billigare'} än dagen innan`}
   const head=`${label}: elpriset i ${esc(AREAS[area])} landar på ${ore(s.avg)} i snitt`;
   const body=`Snittpriset i ${name} blir ${ore(s.avg)}/kWh${trend}. Dyrast är det kl ${hh(s.max[1])}–${hh((s.max[1]+1)%24)} (${ore(s.max[0])}) och billigast kl ${hh(s.min[1])}–${hh((s.min[1]+1)%24)} (${ore(s.min[0])}).`+(s.best?` De tre billigaste timmarna är kl ${hh(s.best.i)}–${hh((s.best.i+3)%24)}. Schemalägg elbilsladdning om det passar. Kör hushållsmaskiner när du är hemma och vaken.`:'')+(s.max[1]>=16&&s.max[1]<=20?' Toppen kommer på kvällen, när efterfrågan är som störst.':'')+(top?' <a href="/guide-varfor-dyr-el">Varför är elen dyr?</a>':'');
-  return `<article class="news${top?' top':''}"><span class="kick">${label}</span><h2>${head}</h2><p>${body}</p>${bars(dd)}<p class="meta" style="margin-top:8px">${esc(dayName(t))} · spotpris exkl. moms</p></article>`}
+  return `<article class="news${top?' top':''}"><span class="kick">${label}</span><h2>${head}</h2><p>${body}</p>${bars(dd)}<p class="meta" style="margin-top:8px">${esc(dayName(t))} · spotpris i öre/kWh, exkl. moms</p></article>`}
 
 async function run(){
   document.querySelectorAll('#areas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));

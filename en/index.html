@@ -68,6 +68,7 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
       <div class="big" id="stBig">–</div>
       <p class="mute" id="stSub" style="margin:0 0 8px;font-size:14.5px">Fetching today's prices…</p>
       <svg id="art" viewBox="0 0 480 220" role="img" aria-label="Electricity price hour by hour today"></svg>
+      <p class="small mute" id="artCap" style="margin:6px 0 0"></p>
       <p class="mute" id="stFoot" style="font-size:13px;margin:6px 0 0">Blue = cheap, red = expensive. <a href="/en/today">See your estimated cost per kWh, every 15 minutes and reminders →</a></p>
       <p class="dstat" id="stData" aria-live="polite"></p>
     </div>
@@ -105,15 +106,21 @@ const EX=[1.10,1.04,.98,.84,1.00,1.01,.87,.95,1.01,1.17,1.10,1.21,1.38,1.47,1.45
 const expQ=d=>{const [y,m,dd]=d.split('-').map(Number),ls=mo=>{const t=new Date(Date.UTC(y,mo,0));return t.getUTCDate()-t.getUTCDay()};return m===3&&dd===ls(3)?92:m===10&&dd===ls(10)?100:96};
 const DLOC='en-GB',DS={ok:'Price data up to date',part:'Price data partly up to date',got:'Fetched',at:(d,t)=>d+' at '+t,src:'Source: elprisetjustnu.se, based on ENTSO-E',fail:w=>`Price data could not be updated. The latest prices fetched on ${w} are shown. Check the current price with your electricity supplier.`,inc:'Some 15-minute periods are missing from today\'s price data.',tom:'Tomorrow\'s prices are still missing.',bad:'Price data missing',none:'Current prices are not available. Recommendations and calculations are therefore not shown right now.',title:'Today\'s electricity price'};
 const fmtAt=a=>DS.at(new Date(a).toLocaleDateString(DLOC,{day:'numeric',month:'short',timeZone:TZ}),new Date(a).toLocaleTimeString(DLOC,{hour:'2-digit',minute:'2-digit',timeZone:TZ}));
+const LOC='en-GB',CAP={unit:'öre/kWh',txt:(a,b)=>`The bars show the hourly spot price in öre/kWh (1 öre = 0.01 SEK), excluding VAT and fees. Lowest ${a} öre, highest ${b} öre.`};
 let area=st.get('ek_area')||'SE3';if(!AREAS[area])area='SE3';
 async function hours(a,d){const [y,m,dd]=d.split('-');for(const u of [`https://www.elprisetjustnu.se/api/v1/prices/${y}/${m}-${dd}_${a}.json`,`/api/prices?area=${a}&date=${d}`]){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(!Array.isArray(j)||!j.length)continue;
  const s=Array(24).fill(0),n=Array(24).fill(0);let q=0;for(const p of j){const t=new Date(p.time_start),h=+t.toLocaleTimeString('sv-SE',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2)%24;s[h]+=+p.SEK_per_kWh;n[h]++;q+=Math.max(1,Math.round(((p.time_end?new Date(p.time_end):t.getTime()+9e5)-t)/9e5))}
  return {v:s.map((v,i)=>n[i]?v/n[i]:null),q}}catch(e){}}return null}
-function draw(v,from,win){const W=480,H=190,bw=W/24,vals=v.map(x=>x??0),mx=Math.max(...vals,.01)*1.08,lo=Math.min(...vals),hi=Math.max(...vals);
+function draw(v,from,win){const W=480,H=190,L=36,bw=(W-L)/24,vals=v.map(x=>x??0),lo=Math.min(...vals),hi=Math.max(...vals),mn=Math.min(0,lo);
+ const st=[.001,.002,.005,.01,.02,.025,.05,.1,.2,.25,.5,1,2,5].find(x=>(hi-mn||.01)/x<=4)||5,mx=Math.max(st,Math.ceil(hi*1.05/st)*st),Y=x=>20+(H-20)*(1-(x-mn)/(mx-mn));
  const col=x=>{const r=(x-lo)/((hi-lo)||1),a=[23,162,198],b=[255,79,31];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*r)).join(',')})`};
- let o=win!=null?`<rect x="${win*bw}" y="0" width="${3*bw}" height="${H}" fill="#17a2c6" opacity=".14" rx="6"/><text x="${(win+1.5)*bw}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">cheapest</text>`:'';
- o+=vals.map((x,i)=>`<rect x="${(i*bw+2).toFixed(1)}" y="${(H-Math.max(0,x)/mx*(H-20)).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(Math.max(0,x)/mx*(H-20)).toFixed(1)}" rx="2" fill="${col(x)}" opacity="${i<from?.35:1}"><title>${hh(i)}:00 – ${Math.round(x*100)} öre</title></rect>`).join('');
- o+=[0,6,12,18].map(h=>`<text x="${h*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${hh(h)}</text>`).join('');
+ const fo=t=>((Math.round(t*1e4)/100)||0).toLocaleString(LOC,{maximumFractionDigits:1});
+ let o='';for(let t=Math.ceil(mn/st-1e-9)*st;t<=mx+1e-9;t+=st)o+=`<line x1="${L}" x2="${W}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" stroke="currentColor" opacity=".13"/><text x="${L-5}" y="${(Y(t)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fo(t)}</text>`;
+ if(win!=null)o+=`<rect x="${L+win*bw}" y="0" width="${3*bw}" height="${H}" fill="#17a2c6" opacity=".14" rx="6"/><text x="${L+(win+1.5)*bw}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#17a2c6">cheapest</text>`;
+ o+=vals.map((x,i)=>`<rect x="${(L+i*bw+2).toFixed(1)}" y="${Y(Math.max(0,x)).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${Math.abs(Y(x)-Y(0)).toFixed(1)}" rx="2" fill="${col(x)}" opacity="${i<from?.35:1}"><title>${hh(i)}:00 – ${fo(x)} öre</title></rect>`).join('');
+ o+=[0,6,12,18].map(h=>`<text x="${L+h*bw}" y="${H+20}" font-size="13" fill="currentColor" opacity=".6">${hh(h)}</text>`).join('');
+ o+=`<text x="0" y="11" font-size="11" fill="currentColor" opacity=".7">${CAP.unit}</text>`;
+ $('artCap').textContent=CAP.txt(fo(lo),fo(hi));
  const s=$('art');s.style.color='var(--ink)';s.innerHTML=o}
 function best(v,from){let b=null;for(let i=from;i+3<=24;i++){const w=v.slice(i,i+3);if(w.some(x=>x==null))continue;const a=(w[0]+w[1]+w[2])/3;if(!b||a<b.a)b={i,a}}return b}
 async function run(){
@@ -122,7 +129,7 @@ async function run(){
  const dT=ymd(now),dM=ymd(now+864e5),ck='ek_pc_'+area;let T=await hours(area,dT),M=T?await hours(area,dM):null,at=Date.now(),cached=false;
  if(T)st.set(ck,{d:dT,at,T,M});else{const c=st.get(ck);if(c&&c.d===dT&&c.T){T=c.T;M=c.M;at=c.at;cached=true}}
  const notes=[];if(cached)notes.push(DS.fail(fmtAt(at)));if(T&&T.q<expQ(dT))notes.push(DS.inc);if(M&&M.q<expQ(dM))M=null;if(T&&!M&&nowH>=14)notes.push(DS.tom);
- const show=x=>['stBig','art','stFoot'].forEach(id=>$(id).style.display=x?'':'none');
+ const show=x=>['stBig','art','artCap','stFoot'].forEach(id=>$(id).style.display=x?'':'none');
  if(!T){show(false);$('stTitle').textContent=DS.title;$('stSub').textContent=DS.none;$('stData').innerHTML=`<span class="dot r"></span><b>${DS.bad}</b><br>${DS.src}`;return}
  show(true);$('stData').innerHTML=`<span class="dot ${notes.length?'y':'g'}"></span><b>${notes.length?DS.part:DS.ok}</b> · ${DS.got} ${fmtAt(at)}${notes.length?'<br>'+notes.join(' '):''}<br>${DS.src}`;
  let v=T.v,label='today',from=nowH,b=best(v,nowH);
