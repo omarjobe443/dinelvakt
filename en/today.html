@@ -246,7 +246,7 @@ function render(){if(dstate==='red'||!slots.length)return;
  const ref=cur?cur.spot:av;
  $('nowPrice').innerHTML=`${Math.round(shown(ref)*100)}<small> öre/kWh</small>`;
  const rel=(ref-mn)/((mx-mn)||1);
- const L=rel<.33?['Cheap now','#0e7490']:rel<.66?['Normal','#5b6b73']:['Expensive now – wait','#c2410c'];
+ const L=(mx-mn)<.1?['Small price difference today','#5b6b73']:rel<.33?['Cheap now','#0e7490']:rel<.66?['Normal','#5b6b73']:['Higher right now','#c2410c'];
  $('lvl').textContent=cur?L[0]:'Daily average';$('lvl').style.background=L[1];$('lvl').style.color='#fff';
  const b2=best(8,Math.max(ni,0));
  if(b2){const st=slots[b2.i].t,en=new Date(st.getTime()+72e5),d1=dayLbl(st),d2=dayLbl(new Date(en.getTime()-1));$('nextCheap').textContent=`Cheapest 2 hours: ${d1===d2?`${hm(st)}–${hm(en)} ${d1}`:`${hm(st)} ${d1}–${hm(en)} ${d2}`} (${ore(shown(b2.a))})`}else $('nextCheap').textContent='';
