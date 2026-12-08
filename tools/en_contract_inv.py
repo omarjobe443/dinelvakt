@@ -35,7 +35,7 @@ DROP = ["const ILOC='sv-SE',INVT={pf:'Fakturaperiod från',pt:'till',cover:(a,b,
  "[['Elen (elhandel)',krR(o.el*V*mf)],['Nät + energiskatt',krR(grid*V*mf)],['Rörlig kostnad per kWh',ore(o.total/kwh)+'/kWh']]",
  '`Din uppskattade elkostnad, ${krR(mine.total*mf)} i månaden, delas upp så här. Fasta avgifter som nätabonnemang och månadsavgift tillkommer.`',
  "stop.push('Filen innehåller dygns- eller månadsvärden. Välj <b>timvärden</b> eller kvartsvärden när du exporterar från elnätsbolaget.')"]
-NEW = [("const ILOC='sv-SE',INVT={pf:'Fakturaperiod från',pt:'till',quick:(a,b)=>`Uppskattningen gäller en genomsnittlig månad och använder priser från ${a}–${b}. Ladda upp din förbrukningsfil för att "
+NEW = [("const ILOC='sv-SE',INVT={pf:'Fakturaperiod från',pt:'till',quick:(a,b)=>`Uppskattningen gäller en genomsnittlig månad och använder priser från ${a}–${String(b).replace(/\\.$/,'')}. Ladda upp din förbrukningsfil för att "
   "räkna på en exakt fakturaperiod.`,el:'Uppskattad elhandelskostnad',elWho:'Från ditt elhandelsbolag: spotpris, påslag och fast månadsavgift',spot:'Spotpris',fee:'Påslag och andra rörliga "
   "elhandelskostnader',mfee:'Elhandlarens fasta månadsavgift',mfeeNo:'Fast månadsavgift (ej ifylld)',net:'Uppskattad elnätskostnad och energiskatt',netWho:'Från ditt elnätsbolag: överföring, "
   "energiskatt och fasta nätavgifter',grid:'Rörlig överföringsavgift',tax:'Energiskatt',nfix:'Fast nätavgift, kr (valfritt)',peak:'Effektavgift, kr (valfritt)',sum:'Delsumma',tot:'Uppskattad "
@@ -65,7 +65,7 @@ NEW = [("const ILOC='sv-SE',INVT={pf:'Fakturaperiod från',pt:'till',quick:(a,b)
   "korrekt jämförelse med timpris behöver du ladda upp tim- eller kvartsvärden.',dayHour:'Filen innehåller dagsvärden. Spotpriset för ditt timprisavtal räknas därför med dygnets genomsnittspris och "
   "kan skilja sig från fakturan.',dayAct:' Besparingen kan inte räknas ut med dagsvärden.',ivDay:'1 dygn (dagsvärden)',stopLong:'Filen innehåller vecko- eller månadsvärden. Välj <b>timvärden</b>, "
   "kvartsvärden eller dagsvärden när du exporterar från elnätsbolaget.',rcHA:'Timpris eller rörligt månadspris?',rcHD:'Jämför ditt avtal med ett annat månadsprisavtal',rcHX:'Jämför avtalstyper'};",
-  "const ILOC='en-GB',INVT={pf:'Billing period from',pt:'to',quick:(a,b)=>`The estimate is for an average month and uses prices from ${a}–${b}. Upload your consumption file to calculate an exact "
+  "const ILOC='en-GB',INVT={pf:'Billing period from',pt:'to',quick:(a,b)=>`The estimate is for an average month and uses prices from ${a}–${String(b).replace(/\\.$/,'')}. Upload your consumption file to calculate an exact "
   "billing period.`,el:'Estimated electricity supply cost',elWho:'From your electricity supplier: spot price, markup (påslag) and fixed monthly fee',spot:'Spot price',fee:'Markup and other variable "
   "supply costs',mfee:'Supplier\\'s fixed monthly fee',mfeeNo:'Fixed monthly fee (not entered)',net:'Estimated grid cost and energy tax',netWho:'From your grid company (elnätsbolag): transmission, "
   "energy tax and fixed grid fees',grid:'Variable transmission fee (överföringsavgift)',tax:'Energy tax (energiskatt)',nfix:'Fixed grid fee, SEK (optional)',peak:'Capacity charge (effektavgift), SEK "

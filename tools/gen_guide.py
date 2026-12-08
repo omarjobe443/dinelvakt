@@ -53,9 +53,10 @@ footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
 """
 
-NAV_ITEMS = [('/idag', 'Dagens elpris'), ('/avtal', 'Kolla ditt avtal'), ('/nyheter', 'Elprisnytt'), ('/guide', 'Energiguide')]
+NAV_ITEMS = [('/idag', 'Dagens elpris'), ('/avtal', 'Kolla ditt avtal'), ('/dag', 'Räkna på din dag'), ('/nyheter', 'Elprisnytt'), ('/guide', 'Energiguide')]
 ITEMS=[('/idag','Dagens elpris','När är elen billigast i dag?','<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>'),
 ('/avtal','Kolla ditt avtal','Betalar du för mycket?','<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/>'),
+('/dag','Räkna på din dag','Vad kostar din el i dag?','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'),
 ('/nyheter','Elprisnytt','Morgondagens pris och veckans trend','<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'),
 ('/guide','Energiguide','Elräkningen förklarad enkelt','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>')]
 VA = "<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Dina besök räknas inte längre i statistiken på den här enheten.':'Dina besök räknas i statistiken igen.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>\n"

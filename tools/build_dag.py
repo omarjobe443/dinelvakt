@@ -5,7 +5,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 S = R + 'tools/dag_src/'
 src = open(R + 'idag.html', encoding='utf-8').read()
 head, rest = src.split('<body>\n', 1)
-nav = re.search(r'<nav class="top">.*?</nav>', rest, re.S).group(0).replace(' aria-current="page"', '')
+nav = re.search(r'<nav class="top">.*?</nav>', rest, re.S).group(0).replace(' aria-current="page"', '').replace('<a href="/dag"><svg', '<a href="/dag" aria-current="page"><svg')
 foot = re.search(r'<footer class="ft">.*?</footer>', rest, re.S).group(0)
 tail = rest[rest.index('<script>(function(){var h=location.hash'):]
 TITLE = 'Räkna på din dag – Din Elvakt'
