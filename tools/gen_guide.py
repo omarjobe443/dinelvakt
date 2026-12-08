@@ -175,6 +175,7 @@ pages['guide-elrakningen'] = page('guide-elrakningen', 'Så läser du din elräk
 <p>Beror på hur stor huvudsäkring du har, till exempel 16, 20 eller 25 ampere. Större säkring kostar mer. Har du onödigt stor säkring kan du sänka den – prata med en elektriker först.</p>
 <h3>Överföringsavgift (rörlig nätavgift)</h3>
 <p>Ett pris per kWh för att elen transporteras till dig. Hos vissa nätbolag varierar den med tid på dygnet eller året.</p>
+<p>Många nätbolag höjer nätavgiften den 1 januari 2027. <a href="/nyhet-natavgiften-hojs-2027">Läs mer i vår nyhet.</a></p>
 <h3>Effektavgift</h3>
 <p>Finns bara hos vissa nätbolag. Den baseras på dina högsta förbrukningstoppar, inte på hur mycket el du använder totalt. <a href="/guide-effektavgift">Läs vår guide om effektavgift</a>.</p>
 <h3>Energiskatt</h3>
@@ -628,6 +629,48 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-natavgiften-hojs-2027', date='2026-12-08', datestr='8 december 2026',
+  title='Nätavgiften höjs vid nyår för många – så mycket dyrare blir det',
+  lead='Vattenfall och Ellevio höjer elnätsavgiften med ungefär 5 procent den 1 januari 2027. Nätbolaget kan du inte byta, men du kan se vad höjningen betyder för dig.',
+  body="""
+<p>Vattenfall Eldistribution höjer elnätsavgiften med i snitt 5 procent från årsskiftet. Höjningen gäller omkring 900 000 hushåll och företag. Enligt Vattenfall beror den främst på att det har blivit dyrare att bygga elnät.</p>
+<p>Ellevio höjer i snitt med 4,8 procent från den 1 januari. Myndighetsavgifterna hos Ellevio går samtidigt upp från 132 till 175 kr per kund och år.</p>
+<table><thead><tr><th>Nätbolag</th><th>Lägenhet</th><th>Villa</th></tr></thead><tbody>
+<tr><td>Vattenfall</td><td>cirka 14 kr mer per månad</td><td>cirka 68 kr mer per månad (helt eller delvis eluppvärmd)</td></tr>
+<tr><td>Ellevio</td><td>5–10 kr mer per månad</td><td>25–61 kr mer per månad (16–25 A)</td></tr>
+<tr><td>Mälarenergi Elnät</td><td>cirka 25 kr mindre per månad</td><td>cirka 21 kr mer per månad (20 A)</td></tr>
+</tbody></table>
+<p>Hur mycket det blir för just dig beror på din säkring, hur mycket el du använder och vilket abonnemang du har.</p>
+<h2>Vad kan du göra?</h2>
+<p>Nätavgiften är en egen del av elräkningen. Du kan inte välja nätbolag, det bestäms av var du bor. Däremot kan du byta elhandelsbolag och välja ett billigare elavtal. Ditt nätbolag ska meddela dig vad som ändras.</p>
+""",
+  cta=('Förstå din elräkning', 'Se vad nätavgiften, energiskatten och elpriset betyder på fakturan.', '/guide-elrakningen', 'Till guiden'),
+  sources=[('Ellevio – Nya elnätspriser hos Ellevio 1 januari 2027', 'https://www.ellevio.se/nyheter/pressmeddelanden/nya-elnatspriser-hos-ellevio-1-januari-2027/'),
+   ('TT via TV4 – Vattenfall höjer elnätsavgiften igen', 'https://www.tv4.se/artikel/tt-261126-elnatsavgift1-edc98c32/vattenfall-hojer-elnatsavgiften-igen'),
+   ('Mälarenergi – Så blir priserna under 2027', 'https://via.tt.se/pressmeddelande/4609529/sa-blir-priserna-under-2027?lang=sv')]),
+ dict(slug='nyhet-elpriset-8-december', date='2026-12-08', datestr='8 december 2026',
+  title='Elpriset i dag: 2,54 kr i SE4 – billigast natt och tidig morgon',
+  lead='Tisdagens elpris i södra Sverige är lägre än i måndags men fortfarande högt. I norra Sverige kostar elen bara några öre.',
+  body="""
+<p>Snittpriset på elbörsen i dag, tisdag 8 december, ser ut så här. Priserna gäller elbörsen, utan moms, energiskatt, påslag och nätavgift.</p>
+<table><thead><tr><th>Elområde</th><th>Snitt tisdag 8 december</th></tr></thead><tbody>
+<tr><td>SE1 Norra Norrland</td><td>0,16 kr/kWh</td></tr>
+<tr><td>SE2 Södra Norrland</td><td>0,14 kr/kWh</td></tr>
+<tr><td>SE3 Mellersta Sverige</td><td>1,48 kr/kWh</td></tr>
+<tr><td>SE4 Södra Sverige</td><td>2,54 kr/kWh</td></tr>
+</tbody></table>
+<p>I måndags var snittet ungefär 2,95 kr i SE4 och 1,67 kr i SE3.</p>
+<h2>Stor skillnad under dygnet</h2>
+<p>Billigast är det mellan 04 och 05. Då kostar elen runt 46 öre i SE4 och 27 öre i SE3. Dyrast är det på eftermiddagen, mellan 15 och 18. Då ligger priset kring 3,60–3,80 kr i SE4 och runt 2,10 kr i SE3.</p>
+<p>Har du timpris eller kvartspris kan du spara pengar genom att köra disk, tvätt och laddning av elbil på natten. Har du fast pris eller månadspris påverkas du inte direkt av dagens svängningar.</p>
+<h2>Två reaktorer står still</h2>
+<p>En orsak till de höga priserna i söder är att två reaktorer på Ringhals står stilla. Ringhals 4 stoppades den 1 december på grund av en läcka. Enligt en preliminär prognos startar den igen natten mellan 14 och 15 december. Ringhals 3 ska enligt planen starta runt 20–21 december. Båda datumen kan ändras.</p>
+""",
+  cta=('Se timpriserna för ditt elområde', 'Kolla när elen är billigast i dag och i morgon.', '/idag', 'Till dagens priser'),
+  sources=[('Elpriset just nu – spotpriser per elområde', 'https://www.elprisetjustnu.se/'),
+   ('Oskarshamns-Nytt – Elpriset stiger i söder', 'https://www.oskarshamns-nytt.se/elpriset-stiger-i-soder-har-ar-dygnets-billigaste-kvart/'),
+   ('Energinyheter – Nytt reaktorstopp på Ringhals 4', 'https://www.energinyheter.se/20261201/35765/nytt-reaktorstopp-pa-ringhals-4-over-1-100-mw-forsvinner-fran-elmarknaden'),
+   ('TT via TV4 – Återstart av reaktor försenas ytterligare', 'https://www.tv4.se/artikel/tt-261119-karnkraft1-5e95f49d/aterstart-av-reaktor-forsenas-ytterligare')]),
  dict(slug='nyhet-elpriset-rusar-4-december', date='2026-12-04', datestr='4 december 2026',
   title='Elpriset rusar i södra Sverige – dyraste dagen på flera år',
   lead='Fredagens elpris i SE4 blir i snitt 5,40 kr per kWh och i SE3 3,39 kr. Det är de högsta dygnspriserna på flera år, medan norra Sverige har låga priser.',

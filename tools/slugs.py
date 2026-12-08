@@ -6,6 +6,8 @@ SLUG_EN = {
     'guide-effektavgift': 'guide-capacity-charges', 'guide-hogkostnadsskydd': 'guide-price-support-2026',
     'guide-varfor-dyr-el': 'guide-why-electricity-is-expensive',
     'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
+    'nyhet-natavgiften-hojs-2027': 'news-grid-fees-rise-2027',
+    'nyhet-elpriset-8-december': 'news-electricity-price-8-december',
     'nyhet-elpriset-rusar-4-december': 'news-price-soars-4-december',
     'nyhet-elstod-november-se3-se4': 'news-november-support-se3-se4',
     'nyhet-hogkostnadsskyddet-upphor': 'news-price-support-ends',

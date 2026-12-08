@@ -160,6 +160,7 @@ t('''Alla priser är spotpris i öre/kWh exklusive moms, påslag, överföringsa
 
 # ---------- Nyheter (gemensamt) ----------
 t('''<a href="/nyheter">Elprisnytt</a> / Nyhet''', '''<a href="/nyheter">Price news</a> / News''')
+t('''Publicerad 8 december 2026 · Av Din Elvakt''', '''Published 8 December 2026 · By Din Elvakt''')
 t('''Publicerad 4 december 2026 · Av Din Elvakt''', '''Published 4 December 2026 · By Din Elvakt''')
 t('''Publicerad 3 december 2026 · Av Din Elvakt''', '''Published 3 December 2026 · By Din Elvakt''')
 
@@ -230,3 +231,76 @@ t('''<a href="https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-
   '''<a href="https://www.ekonomifokus.se/nyheter/hogkostnadsskyddet-for-el-kan-aktiveras" rel="noopener" target="_blank">Ekonomifokus – The electricity price support may be activated for the rest of the year</a>''')
 t('''<a href="https://data.riksdagen.se/dokument/H40313" rel="noopener" target="_blank">Riksdagen – Prop. 2016/17:13 Anvisade elavtal (högst 14 dagars uppsägningstid)</a>''',
   '''<a href="https://data.riksdagen.se/dokument/H40313" rel="noopener" target="_blank">Swedish Parliament – Government bill 2016/17:13 on default contracts (maximum 14 days' notice)</a>''')
+
+
+# ---------- Nyhet: nätavgiften höjs 2027 ----------
+t('''Nätavgiften höjs vid nyår för många – så mycket dyrare blir det – Din Elvakt''', '''Grid fees rise at New Year for many – here's how much – Din Elvakt''')
+t('''Nätavgiften höjs vid nyår för många – så mycket dyrare blir det''', '''Grid fees rise at New Year for many – here's how much''')
+t('''Vattenfall och Ellevio höjer elnätsavgiften med ungefär 5 procent den 1 januari 2027. Nätbolaget kan du inte byta, men du kan se vad höjningen betyder för dig.''',
+  '''Vattenfall and Ellevio are raising the grid fee (elnätsavgift) by about 5 percent on 1 January 2027. You can't switch grid company, but you can see what the change means for you.''')
+t('''Vattenfall Eldistribution höjer elnätsavgiften med i snitt 5 procent från årsskiftet. Höjningen gäller omkring 900 000 hushåll och företag. Enligt Vattenfall beror den främst på att det har blivit dyrare att bygga elnät.''',
+  '''Vattenfall Eldistribution is raising its grid fee by an average of 5 percent from the turn of the year. The increase affects around 900,000 households and businesses. According to Vattenfall, the main reason is that building power grids has become more expensive.''')
+t('''Ellevio höjer i snitt med 4,8 procent från den 1 januari. Myndighetsavgifterna hos Ellevio går samtidigt upp från 132 till 175 kr per kund och år.''',
+  '''Ellevio is raising its fees by an average of 4.8 percent from 1 January. At the same time, Ellevio's regulatory fees (myndighetsavgifter) go up from 132 to 175 kr per customer per year.''')
+t('''Nätbolag''', '''Grid company''')
+t('''Lägenhet''', '''Apartment''')
+t('''Villa''', '''House''')
+t('''Vattenfall''', '''Vattenfall''')
+t('''Ellevio''', '''Ellevio''')
+t('''Mälarenergi Elnät''', '''Mälarenergi Elnät''')
+t('''cirka 14 kr mer per månad''', '''about 14 kr more per month''')
+t('''cirka 68 kr mer per månad (helt eller delvis eluppvärmd)''', '''about 68 kr more per month (fully or partly electrically heated)''')
+t('''5–10 kr mer per månad''', '''5–10 kr more per month''')
+t('''25–61 kr mer per månad (16–25 A)''', '''25–61 kr more per month (16–25 A)''')
+t('''cirka 25 kr mindre per månad''', '''about 25 kr less per month''')
+t('''cirka 21 kr mer per månad (20 A)''', '''about 21 kr more per month (20 A)''')
+t('''Hur mycket det blir för just dig beror på din säkring, hur mycket el du använder och vilket abonnemang du har.''',
+  '''How much it means for you depends on your main fuse, how much electricity you use and which subscription you have.''')
+t('''Vad kan du göra?''', '''What can you do?''')
+t('''Nätavgiften är en egen del av elräkningen. Du kan inte välja nätbolag, det bestäms av var du bor. Däremot kan du byta elhandelsbolag och välja ett billigare elavtal. Ditt nätbolag ska meddela dig vad som ändras.''',
+  '''The grid fee is a separate part of your electricity bill. You can't choose your grid company – that depends on where you live. You can, however, switch electricity retailer and pick a cheaper contract. Your grid company should tell you what is changing.''')
+t('''<b>Förstå din elräkning</b><span style="opacity:.85">Se vad nätavgiften, energiskatten och elpriset betyder på fakturan.</span>''',
+  '''<b>Understand your electricity bill</b><span style="opacity:.85">See what the grid fee, energy tax and electricity price mean on your invoice.</span>''')
+t('''<a href="https://www.ellevio.se/nyheter/pressmeddelanden/nya-elnatspriser-hos-ellevio-1-januari-2027/" rel="noopener" target="_blank">Ellevio – Nya elnätspriser hos Ellevio 1 januari 2027</a>''',
+  '''<a href="https://www.ellevio.se/nyheter/pressmeddelanden/nya-elnatspriser-hos-ellevio-1-januari-2027/" rel="noopener" target="_blank">Ellevio – New grid prices at Ellevio from 1 January 2027</a>''')
+t('''<a href="https://www.tv4.se/artikel/tt-261126-elnatsavgift1-edc98c32/vattenfall-hojer-elnatsavgiften-igen" rel="noopener" target="_blank">TT via TV4 – Vattenfall höjer elnätsavgiften igen</a>''',
+  '''<a href="https://www.tv4.se/artikel/tt-261126-elnatsavgift1-edc98c32/vattenfall-hojer-elnatsavgiften-igen" rel="noopener" target="_blank">TT via TV4 – Vattenfall raises its grid fee again</a>''')
+t('''<a href="https://via.tt.se/pressmeddelande/4609529/sa-blir-priserna-under-2027?lang=sv" rel="noopener" target="_blank">Mälarenergi – Så blir priserna under 2027</a>''',
+  '''<a href="https://via.tt.se/pressmeddelande/4609529/sa-blir-priserna-under-2027?lang=sv" rel="noopener" target="_blank">Mälarenergi – Prices in 2027</a>''')
+
+# ---------- Nyhet: elpriset 8 december ----------
+t('''Elpriset i dag: 2,54 kr i SE4 – billigast natt och tidig morgon – Din Elvakt''', '''Electricity price today: 2.54 kr in SE4 – cheapest at night and early morning – Din Elvakt''')
+t('''Elpriset i dag: 2,54 kr i SE4 – billigast natt och tidig morgon''', '''Electricity price today: 2.54 kr in SE4 – cheapest at night and early morning''')
+t('''Tisdagens elpris i södra Sverige är lägre än i måndags men fortfarande högt. I norra Sverige kostar elen bara några öre.''',
+  '''Tuesday's price in southern Sweden is lower than Monday's but still high. In the north, power costs just a few öre.''')
+t('''Snittpriset på elbörsen i dag, tisdag 8 december, ser ut så här. Priserna gäller elbörsen, utan moms, energiskatt, påslag och nätavgift.''',
+  '''Here are today's average power exchange prices for Tuesday 8 December. The prices are power exchange prices, without VAT, energy tax, supplier markup and grid fee.''')
+t('''Snitt tisdag 8 december''', '''Average Tuesday 8 December''')
+t('''0,16 kr/kWh''', '''0.16 kr/kWh''')
+t('''0,14 kr/kWh''', '''0.14 kr/kWh''')
+t('''1,48 kr/kWh''', '''1.48 kr/kWh''')
+t('''2,54 kr/kWh''', '''2.54 kr/kWh''')
+t('''I måndags var snittet ungefär 2,95 kr i SE4 och 1,67 kr i SE3.''', '''On Monday the average was about 2.95 kr in SE4 and 1.67 kr in SE3.''')
+t('''Stor skillnad under dygnet''', '''Big differences through the day''')
+t('''Billigast är det mellan 04 och 05. Då kostar elen runt 46 öre i SE4 och 27 öre i SE3. Dyrast är det på eftermiddagen, mellan 15 och 18. Då ligger priset kring 3,60–3,80 kr i SE4 och runt 2,10 kr i SE3.''',
+  '''It is cheapest between 04 and 05, when power costs around 46 öre in SE4 and 27 öre in SE3. It is most expensive in the afternoon, between 15 and 18, when the price is around 3.60–3.80 kr in SE4 and about 2.10 kr in SE3.''')
+t('''Har du timpris eller kvartspris kan du spara pengar genom att köra disk, tvätt och laddning av elbil på natten. Har du fast pris eller månadspris påverkas du inte direkt av dagens svängningar.''',
+  '''If you have hourly or 15-minute pricing, you can save money by running the dishwasher, laundry and electric car charging at night. With a fixed or monthly price, today's swings don't affect you directly.''')
+t('''Två reaktorer står still''', '''Two reactors are offline''')
+t('''En orsak till de höga priserna i söder är att två reaktorer på Ringhals står stilla. Ringhals 4 stoppades den 1 december på grund av en läcka. Enligt en preliminär prognos startar den igen natten mellan 14 och 15 december. Ringhals 3 ska enligt planen starta runt 20–21 december. Båda datumen kan ändras.''',
+  '''One reason for the high prices in the south is that two reactors at Ringhals are offline. Ringhals 4 was shut down on 1 December because of a leak. According to a preliminary forecast, it will restart during the night between 14 and 15 December. Ringhals 3 is planned to restart around 20–21 December. Both dates may change.''')
+t('''<b>Se timpriserna för ditt elområde</b><span style="opacity:.85">Kolla när elen är billigast i dag och i morgon.</span>''',
+  '''<b>See hourly prices for your price area</b><span style="opacity:.85">Check when power is cheapest today and tomorrow.</span>''')
+t('''<a href="https://www.elprisetjustnu.se/" rel="noopener" target="_blank">Elpriset just nu – spotpriser per elområde</a>''',
+  '''<a href="https://www.elprisetjustnu.se/" rel="noopener" target="_blank">Elpriset just nu – spot prices by price area</a>''')
+t('''<a href="https://www.oskarshamns-nytt.se/elpriset-stiger-i-soder-har-ar-dygnets-billigaste-kvart/" rel="noopener" target="_blank">Oskarshamns-Nytt – Elpriset stiger i söder</a>''',
+  '''<a href="https://www.oskarshamns-nytt.se/elpriset-stiger-i-soder-har-ar-dygnets-billigaste-kvart/" rel="noopener" target="_blank">Oskarshamns-Nytt – Electricity price rises in the south</a>''')
+t('''<a href="https://www.energinyheter.se/20261201/35765/nytt-reaktorstopp-pa-ringhals-4-over-1-100-mw-forsvinner-fran-elmarknaden" rel="noopener" target="_blank">Energinyheter – Nytt reaktorstopp på Ringhals 4</a>''',
+  '''<a href="https://www.energinyheter.se/20261201/35765/nytt-reaktorstopp-pa-ringhals-4-over-1-100-mw-forsvinner-fran-elmarknaden" rel="noopener" target="_blank">Energinyheter – New reactor stop at Ringhals 4</a>''')
+t('''<a href="https://www.tv4.se/artikel/tt-261119-karnkraft1-5e95f49d/aterstart-av-reaktor-forsenas-ytterligare" rel="noopener" target="_blank">TT via TV4 – Återstart av reaktor försenas ytterligare</a>''',
+  '''<a href="https://www.tv4.se/artikel/tt-261119-karnkraft1-5e95f49d/aterstart-av-reaktor-forsenas-ytterligare" rel="noopener" target="_blank">TT via TV4 – Reactor restart delayed further</a>''')
+
+# ---------- Guide elräkningen: nätavgift 2027 ----------
+t('''Många nätbolag höjer nätavgiften den 1 januari 2027. <a href="/nyhet-natavgiften-hojs-2027">Läs mer i vår nyhet.</a>''',
+  '''Many grid companies raise their fees on 1 January 2027. <a href="/nyhet-natavgiften-hojs-2027">Read more in our news story.</a>''')
+t('''<a class="btn" href="/guide-elrakningen">Till guiden</a>''', '''<a class="btn" href="/guide-elrakningen">Go to the guide</a>''')
