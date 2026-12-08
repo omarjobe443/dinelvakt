@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculate your day – Din Elvakt</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Din Elvakt">
+<meta property="og:title" content="Calculate your day – Din Elvakt">
+<meta property="og:description" content="See how much electricity your home is estimated to use today and what it may cost. Choose your type of home and what you use during the day. No meter readings needed.">
+<meta property="og:image" content="https://www.dinelvakt.se/img/og-v3.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="See how much electricity your home is estimated to use today and what it may cost. Choose your type of home and what you use during the day. No meter readings needed.">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" hreflang="sv" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations'),url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}</style>
+<style>
+/* VOICE: lugn, rak, hjälpsam – som en bra elräkning borde vara
+   IDEA: elmätarens display + en dygnsremsa där kyla = billigt, värme = dyrt
+   PICTURE: stor kvartsprisremsa för dygnet med "nu"-nål och billigaste fönster
+   COLOUR and TYPE: frostvit/nattsvart, is-turkos för billigt, glödande rödorange för dyrt; Archivo smal+bred
+   LAYOUT: mätare överst, sen "när ska jag…", påminnelser, kalkyl, tips */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-stretch:78%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,36px)}
+p{margin:.3em 0 1em;max-width:68ch}.mute{color:var(--mute)}.small{font-size:13.5px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main{background:var(--cold);border-color:var(--cold);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch}
+.readout{background:var(--ink);color:var(--bg);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.big{font-stretch:75%;font-weight:800;font-size:clamp(56px,9vw,92px);line-height:.95;white-space:nowrap}
+.big small{font-size:.32em;font-weight:600;font-stretch:100%}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;width:max-content}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;font-size:14px}
+.stats b{display:block;font-size:20px;white-space:nowrap}
+.fig{position:relative;min-height:320px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.src{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:19px}
+.when{font-stretch:78%;font-weight:800;font-size:30px;line-height:1.1;white-space:nowrap}
+.save{color:var(--ok);font-weight:700}
+.card .btn{margin-top:auto}
+.rem{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rem li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rem li.due{border-color:var(--cold);box-shadow:0 0 0 2px var(--cold) inset}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=number],select{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--cold);min-height:32px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;align-self:start}
+.result .big{color:var(--ok)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{white-space:nowrap;font-weight:700;text-align:right}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;padding:0;list-style:none}
+.tips li{padding-left:16px;border-left:3px solid var(--cold)}
+details{margin-top:10px}
+@media(max-width:760px){.meter,.calc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#nowline{transition:transform .6s}}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}nav.top{justify-content:flex-start;margin-bottom:0}@media(max-width:760px){nav.top{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px 10px}nav.top .brand{grid-column:1/-1;margin:0;min-height:40px}nav.top a:not(.brand){justify-content:center;min-height:40px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}nav.top a[aria-current]{background:var(--ink);color:var(--panel);border-color:var(--ink)}}footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;flex:none;border-radius:7px;background:url(/img/icon.svg) center/contain no-repeat}:where(a:not([class])){color:var(--cold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}:where(a:not([class])):hover{text-decoration-color:currentColor}h1,h2{letter-spacing:-.02em}footer.ft a{text-decoration:none}footer.ft a:hover{color:var(--ink)}:root{--bg:light-dark(#f2f6f4,#0b1411);--brand:light-dark(#0b8a5c,#2fd38a);--hero:#081c17}:where(a:not([class])){color:var(--brand)}nav.top{background:var(--hero);border-bottom:1px solid rgba(255,255,255,.08)}nav.top a{color:rgba(255,255,255,.82)}nav.top a:hover{color:#fff}nav.top .brand{color:#fff}nav.top a[aria-current]{color:#2fd38a}@media(max-width:760px){nav.top a:not(.brand){background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}nav.top a[aria-current]{background:#2fd38a;color:#06231a;border-color:#2fd38a}}.big{font-size:clamp(48px,4.6vw,64px);white-space:normal}nav.top .burger{display:none}nav.top .menu{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}nav.top .menu small,nav.top .menu svg{display:none}nav.top .menu b{font-weight:inherit}@media(max-width:760px){nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:8px 16px}nav.top .brand{margin-right:auto}nav.top .burger{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;cursor:pointer}nav.top .burger .x{display:none}nav.top.open .burger .x{display:inline}nav.top.open .burger .l{display:none}nav.top .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:8px;padding:12px 0 8px}nav.top.open .menu{display:flex}nav.top .menu a{display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:left;min-height:0;color:#fff}nav.top .menu svg{display:block;grid-row:span 2;width:42px;height:42px;padding:10px;box-sizing:border-box;border-radius:11px;background:rgba(47,211,138,.15);stroke:#2fd38a}nav.top .menu b{font-size:16.5px;font-weight:700;color:#fff}nav.top .menu small{display:block;color:rgba(255,255,255,.65);font-weight:500;font-size:13.5px}nav.top .menu a[aria-current]{background:rgba(47,211,138,.14);border-color:#2fd38a;color:#fff}}@media(max-width:760px){#areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}#areas button{width:100%;padding-left:8px;padding-right:8px;font-size:14px}}.btn.main{background:#0f7a55;border-color:#0f7a55}.btn.main:hover{background:#0b6646}#acts .when{white-space:normal;font-size:24px}@media(min-width:900px){#acts{grid-template-columns:repeat(3,minmax(0,1fr))}}.kom{margin-top:6px;font-size:14px}.kom summary{cursor:pointer;color:var(--brand);font-weight:600}.kom ul{margin:8px 0;padding-left:20px}.kom p{margin:0;color:var(--mute)}#acts .when{word-spacing:.15em}.line span:first-child{flex:1;min-width:0;padding-right:12px}.line span:last-child{white-space:nowrap;flex:none}.scbox{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.scbox>b{display:block;margin-bottom:4px}.scbox p{margin:0 0 6px}.dstat{font-size:13.5px;line-height:1.55;margin:10px 0 0;color:var(--mute)}.dstat b{color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;flex:none}.dot.g{background:#1fa86a}.dot.y{background:#e0a100}.dot.r{background:#d9381e}.dbox{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.dbox h2{font-size:17px;margin:0 0 6px;font-stretch:90%}.dbox p{margin:4px 0;font-size:14.5px}.dbox.y{border-color:#e0a100}.dbox.r{border-color:#d9381e}body.nodata .meter,body.nodata #actsSec,body.nodata .calc .result{display:none}.how{margin-top:10px;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:var(--brand)}.how .lines{margin-top:8px}.how .lines>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed rgba(127,127,127,.35)}.how .lines>div:last-of-type{border:0}</style>
+<link rel="icon" href="/img/icon.svg" hreflang="sv" type="image/svg+xml"><link rel="icon" href="/img/favicon-32.png" hreflang="sv" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png" hreflang="sv"><meta name="theme-color" content="#081c17"><link rel="canonical" href="https://www.dinelvakt.se/en/my-day"><link rel="alternate" hreflang="sv" href="https://www.dinelvakt.se/idag"><link rel="alternate" hreflang="en" href="https://www.dinelvakt.se/en/today"><link rel="alternate" hreflang="x-default" href="https://www.dinelvakt.se/idag"><style>
+.intro{font-size:17px;max-width:70ch}
+.steps{list-style:none;display:flex;gap:8px;padding:0;margin:18px 0 12px;flex-wrap:wrap}
+.steps li{flex:1 1 0;min-width:150px}
+.steps button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.steps button b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);flex:none}
+.steps button[aria-current=step]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset}
+.steps button[aria-current=step] b{background:var(--brand);color:#06231a}
+@media(max-width:560px){.steps li{min-width:0}.steps button{flex-direction:column;gap:4px;text-align:center;font-size:13px;padding:8px 4px}}
+.live{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:var(--hero);color:#fff;margin-bottom:18px}
+.live[hidden]{display:none}.live b{color:#2fd38a}.live .btn{min-height:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.pane h2{font-size:clamp(22px,3vw,30px);margin-top:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px}
+.fgrid>div{min-width:0}
+.hint{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+.err{color:#d9381e;font-weight:600;font-size:14px;margin:6px 0 0}
+input.bad{border-color:#d9381e;box-shadow:0 0 0 1px #d9381e inset}
+input[type=time]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.more{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:4px 16px 14px}
+.more>summary,.acts details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#06231a}
+.btn.ghost{background:transparent}
+.acts{display:grid;gap:10px;margin:8px 0 14px}
+.acts details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 16px 14px}
+.acts details>summary{gap:10px;justify-content:space-between;flex-wrap:wrap;padding:8px 0}
+.acts summary span{color:var(--mute);font-weight:500;font-size:14.5px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--line);color:var(--ink)}
+.chip.done{background:color-mix(in srgb,var(--brand) 22%,transparent)}
+.chip.now{background:color-mix(in srgb,#e0a100 30%,transparent)}
+.chip.bad{background:color-mix(in srgb,#d9381e 25%,transparent)}
+.add{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.add>div{flex:1 1 220px}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);margin:8px 0 14px}
+.res{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.ro{background:var(--hero);color:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.ro .lbl{font-size:13.5px;opacity:.8}
+.ro .v{font-stretch:78%;font-weight:800;font-size:clamp(30px,4.6vw,42px);line-height:1.05;color:#2fd38a}
+.ro .v2{font-stretch:78%;font-weight:800;font-size:clamp(24px,3.6vw,32px);line-height:1.05}
+.ro p{margin:4px 0 0;font-size:14.5px;opacity:.85}
+.lines{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 10px}
+.lines h3{margin:12px 0 4px;font-size:17px}
+.fig2{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:18px}
+.fig2 svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin:8px 4px 0}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.top5{display:grid;gap:8px;margin:6px 0 4px}
+.top5 div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.top5 i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--brand);display:block}
+.sv{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px;margin:8px 0}
+.box2{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px}
+.box2 h3{margin:0 0 6px;font-size:18px}
+.cfg{width:100%;border-collapse:collapse;font-size:14.5px}
+.cfg td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.cfg td:first-child{font-weight:600;width:38%;padding-right:12px}
+@media(max-width:560px){.cfg td{display:block;width:auto;border:0;padding:2px 0}.cfg tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}}
+.note{font-size:14px;color:var(--mute)}
+.warn3{background:color-mix(in srgb,#e0a100 14%,var(--panel));border:1px solid #e0a100;border-radius:10px;padding:10px 14px;font-size:14.5px;margin:10px 0}
+@media(max-width:820px){.res{grid-template-columns:1fr}}
+@media(max-width:560px){.lines .line{flex-direction:column;gap:0}.lines .line span:last-child{text-align:left}}
+.src{margin:4px 0 8px;padding-left:20px;font-size:14.5px}.src li{margin:4px 0}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="menu" id="menu"><a href="/en/today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><b>Today's price</b><small>When is power cheapest today?</small></a><a href="/en/contract-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/></svg><b>Check your contract</b><small>Are you paying too much?</small></a><a href="/en/news"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><b>Price news</b><small>Tomorrow's price and the week's trend</small></a><a href="/en/guide"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>Energy guide</b><small>Your electricity bill explained</small></a></div><style>nav.top .langsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-left:auto;order:5}nav.top .langsw a{display:inline-flex!important;align-items:center;gap:6px;padding:5px 9px!important;min-height:0!important;border-radius:999px!important;border:0!important;background:none!important;color:rgba(255,255,255,.75)!important;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1}nav.top .langsw a[aria-current]{background:#fff!important;color:#06231a!important}nav.top .langsw svg{width:20px;height:13px;border-radius:2px;flex:none;display:block}@media(max-width:760px){nav.top .langsw{order:1;margin:0 8px 0 auto}nav.top .burger{order:2}nav.top .menu{order:3}nav.top .brand{margin-right:0!important}}nav.top .langsw a[aria-current]{box-shadow:inset 0 0 0 2px #2fd38a}@media(max-width:900px) and (min-width:761px){nav.top .menu{gap:6px 12px!important}nav.top{gap:6px 12px!important}nav.top .menu a{font-size:14.5px}}@media(max-width:640px){nav.top .langsw a.home span{display:none}}@media(max-width:1100px) and (min-width:761px){nav.top .langsw span{display:none}nav.top .langsw a{padding:6px 8px!important}}@media(max-width:470px){nav.top .langsw a{padding:6px 8px!important}nav.top .langsw span{display:none}}@media(max-width:360px){nav.top .langsw{margin-right:6px}nav.top .burger{padding:0 11px!important}nav.top .burger span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style><div class="langsw"><a href="/dag" hreflang="sv" lang="sv" aria-label="Svenska" title="Svenska"><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg><span>SV</span></a><a href="/en/my-day" hreflang="en" lang="en" aria-current="true" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbclip"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbclip)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span></a></div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+  <h1 id="h1">Calculate your day</h1>
+  <p class="intro" id="intro">See how much electricity your home is estimated to use today and what it may cost. Choose your type of home and what is used during the day, and Din Elvakt estimates the consumption, the cost and how the month could end. You do not need any meter readings.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="live" id="live" aria-live="polite"></div>
+  <div class="pane" id="p1"></div>
+  <div class="pane" id="p2" hidden></div>
+  <div class="pane" id="p3" hidden></div>
+</div></section>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/en/about">About</a><a href="/en/privacy">Privacy</a><a href="/en/guide">Energy guide</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span><span>Estimates – not financial advice</span></footer>
+<script>
+{
+const CFG={
+ base:{
+  fridge:{apt:.9,villa:1.4,pp:.1},
+  router:{all:.35,pp:.05},
+  vent:{apt:.25,villa:1.1},
+  small:{pp:.35},
+  light:{all:.15,m2:.003}
+ },
+ heat:{
+  villa:[40,110],apt:[30,90],
+  month:[.16,.14,.12,.08,.04,.01,0,0,.03,.08,.12,.15],
+  area:{SE1:1.3,SE2:1.15,SE3:1,SE4:.9}
+ },
+ hw:{pp:.8},ins:{new:.75,mid:1,old:1.3},
+ showerMin:.28,
+ wash:{eco:.75,'30':.5,'40':.7,'60':1.2,'90':1.9,'':.8},
+ dry:2.5,dish:1.0,
+ kw:{ugn:1.1,mikro:.9,tv:.1,dator:.2,laptop:.05,damm:1.0},
+ heater:{duty:.7,kw:1},
+ ev:{kw:7,eff:.9},
+ rooms:{vard:[5,7],kok:[4,7],sov:[2,6],bad:[2,6],hall:[2,5],ovr:[3,7]},
+ unc:{base:[.8,1.2],mach:[.75,1.25],light:[.6,1.5],elec:[.6,1.4],shower:[.75,1.25],ev:[.97,1.03],heater:[.6,1.1],cook:[.7,1.3],heat:[1,1],hw:[.7,1.3]},
+ fee:6,net:30,
+ flex:{tvatt:[7,22],tork:[8,21],disk:[7,22],elbil:[0,24]},
+ evReady:7,minSave:.5
+};
+const SHAPE={flat:u=>1,heatFirst:u=>u<.25?2.8:.4,twoPeaks:u=>(u<.2||(u>.55&&u<.75))?2.1:.4,preheat:u=>u<.2?1.8:.8,reheat:u=>1-u*.6};
+const PROF={
+ day:[.6,.5,.5,.5,.5,.6,.9,1.3,1.3,1,.9,.9,.9,.9,.9,1,1.2,1.5,1.6,1.5,1.4,1.2,1,.8],
+ light:[.2,.15,.15,.15,.15,.3,.8,.9,.5,.3,.3,.3,.3,.3,.3,.5,1.2,1.6,1.8,1.8,1.7,1.5,1.1,.6],
+ heat:[1,1,1,1,1.05,1.15,1.25,1.2,1.05,.95,.9,.9,.9,.9,.9,.95,1.05,1.15,1.15,1.1,1.05,1,1,1]};
+const TAXTAB={2026:[.36,.264],2027:[.362,.266]};
+const VAT=1.25,TZ='Europe/Stockholm';
+const DLOC='en-GB',T={step:['Your home','What is used today?','Result'],next:'Next step',back:'Back',showRes:'Show result',
+ liveL:'Estimated use today',liveC:'variable cost',
+ home:'Home',apt:'Apartment',villa:'House',m2:'Size of your home, m²',pers:'Number of people in the household',area:'Price area',areaHint:'You can find your price area on your electricity bill.',
+ better:'Improve the estimate',heatQ:'Do you pay for heating through your electricity bill?',hwQ:'Do you pay for hot water through your electricity bill?',yes:'Yes',no:'No',dunno:'Don\'t know',
+ htQ:'What type of heating do you have?',hpump:'Heat pump',hdirect:'Electric radiators or underfloor heating',insQ:'How well insulated is the house?',insO:{new:'Newer or renovated',mid:'Average',old:'Older or draughty'},nightQ:'Does this apply to last night or the coming night?',nightP:'Last night',nightN:'Coming night',errNight:'Choose which night it applies to.',chipNight:'Choose night',
+ betterHint:'If you answer “Don\'t know”, the tool still works, but the range will be wider. Heating affects the result the most.',betterX:'More details about the house (optional).',
+ s2h:'What is used today?',s2p:'Add what has already been used and what you plan to use later today. The same thing can be added several times. Fridge, freezer, router, standby and ventilation are included automatically.',
+ addL:'Add',addB:'Add',empty:'Nothing added yet. The result then only shows the estimated base load.',
+ remove:'Remove',done:'Done',now:'In progress',plan:'Planned',bad:'Check',
+ start:'Start time',end:'Approximate end time',end2:'End time',fix1:'Check the details in step 1.',badActs:n=>n===1?'One activity has incorrect details and is not included. Correct it in step 2.':`${n} activities have incorrect details and are not included. Correct them in step 2.`,n:'Number',nWash:'Number of washes',nRun:'Number of runs',prog:'Programme (optional)',progOpt:{'':'Don\'t know',eco:'Eco 40–60','30':'30 degrees','40':'40 degrees','60':'60 degrees','90':'90 degrees'},
+ min:'Minutes',sMin:'Approximate shower time per person, minutes',sPers:'Number of people showering',
+ kwh:'Number of kWh to charge',kwhH:'Often shown in the car\'s app. 20 kWh is enough for about 100 km.',evkw:'Charging power, kW (optional)',evkwH:'Leave empty if you don\'t know. We then assume 7 kW.',
+ hkw:'Heater power',hkwO:{'0.5':'500 W','1':'1,000 W','2':'2,000 W'},
+ room:'Room',rooms:{vard:'Living room',kok:'Kitchen',sov:'Bedroom',bad:'Bathroom',hall:'Hallway',ovr:'Other rooms'},on:'Lights on',off:'Lights off',lamps:'Number of lamps (optional)',watt:'Watts per lamp (optional)',lampH:(n,w)=>`Leave empty and we assume ${n} LED lamps of ${w} W.`,
+ by:'Must be finished by (optional)',
+ act:{tvatt:'Washing machine',tork:'Tumble dryer',disk:'Dishwasher',ugn:'Oven and hob',mikro:'Microwave',dusch:'Shower and hot water',tv:'TV',dator:'Desktop computer or games console',laptop:'Laptop',damm:'Vacuum cleaner',elbil:'Electric car charging',varm:'Portable heater',ljus:'Lighting'},
+ hm:(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'),
+ sumT:(a,b)=>`${a}–${b}`,
+ errSame:'The start time and end time cannot be the same.',errNum:'Enter a number that is not negative.',errRange:(a,b)=>`Enter a value between ${a} and ${b}.`,errTime:'Enter a valid time.',
+ tplSave:'Save the day plan as a template',tplUse:'Use saved template',tplDel:'Delete the template',tplSaved:'The day plan is saved in this browser.',tplLoaded:'The template has been loaded. Change the times if your day looks different.',tplGone:'The template has been deleted.',
+ r1:'Estimated use today',r2:'Estimated variable cost today',
+ sentU:(r)=>`Your home is estimated to use ${r} today.`,sentC:(r)=>`The variable electricity cost is estimated at ${r}.`,
+ ca:'about',to:'to',
+ soFarU:'Estimated use so far',restU:'Planned use for the rest of the day',totU:'Estimated total consumption today',
+ soFarC:'Estimated cost so far',restC:'Estimated cost for the rest of the day',totC:'Estimated total variable cost today',
+ fixedNote:'Fixed fees, such as the supplier\'s monthly fee and the fixed grid fee, are not included in today\'s variable cost. You pay them however much electricity you use.',
+ topH:'What uses the most electricity today?',topP:'Range within the estimate. The bar shows the typical value.',base:'Base load',baseD:'Fridge, freezer, router, standby, ventilation and small appliances',heat:'Heating',hw:'Other hot water',
+ flexH:'Cheaper times',flexNone:'Add a planned wash, tumble dry, dishwasher run or car charging and we will compare it with today\'s cheapest suitable time.',
+ flexOk:'The planned activities are already at a cheap time.',
+ flexS:(a,b,c,s)=>`If you start ${a} at ${b} instead of ${c}, you could save about ${s}.`,
+ flexWin:(a,b)=>`We only compare with times between ${a} and ${b}, when most people are at home and awake.`,flexEv:'The car should be charged by 07:00.',
+ flexTot:s=>`Possible saving from moving flexible activities: about ${s}.`,
+ aname:{tvatt:'the washing machine',tork:'the tumble dryer',disk:'the dishwasher',elbil:'charging the car'},
+ monthH:'If every day looked roughly like this',monthH2:'Your estimate for the month',
+ month1:(a,b)=>`If your days usually look roughly like this, the month\'s consumption is estimated at ${a} and the variable cost at ${b}.`,
+ monthS:(a,b)=>`The month\'s consumption is estimated at ${a} and the variable cost at ${b}.`,
+ monthN:(n,t,a,b)=>`Based on ${n===1?'1 saved day':n+' saved days'}${t?' and today\'s estimate':''}, the month\'s consumption is estimated at ${a} and the variable cost at ${b}.`,
+ monthWd:(w,h,t)=>`Based on ${w} saved weekdays and ${h} saved weekend days${t?' plus today\'s estimate':''}. Weekdays and weekends are calculated separately.`,
+ monthNote:'Based on today\'s estimate and today\'s electricity price. It is a worked example, not a forecast of your bill. Fixed fees are not included.',
+ monthNote2:'The cost uses the electricity price on the saved days. The price and your use vary, so this is still an estimate and not a forecast of your bill. Fixed fees are not included.',
+ saveDay:'Save today\'s result',saveDayH:'Saved days make the monthly estimate more reliable. Everything is saved only in this browser.',saved:n=>`Saved. You have ${n===1?"1 saved day":n+" saved days"}.`,clearDays:'Clear saved days',cleared:'The saved days have been deleted.',
+ prevNote:k=>`${k} was used before midnight and counts towards yesterday.`,
+ nightNote:k=>`${k} falls after midnight and counts towards tomorrow.`,
+ evShort:k=>`Charging cannot finish within the selected time. About ${k} can be charged.`,
+ noHw:'Hot water is not paid through the electricity bill, so the shower is not included.',hwDunno:'If you don\'t know whether hot water is paid through the electricity bill, we use a range starting at zero.',
+ pMiss:k=>`Electricity prices are missing for part of the day. The cost of ${k} could therefore not be calculated and is not included.`,
+ pNone:'Today\'s electricity prices could not be fetched. Consumption is shown, but the cost cannot be calculated right now.',
+ pLoad:'Fetching today\'s electricity prices…',
+ chartH:'Your day',lgPast:'Estimated use so far',lgFut:'Planned use',lgPrice:'Electricity price, öre/kWh incl. fees and VAT',lgNow:'Now',
+ chartAlt:'Chart of estimated consumption per 15 minutes and the electricity price during the day.',kwhQ:'kWh per 15 min',
+ howH:'How we calculated',
+ howP:'Din Elvakt does not read any values from your electricity meter. Everything is estimated use based on typical values for households. That is why the result is shown as a range when the uncertainty is large.',
+ howCost:'Cost per kWh = (spot price + markup + variable grid fee + energy tax) × 1.25 for VAT. The spot price applies to each 15-minute period.',
+ feeL:'Supplier\'s markup, öre/kWh excl. VAT',netL:'Variable grid fee, öre/kWh excl. VAT',taxL:'Energy tax',taxN:'Standard rate',taxR:'Reduced rate',
+ cfgH:['Typical value','Assumption'],
+ cfgRows:c=>[
+  ['Fridge and freezer',`${c.base.fridge.apt} kWh per day in an apartment, ${c.base.fridge.villa} kWh in a house, plus ${c.base.fridge.pp} kWh per person. The Swedish Energy Agency states about 200 kWh per year for a new combined fridge-freezer and 400–500 kWh for a ten-year-old freezer. We assume a household with a mix of older and newer appliances`],
+  ['Router, chargers and standby',`${c.base.router.all} kWh per day plus ${c.base.router.pp} kWh per person`],
+  ['Ventilation',`${c.base.vent.apt} kWh per day in an apartment, ${c.base.vent.villa} kWh in a house`],
+  ['Small appliances',`${c.base.small.pp} kWh per person per day`],
+  ['Base lighting',`${c.base.light.all} kWh plus ${c.base.light.m2} kWh per m² per day, only if no lighting has been added`],
+  ['Electric heating',`${c.heat.villa[0]}–${c.heat.villa[1]} kWh per m² per year in a house, ${c.heat.apt[0]}–${c.heat.apt[1]} kWh in an apartment. Lower value with a heat pump, higher with direct electric heating. Distributed by month and price area`],
+  ['Other hot water',`${c.hw.pp} kWh per person per day`],
+  ['Shower',`${c.showerMin} kWh per minute with electrically heated water. The Swedish Energy Agency states 1.25–1.50 kWh for a 5-minute shower with a flow of 10 litres per minute. Flow and water temperature affect this`],
+  ['Washing machine',`0.5–1.0 kWh for Eco programmes (${c.wash.eco} kWh in the calculation). Older machines and high-temperature programmes can use more, up to about ${c.wash['90']} kWh at 90 degrees. ${c.wash['']} kWh if the programme is unknown`],
+  ['Tumble dryer',`${c.dry} kWh per run. The Swedish Energy Agency states 1.5–3 kWh depending on the machine\'s age and energy class`],['Dishwasher',`${c.dish} kWh per run. The Swedish Energy Agency states 0.5–1 kWh for the Eco programme`],
+  ['Oven and hob',`${c.kw.ugn} kW on average, more at the start`],['Microwave',`${c.kw.mikro} kW`],['TV',`${c.kw.tv} kW`],['Desktop computer or games console',`${c.kw.dator} kW`],['Laptop',`${c.kw.laptop} kW`],['Vacuum cleaner',`${c.kw.damm} kW`],
+  ['Portable heater','Selected power, switched on about 70% of the time'],['Electric car',`${c.ev.kw} kW unless you enter something else. About ${Math.round(c.ev.eff*100)}% of the electricity ends up in the battery, so 20 kWh of charging needs about ${(20/c.ev.eff).toFixed(1)} kWh`],
+  ['Lighting','LED lamps, 2–5 lamps per room and 5–7 W per lamp unless you enter something else']],
+ howMach:'The machines use the most electricity while heating water. The energy is therefore spread over the programme time, and we never count maximum power for the whole run.',
+ srcH:'Sources',src:[['Swedish Energy Agency: Energy-smart habits (shower), in Swedish','https://www.energimyndigheten.se/effektiv-energianvandning/guider/husguiden-for-dig-som-vill-energieffektivisera-ditt-hus/borja-med-energismarta-vanor/'],['Swedish Energy Agency: Save energy – simple tips (washing, dishes, tumble dryer and freezer), in Swedish','https://www.energimyndigheten.se/effektiv-energianvandning/hushall/spara-energi-enkla-tips/'],['Swedish Energy Agency: White goods (fridge and freezer), in Swedish','https://www.energimyndigheten.se/effektiv-energianvandning/hushall/nar-du-ska-kopa-nya-produkter/vitvaror/']],
+ howLocal:'Your details are not sent to any server. The day plan and saved days are only stored in your browser and can be deleted above.',
+ short:{tvatt:'Washing',tork:'Dryer',disk:'Dishes',ugn:'Oven',elbil:'Car',dusch:'Shower',varm:'Heater'},
+ kwhU:'kWh',krU:'kr'};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
+function parts(ms){const p={};for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value;return p}
+function tzOff(ms){const p=parts(ms);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute,+p.second)-ms}
+function local(y,mo,d,h,mi){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(g);const o2=tzOff(t);if(g-o2!==t)t=g-o2;return t}
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const n1=v=>v.toLocaleString(DLOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+const kwhT=v=>n1(v)+' '+T.kwhU;
+const krT=(v,ref=v)=>(ref>=10?Math.round(v).toLocaleString(DLOC):v.toLocaleString(DLOC,{minimumFractionDigits:2,maximumFractionDigits:2}))+' '+T.krU;
+const rng=(lo,hi,f0)=>{const f=f0===krT?v=>krT(v,hi):f0;return (hi-lo)<=Math.max(.06*hi,.05)||f(lo)===f(hi)?`${T.ca} ${f((lo+hi)/2)}`:`${T.ca} ${f(lo).replace(/ (kWh|kr)$/,'')} ${T.to} ${f(hi)}`};
+const taxPair=()=>{const y=+parts(Date.now()).year;const ks=Object.keys(TAXTAB).map(Number).filter(k=>k<=y);return TAXTAB[ks.length?Math.max(...ks):2026]};
+const hmOf=t=>{const p=parts(t);return T.hm(+p.hour%24,+p.minute)};
+const parseT=s=>/^\d{2}:\d{2}$/.test(s||'')?[+s.slice(0,2),+s.slice(3)]:null;
+const calc0=store.get('ek_calc',{})||{};
+const S={home:'apt',m2:'70',pers:'2',area:store.get('ek_area','SE3'),heat:'dunno',ht:'',ins:'mid',hw:'dunno',acts:[],
+ fee:calc0.fee!=null&&calc0.fee!==''?String(calc0.fee):String(CFG.fee),net:calc0.net!=null&&calc0.net!==''?String(calc0.net):String(CFG.net),
+ tax:(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})()};
+let step=0,PR={map:new Map(),state:'load'},seq=1,msg={tpl:'',day:''};
+function dayInfo(){const now=Date.now(),p=parts(now),y=+p.year,m=+p.month,d=+p.day,t0=local(y,m,d,0,0),nx=new Date(Date.UTC(y,m-1,d+1)),t1=local(nx.getUTCFullYear(),nx.getUTCMonth()+1,nx.getUTCDate(),0,0);
+ return {now,y,m,d,t0,t1,N:Math.round((t1-t0)/6e4),nowI:Math.max(0,Math.min(Math.round((t1-t0)/6e4),Math.floor((now-t0)/6e4))),wd:p.weekday,dim:new Date(Date.UTC(y,m,0)).getUTCDate(),nd:[nx.getUTCFullYear(),nx.getUTCMonth()+1,nx.getUTCDate()]}}
+function tOf(D,hm,next){const [h,mi]=hm;if(next==='prev'){const p=new Date(Date.UTC(D.y,D.m-1,D.d-1));return local(p.getUTCFullYear(),p.getUTCMonth()+1,p.getUTCDate(),h,mi)}return next?local(D.nd[0],D.nd[1],D.nd[2],h,mi):local(D.y,D.m,D.d,h,mi)}
+async function fetchDay(a,y,m,d){const r=await fetch(`https://www.elprisetjustnu.se/api/v1/prices/${y}/${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}_${a}.json`);if(!r.ok)throw 0;const j=await r.json();
+ const out=[];for(const p of j){const t=new Date(p.time_start).getTime(),e=p.time_end?new Date(p.time_end).getTime():t+9e5,n=Math.max(1,Math.round((e-t)/9e5));for(let k=0;k<n;k++)out.push([t+k*9e5,+p.SEK_per_kWh])}return out}
+async function loadPrices(){const D=dayInfo(),a=S.area,ck='ek_pcq_'+a,dT=ymd(D.now);PR={map:new Map(),state:'load',area:a};render();
+ let td=null,tm=null;try{td=await fetchDay(a,D.y,D.m,D.d);if(!td.length)td=null}catch(e){td=null}
+ if(td){try{tm=await fetchDay(a,...D.nd);if(!tm.length)tm=null}catch(e){tm=null}}
+ else{const c=store.get(ck,null);if(c&&c.d===dT&&c.td){td=c.td;tm=c.tm}}
+ if(a!==S.area)return;const map=new Map();for(const [t,v] of (td||[]).concat(tm||[]))if(isFinite(v))map.set(t,v);
+ PR={map,state:td?'ok':'none',area:a};render()}
+const spotAt=t=>{const q=t-((t%9e5)+9e5)%9e5;const v=PR.map.get(q);return v==null?null:v};
+const perKwh=sp=>(sp+(+S.fee||0)/100+(+S.net||0)/100+(S.tax==='north'?taxPair()[1]:taxPair()[0]))*VAT;
+const DEF={tvatt:{start:'18:00',end:'20:00',n:'1',prog:''},tork:{start:'20:00',end:'21:30',n:'1'},disk:{start:'19:00',end:'21:00',n:'1'},ugn:{start:'17:00',end:'18:00'},mikro:{start:'12:00',min:'5'},
+ dusch:{start:'07:00',pers:'1',min:'8'},tv:{start:'19:00',end:'22:00'},dator:{start:'19:00',end:'22:00'},laptop:{start:'09:00',end:'17:00'},damm:{start:'10:00',min:'20'},
+ elbil:{start:'22:00',end:'06:00',kwh:'20',kw:''},varm:{start:'18:00',end:'23:00',kw:'1'},ljus:{room:'vard',start:'16:00',end:'23:00',lamps:'',w:''}};
+const FIELDS={tvatt:['start','end','n','prog','by'],tork:['start','end','n','by'],disk:['start','end','n','by'],ugn:['start','end'],mikro:['start','min'],dusch:['start','pers','min'],
+ tv:['start','end'],dator:['start','end'],laptop:['start','end'],damm:['start','min'],elbil:['start','end','kwh','kw','by'],varm:['start','end','kw'],ljus:['room','start','end','lamps','w']};
+const LIM={n:[1,6],min:[1,240],pers:[1,12],kwh:[1,150],kw:[1,22],lamps:[0,40],w:[1,100],m2:[10,1000],hpers:[1,15]};
+function num(v,k,opt){if((v===''||v==null)&&opt)return {v:null};const x=parseFloat(String(v).replace(',','.'));if(!isFinite(x)||x<0)return {e:T.errNum};const L=LIM[k];if(L&&(x<L[0]||x>L[1]))return {e:T.errRange(L[0],L[1])};return {v:x}}
+function plan(a,D){const f=FIELDS[a.type],o={err:{},warn:''},st=parseT(a.start);if(!st)o.err.start=T.errTime;
+ const g=(k,opt)=>{const r=num(a[k],k,opt);if(r.e)o.err[k]=r.e;return r.v};
+ let s=st?tOf(D,st,false):null,e=null,E=0,shape='flat',unc='elec';
+ if(f.includes('end')){const en=parseT(a.end);if(!en)o.err.end=T.errTime;else if(st){if(en[0]===st[0]&&en[1]===st[1])o.err.end=T.errSame;else if(en[0]*60+en[1]<st[0]*60+st[1]){o.cross=true;if(a.night==='prev'){s=tOf(D,st,'prev');e=tOf(D,en,false)}else if(a.night==='next')e=tOf(D,en,true);else o.err.night=T.errNight}else e=tOf(D,en,false)}}
+ const hrs=s!=null&&e!=null?(e-s)/36e5:0;
+ switch(a.type){
+  case 'tvatt':{const n=g('n');E=CFG.wash[a.prog||'']*(n||0);shape='heatFirst';unc='mach';break}
+  case 'tork':{const n=g('n');E=CFG.dry*(n||0);unc='mach';break}
+  case 'disk':{const n=g('n');E=CFG.dish*(n||0);shape='twoPeaks';unc='mach';break}
+  case 'ugn':E=CFG.kw.ugn*hrs;shape='preheat';unc='cook';break;
+  case 'mikro':{const m=g('min');if(s!=null&&m)e=s+m*6e4;E=CFG.kw.mikro*(m||0)/60;unc='cook';break}
+  case 'damm':{const m=g('min');if(s!=null&&m)e=s+m*6e4;E=CFG.kw.damm*(m||0)/60;break}
+  case 'dusch':{const p=g('pers'),m=g('min');if(s!=null&&p&&m)e=s+Math.max(90,p*m+30)*6e4;E=CFG.showerMin*(p||0)*(m||0);shape='reheat';unc='shower';break}
+  case 'tv':case 'dator':case 'laptop':E=CFG.kw[a.type]*hrs;break;
+  case 'varm':E=(+a.kw||CFG.heater.kw)*CFG.heater.duty*hrs;unc='heater';break;
+  case 'ljus':{const r=CFG.rooms[a.room]||CFG.rooms.ovr,l=g('lamps',true),w=g('w',true);E=(l==null?r[0]:l)*(w==null?r[1]:w)/1000*hrs;unc='light';break}
+  case 'elbil':{const k=g('kwh'),kw=g('kw',true)||CFG.ev.kw;E=(k||0)/CFG.ev.eff;unc='ev';
+   if(s!=null&&e!=null&&!Object.keys(o.err).length){const need=E/kw*36e5;if(need>e-s+1){o.warn=T.evShort(kwhT((e-s)/36e5*kw*CFG.ev.eff));E=(e-s)/36e5*kw}else e=s+need}break}}
+ if(FIELDS[a.type].includes('by')&&a.by){if(!parseT(a.by))o.err.by=T.errTime}
+ Object.assign(o,{s,e,E,shape,unc});return o}
+function spread(o,D){const arr=new Float64Array(D.N);let tom=0,pre=0;if(o.s==null||o.e==null||!(o.E>0))return {arr,tom,pre};
+ const M=Math.max(1,Math.round((o.e-o.s)/6e4)),f=SHAPE[o.shape];let W=0;const w=[];for(let i=0;i<M;i++){const x=f((i+.5)/M);w.push(x);W+=x}
+ const i0=Math.round((o.s-D.t0)/6e4);for(let i=0;i<M;i++){const k=i0+i,v=o.E*w[i]/W;if(k>=0&&k<D.N)arr[k]+=v;else if(k>=D.N)tom+=v;else pre+=v}return {arr,tom,pre}}
+const HC={};function hours(D){if(HC.t0!==D.t0){HC.t0=D.t0;HC.h=new Uint8Array(D.N);for(let i=0;i<D.N;i+=15){const h=+parts(D.t0+i*6e4).hour%24;for(let j=i;j<Math.min(D.N,i+15);j++)HC.h[j]=h}}return HC.h}
+function profArr(D,kwh,prof){const arr=new Float64Array(D.N),hh=hours(D);let W=0;const w=[];for(let i=0;i<D.N;i++){const x=prof[hh[i]];w.push(x);W+=x}for(let i=0;i<D.N;i++)arr[i]=kwh*w[i]/W;return arr}
+function compute(){const D=dayInfo(),C=[],home=S.home,P=num(S.pers,'hpers'),M2=num(S.m2,'m2'),errs={};if(P.e)errs.pers=P.e;if(M2.e)errs.m2=M2.e;
+ const pers=P.v||1,m2=M2.v||10,bf=CFG.base,dayF=D.N/1440;
+ const hasLight=S.acts.some(a=>a.type==='ljus');
+ const baseK=(bf.fridge[home]+bf.fridge.pp*pers)+(bf.router.all+bf.router.pp*pers)+bf.vent[home]+bf.small.pp*pers+(hasLight?0:bf.light.all+bf.light.m2*m2);
+ C.push({id:'base',label:T.base,arr:profArr(D,baseK*dayF,PROF.day),lo:CFG.unc.base[0],hi:CFG.unc.base[1]});
+ if(S.heat!=='no'){const H=CFG.heat,ms=H.month.reduce((a,b)=>a+b,0),sh=H.month[D.m-1]/ms/D.dim*H.area[S.area],rg=H[home].map(v=>v*m2*sh*(home==='villa'?CFG.ins[S.ins]||1:1));
+  let lo,hi;const lo1=S.ht==='direct'?rg[1]*.85:rg[0],hi1=S.ht==='pump'?rg[0]*1.4:rg[1];if(S.heat==='yes'){lo=lo1;hi=hi1}else{lo=0;hi=S.ht?hi1:home==='apt'?rg[0]:rg[1]}
+  const mid=(lo+hi)/2;if(mid>0)C.push({id:'heat',label:T.heat,arr:profArr(D,mid*dayF,PROF.heat),lo:lo/mid,hi:hi/mid})}
+ const hwF=S.hw==='yes'?[1,1]:S.hw==='no'?[0,0]:[0,1],hwM=(hwF[0]+hwF[1])/2;
+ if(hwM>0){const k=CFG.hw.pp*pers;C.push({id:'hw',label:T.hw,arr:profArr(D,k*hwM*dayF,PROF.day),lo:hwF[0]/hwM*CFG.unc.hw[0],hi:hwF[1]/hwM*CFG.unc.hw[1]})}
+ const items=[];
+ for(const a of S.acts){const o=plan(a,D),bad=Object.keys(o.err).length>0;let sp={arr:new Float64Array(D.N),tom:0};const u=CFG.unc[o.unc];let lo=u[0],hi=u[1];
+  if(a.type==='dusch'){if(hwM===0)o.note=T.noHw;else if(hwF[0]===0)o.note=T.hwDunno;o.E*=hwM;lo*=hwF[0]/hwM;hi*=hwF[1]/hwM}
+  if(!bad)sp=spread(o,D);
+  const it={a,o,bad,id:'a'+a.id,label:T.act[a.type]+(a.type==='ljus'?' – '+T.rooms[a.room].toLowerCase():''),arr:sp.arr,tom:sp.tom,pre:sp.pre||0,lo,hi};items.push(it);if(!bad)C.push(it)}
+ const R={D,C,items,errs,kwh:[0,0,0],k:{past:[0,0],fut:[0,0]},c:{past:[0,0],fut:[0,0]},miss:0,priced:0,cost:0,tom:0};
+ const pq=new Float64Array(D.N);for(let i=0;i<D.N;i++){const sp=spotAt(D.t0+i*6e4);pq[i]=sp==null?NaN:perKwh(sp)}R.pq=pq;
+ for(const c of C){let kp=0,kf=0,cp=0,cf=0,miss=0;for(let i=0;i<D.N;i++){const v=c.arr[i];if(!v)continue;const p=pq[i];if(i<D.nowI){kp+=v;if(p===p)cp+=v*p;else miss+=v}else{kf+=v;if(p===p)cf+=v*p;else miss+=v}}
+  c.kwh=kp+kf;c.cost=cp+cf;R.k.past[0]+=kp*c.lo;R.k.past[1]+=kp*c.hi;R.k.fut[0]+=kf*c.lo;R.k.fut[1]+=kf*c.hi;R.c.past[0]+=cp*c.lo;R.c.past[1]+=cp*c.hi;R.c.fut[0]+=cf*c.lo;R.c.fut[1]+=cf*c.hi;R.miss+=miss;R.tom+=c.tom||0;R.mid=(R.mid||0)+c.kwh;R.cost+=c.cost}
+ R.tot=[R.k.past[0]+R.k.fut[0],R.k.past[1]+R.k.fut[1]];R.ctot=[R.c.past[0]+R.c.fut[0],R.c.past[1]+R.c.fut[1]];
+ R.avgP=R.mid-R.miss>0?R.cost/(R.mid-R.miss):null;
+ R.flex=flexAll(R,D);return R}
+function flexAll(R,D){const out=[];for(const it of R.items){const a=it.a;if(it.bad||!CFG.flex[a.type]||it.o.s==null||it.o.e==null||it.o.s<=D.now)continue;
+  const dur=it.o.e-it.o.s,M=Math.max(1,Math.round(dur/6e4)),f=SHAPE[it.o.shape];let W=0;const w=[];for(let i=0;i<M;i++){const x=f((i+.5)/M);w.push(x);W+=x}
+  const cost=s=>{let c=0;for(let i=0;i<M;i++){const sp=spotAt(s+i*6e4);if(sp==null)return null;c+=it.o.E*w[i]/W*perKwh(sp)}return c};
+  const c0=cost(it.o.s);if(c0==null)continue;const fw=CFG.flex[a.type];let lo=Math.max(D.now,a.type==='elbil'?D.now:tOf(D,[fw[0],0],false)),hi=a.type==='elbil'?tOf(D,[CFG.evReady,0],true):tOf(D,[fw[1],0],false);
+  const by=parseT(a.by);if(by){let t=tOf(D,by,false);if(t<=it.o.s)t=tOf(D,by,true);hi=Math.min(hi,t)}
+  lo=Math.ceil(lo/9e5)*9e5;let best=null,bs=null;for(let s=lo;s+dur<=hi;s+=9e5){const c=cost(s);if(c!=null&&(best==null||c<best-1e-9)){best=c;bs=s}}
+  out.push({it,c0,best,bs,save:best==null?0:c0-best,lo:fw})}
+ return out}
+function stepsRender(){$('steps').innerHTML=T.step.map((s,i)=>`<li><button type="button" data-s="${i}"${i===step?' aria-current="step"':''}><b>${i+1}</b><span>${s}</span></button></li>`).join('');for(let i=0;i<3;i++)$('p'+(i+1)).hidden=i!==step}
+const seg=(name,val,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-k="${name}" data-v="${v}" aria-pressed="${val===v}">${l}</button>`).join('')}</div>`;
+function p1Render(){const e=compute().errs;$('p1').innerHTML=`<h2>${T.step[0]}</h2>
+ <label>${T.home}</label>${seg('home',S.home,[['apt',T.apt],['villa',T.villa]])}
+ <div class="fgrid"><div><label for="m2">${T.m2}</label><input type="number" id="m2" data-k="m2" min="10" max="1000" step="1" inputmode="numeric" value="${esc(S.m2)}"${e.m2?' class="bad"':''}>${e.m2?`<p class="err">${e.m2}</p>`:''}</div>
+ <div><label for="pers">${T.pers}</label><input type="number" id="pers" data-k="pers" min="1" max="15" step="1" inputmode="numeric" value="${esc(S.pers)}"${e.pers?' class="bad"':''}>${e.pers?`<p class="err">${e.pers}</p>`:''}</div></div>
+ <label>${T.area}</label>${seg('area',S.area,['SE1','SE2','SE3','SE4'].map(a=>[a,a]))}<p class="hint">${T.areaHint}</p>
+ <label>${T.heatQ}</label>${seg('heat',S.heat,[['yes',T.yes],['no',T.no],['dunno',T.dunno]])}
+ ${S.heat!=='no'?`<label>${T.htQ}</label>${seg('ht',S.ht,[['pump',T.hpump],['direct',T.hdirect],['',T.dunno]])}`:''}
+ <label>${T.hwQ}</label>${seg('hw',S.hw,[['yes',T.yes],['no',T.no],['dunno',T.dunno]])}<p class="hint">${T.betterHint}</p>
+ ${S.home==='villa'&&S.heat!=='no'?`<details class="more"${S.ins!=='mid'?' open':''}><summary>${T.better}</summary><p class="hint">${T.betterX}</p><label>${T.insQ}</label>${seg('ins',S.ins,Object.entries(T.insO))}</details>`:''}
+ <div class="nav2"><button type="button" class="btn main" data-go="1">${T.next}</button></div>`}
+function field(a,k,it){const id=`f${a.id}_${k}`,er=it.o.err[k],cls=er?' class="bad"':'',E=er?`<p class="err">${er}</p>`:'';
+ const lab={start:a.type==='ljus'?T.on:T.start,end:a.type==='ljus'?T.off:(a.type==='tvatt'||a.type==='disk'?T.end:T.end2),n:a.type==='tvatt'?T.nWash:T.nRun,prog:T.prog,min:a.type==='dusch'?T.sMin:T.min,pers:T.sPers,kwh:T.kwh,kw:a.type==='varm'?T.hkw:T.evkw,room:T.room,lamps:T.lamps,w:T.watt,by:T.by}[k];
+ const v=esc(a[k]??'');let inp;
+ if(k==='start'||k==='end'||k==='by')inp=`<input type="time" id="${id}" data-a="${a.id}" data-f="${k}" value="${v}" step="900"${cls}>`;
+ else if(k==='prog')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.progOpt).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
+ else if(k==='room')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.rooms).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
+ else if(k==='kw'&&a.type==='varm')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.hkwO).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
+ else{const L=LIM[k]||[0,999];inp=`<input type="number" id="${id}" data-a="${a.id}" data-f="${k}" min="${L[0]}" max="${L[1]}" step="${k==='kw'||k==='kwh'?'0.1':'1'}" inputmode="decimal" value="${v}"${cls}>`}
+ let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}
+ return `<div><label for="${id}">${lab}</label>${inp}${E}${h}</div>`}
+function p2Render(open){const R=compute(),D=R.D;$('p2').innerHTML=`<h2>${T.s2h}</h2><p>${T.s2p}</p>
+ <div class="add"><div><label for="addSel">${T.addL}</label><select id="addSel">${Object.entries(T.act).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><button type="button" class="btn main" id="addBtn">${T.addB}</button></div>
+ ${S.acts.length?`<div class="acts">${R.items.map(it=>{const a=it.a,o=it.o,st=it.o.err.night&&Object.keys(it.o.err).length===1?['bad',T.chipNight]:it.bad?['bad',T.bad]:o.e!=null&&o.e<=D.now?['done',T.done]:o.s!=null&&o.s<=D.now?['now',T.now]:['',T.plan];
+  const tm=o.s==null?'':a.type==='dusch'?hmOf(o.s):T.sumT(hmOf(o.s),o.e!=null?hmOf(o.e):'?');
+  return `<details${open===a.id||it.bad?' open':''} data-card="${a.id}"><summary><b>${it.label}</b><span>${tm}${!it.bad&&o.E>0?' · '+kwhT(o.E*(it.lo+it.hi)/2):''}</span><span class="chip ${st[0]}">${st[1]}</span></summary>
+  <div class="fgrid">${FIELDS[a.type].map(k=>field(a,k,it)).join('')}</div>${o.cross?`<label>${T.nightQ}</label><div class="seg" role="group">${[['prev',T.nightP],['next',T.nightN]].map(([v,l])=>`<button type="button" data-night="${a.id}" data-v="${v}" aria-pressed="${a.night===v}">${l}</button>`).join('')}</div>${o.err.night?`<p class="err">${o.err.night}</p>`:''}`:''}${o.warn?`<p class="warn3">${o.warn}</p>`:''}${o.note?`<p class="hint">${o.note}</p>`:''}${it.tom>0.005?`<p class="hint">${T.nightNote(kwhT(it.tom))}</p>`:''}${it.pre>0.005?`<p class="hint">${T.prevNote(kwhT(it.pre))}</p>`:''}
+  <div class="nav2" style="margin-top:10px"><button type="button" class="btn ghost" data-del="${a.id}">${T.remove}</button></div></details>`}).join('')}</div>`:`<p class="empty">${T.empty}</p>`}
+ <div class="nav2"><button type="button" class="btn ghost" id="tplSave">${T.tplSave}</button>${store.get('ek_dag_tpl',null)?`<button type="button" class="btn ghost" id="tplUse">${T.tplUse}</button><button type="button" class="btn ghost" id="tplDel">${T.tplDel}</button>`:''}</div>${msg.tpl?`<p class="hint" role="status">${msg.tpl}</p>`:''}
+ <div class="nav2"><button type="button" class="btn ghost" data-go="0">${T.back}</button><button type="button" class="btn main" data-go="2">${T.showRes}</button></div>`}
+function liveRender(R){if(Object.keys(R.errs).length){$('live').hidden=false;$('live').innerHTML=`<span>${T.fix1}</span>`;return}const c=PR.state==='ok'?` · ${T.liveC} <b>${rng(R.ctot[0],R.ctot[1],krT)}</b>`:'';$('live').hidden=step===2;
+ $('live').innerHTML=`<span>${T.liveL}: <b>${rng(R.tot[0],R.tot[1],kwhT)}</b>${c}</span>${step<2?`<button type="button" class="btn" data-go="2">${T.showRes}</button>`:''}`}
+function chart(R){const D=R.D,box=$('chart');if(!box)return;const W=Math.max(320,Math.min(1100,box.clientWidth||700)),mob=W<560,H=mob?250:290,L=mob?30:40,Rr=mob?34:46,top=16,bot=mob?74:70,cw=W-L-Rr,ch=H-top-bot;
+ const nq=Math.ceil(D.N/15),q=new Float64Array(nq),qp=new Array(nq).fill(null);for(let i=0;i<D.N;i++){let s=0;for(const c of R.C)s+=c.arr[i];q[Math.floor(i/15)]+=s}
+ for(let k=0;k<nq;k++){const sp=spotAt(D.t0+k*9e5);qp[k]=sp==null?null:perKwh(sp)*100}
+ const mx=Math.max(.05,...q)*1.15,pv=qp.filter(v=>v!=null),pmx=pv.length?Math.max(...pv)*1.1:1,pmn=pv.length?Math.min(0,Math.min(...pv)):0,x=k=>L+k/nq*cw,y=v=>top+ch-v/mx*ch,yp=v=>top+ch-(v-pmn)/(pmx-pmn)*ch,bw=cw/nq;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.chartAlt}" style="font:${mob?11:12}px Archivo,sans-serif">`;
+ for(let g=0;g<=4;g++){const v=mx/1.15*g/4,yy=y(v);s+=`<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-4}" y="${yy+4}" text-anchor="end" fill="var(--mute)">${v.toLocaleString(DLOC,{maximumFractionDigits:2})}</text>`;
+  if(pv.length){const pvv=pmn+(pmx/1.1-pmn)*g/4;s+=`<text x="${W-Rr+4}" y="${yp(pvv)+4}" fill="#c2410c">${Math.round(pvv)}</text>`}}
+ const nk=Math.floor(D.nowI/15);for(let k=0;k<nq;k++){if(!q[k])continue;const past=k<nk;s+=`<rect x="${x(k)+.5}" y="${y(q[k])}" width="${Math.max(1,bw-1)}" height="${top+ch-y(q[k])}" fill="var(--brand)" opacity="${past?1:.38}"/>`}
+ if(pv.length){const sg=[];let cu='';for(let k=0;k<nq;k++){if(qp[k]==null){if(cu)sg.push(cu);cu='';continue}cu+=(cu?'L':'M')+(x(k)+bw/2).toFixed(1)+','+yp(qp[k]).toFixed(1)}if(cu)sg.push(cu);s+=`<path d="${sg.join(' ')}" fill="none" stroke="#c2410c" stroke-width="2"/>`}
+ const xn=L+D.nowI/D.N*cw;s+=`<line x1="${xn}" x2="${xn}" y1="${top-6}" y2="${top+ch}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><text x="${Math.min(W-Rr-10,xn+4)}" y="${top+4}" fill="var(--ink)" font-weight="700">${T.lgNow}</text>`;
+ for(let h=0;h<=24;h+=mob?6:3){const i=Math.min(D.N,h*60*(D.N/1440));s+=`<text x="${L+i/D.N*cw}" y="${top+ch+14}" text-anchor="middle" fill="var(--mute)">${String(h%24).padStart(2,'0')}</text>`}
+ const big=R.items.filter(it=>!it.bad&&['tvatt','tork','disk','ugn','elbil','dusch','varm'].includes(it.a.type)&&it.o.s!=null&&it.o.e!=null).sort((a,b)=>a.o.s-b.o.s),lanes=[],fs=mob?10:11;
+ for(const it of big.slice(0,8)){const a0=Math.max(0,(it.o.s-D.t0)/6e4),a1=Math.min(D.N,(it.o.e-D.t0)/6e4);if(a1<=a0)continue;const x0=L+a0/D.N*cw,x1=L+a1/D.N*cw,lw=T.short[it.a.type].length*fs*.6+6,lft=x1+lw>W-4,e0=lft?x0-lw:x0,e1=lft?x1:x1+lw;
+  let ln=lanes.findIndex(v=>v<e0-4);if(ln<0){if(lanes.length>=4)continue;ln=lanes.length;lanes.push(0)}lanes[ln]=e1;const yy=top+ch+22+ln*12;
+  s+=`<rect x="${x0}" y="${yy}" width="${Math.max(3,x1-x0)}" height="8" rx="3" fill="var(--ink)" opacity=".55"/><text x="${lft?x0-4:x1+4}" y="${yy+8}" text-anchor="${lft?'end':'start'}" fill="var(--ink)" font-size="${fs}">${esc(T.short[it.a.type])}</text>`}
+ s+=`<text x="${L}" y="${top-4}" fill="var(--mute)">${T.kwhQ}</text></svg>`;box.innerHTML=s}
+function p3Render(){const R=compute(),D=R.D,ok=PR.state==='ok',tl=rng(R.tot[0],R.tot[1],kwhT),cl=ok?rng(R.ctot[0],R.ctot[1],krT):'–';
+ const line=(l,v)=>`<div class="line"><span>${l}</span><span>${v}</span></div>`;
+ const top=R.C.map(c=>({l:c.label,k:c.kwh*(c.lo+c.hi)/2,lo:c.kwh*c.lo,hi:c.kwh*c.hi})).filter(x=>x.k>.01).sort((a,b)=>b.k-a.k),tsum=top.reduce((a,b)=>a+b.k,0)||1;
+ const fx=R.flex.filter(f=>f.save>=CFG.minSave),fs=fx.reduce((a,b)=>a+b.save,0);
+ const hist=store.get('ek_dag_hist',[]).filter(h=>h&&h.d&&isFinite(h.lo)&&isFinite(h.hi)),mo=month(R,D,hist),nb=R.items.filter(i=>i.bad).length;
+ if(Object.keys(R.errs).length){$('p3').innerHTML=`<h2>${T.step[2]}</h2><p class="warn3">${T.fix1}</p><div class="nav2"><button type="button" class="btn main" data-go="0">${T.step[0]}</button></div>`;return}
+ $('p3').innerHTML=`<h2>${T.step[2]}</h2>
+ ${nb?`<p class="warn3">${T.badActs(nb)}</p>`:''}${PR.state==='load'?`<p class="note">${T.pLoad}</p>`:PR.state==='none'?`<p class="warn3">${T.pNone}</p>`:R.miss>.005?`<p class="warn3">${T.pMiss(kwhT(R.miss))}</p>`:''}
+ <div class="res"><div class="ro"><span class="lbl">${T.r1}</span><span class="v">${tl}</span><span class="lbl" style="margin-top:8px">${T.r2}</span><span class="v2">${cl}</span>
+  <p>${T.sentU(tl)}${ok?' '+T.sentC(cl):''}</p></div>
+ <div class="lines">${line(T.soFarU,rng(R.k.past[0],R.k.past[1],kwhT))}${line(T.restU,rng(R.k.fut[0],R.k.fut[1],kwhT))}${line('<b>'+T.totU+'</b>','<b>'+tl+'</b>')}
+  ${ok?line(T.soFarC,rng(R.c.past[0],R.c.past[1],krT))+line(T.restC,rng(R.c.fut[0],R.c.fut[1],krT))+line('<b>'+T.totC+'</b>','<b>'+cl+'</b>'):''}
+  <p class="note" style="margin:10px 0 4px">${T.fixedNote}</p>${R.tom>.005?`<p class="note">${T.nightNote(kwhT(R.tom))}</p>`:''}</div></div>
+ <div class="fig2"><h3 style="margin:2px 4px 8px">${T.chartH}</h3><div id="chart"></div><div class="legend"><span><i style="background:var(--brand)"></i>${T.lgPast}</span><span><i style="background:var(--brand);opacity:.38"></i>${T.lgFut}</span>${PR.map.size?`<span><i style="background:#c2410c;height:3px"></i>${T.lgPrice}</span>`:''}<span><i style="background:var(--ink);height:2px"></i>${T.lgNow}</span></div></div>
+ <div class="res" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+ <div class="box2" style="margin:0"><h3>${T.topH}</h3><p class="note" style="margin:0 0 6px">${T.topP}</p><div class="top5">${top.slice(0,6).map(x=>`<div><span>${x.l}</span><b>${rng(x.lo,x.hi,kwhT)}</b><i style="width:${Math.max(2,x.k/tsum*100)}%"></i></div>`).join('')}</div><p class="note">${T.baseD}.</p></div>
+ <div class="box2" style="margin:0"><h3>${T.flexH}</h3>${!ok?`<p class="note">${T.pNone}</p>`:!R.flex.length?`<p class="note">${T.flexNone}</p>`:fx.length?fx.map(f=>`<div class="sv">${T.flexS(T.aname[f.it.a.type],hmOf(f.bs),hmOf(f.it.o.s),krT(f.save))}</div>`).join('')+(fx.length>1?`<p><b>${T.flexTot(krT(fs))}</b></p>`:''):`<p>${T.flexOk}</p>`}
+  ${R.flex.length?`<p class="note">${R.flex.some(f=>f.it.a.type!=='elbil')?T.flexWin(T.hm(7,0),T.hm(22,0))+' ':''}${R.flex.some(f=>f.it.a.type==='elbil')?T.flexEv:''}</p>`:''}</div></div>
+ <div class="box2"><h3>${mo.wd?T.monthH2:T.monthH}</h3><p>${mo.txt}</p>${mo.wd?`<p class="note">${T.monthWd(mo.sw,mo.sh,mo.ut)}</p>`:''}<p class="note">${mo.hs?T.monthNote2:T.monthNote}</p>
+  <div class="nav2" style="margin-top:8px"><button type="button" class="btn main" id="saveDay">${T.saveDay}</button>${hist.length?`<button type="button" class="btn ghost" id="clrDays">${T.clearDays}</button>`:''}</div><p class="hint">${msg.day||T.saveDayH}</p></div>
+ <details class="more"><summary>${T.howH}</summary><p>${T.howP}</p><p>${T.howCost}</p>
+  <div class="fgrid"><div><label for="fee">${T.feeL}</label><input type="number" id="fee" data-k="fee" min="0" step="0.1" value="${esc(S.fee)}"></div><div><label for="net">${T.netL}</label><input type="number" id="net" data-k="net" min="0" step="0.1" value="${esc(S.net)}"></div>
+  <div><label for="tax">${T.taxL}</label><select id="tax" data-k="tax"><option value="normal"${S.tax!=='north'?' selected':''}>${T.taxN}: ${n1(taxPair()[0]*100)} öre/kWh</option><option value="north"${S.tax==='north'?' selected':''}>${T.taxR}: ${n1(taxPair()[1]*100)} öre/kWh</option></select></div></div>
+  <p>${T.howMach}</p><table class="cfg"><tbody>${T.cfgRows(CFG).map(r=>`<tr><td>${r[0]}</td><td>${String(r[1]).replace(/(\d)\.(\d)/g,DLOC==='sv-SE'?'$1,$2':'$1.$2')}</td></tr>`).join('')}</tbody></table><h3 style="font-size:16px;margin:14px 0 4px">${T.srcH}</h3><ul class="src">${T.src.map(([l,u])=>`<li><a href="${u}" rel="noopener" target="_blank">${l}</a></li>`).join('')}</ul><p class="note">${T.howLocal}</p></details>
+ <div class="nav2"><button type="button" class="btn ghost" data-go="1">${T.back}</button></div>`;chart(R)}
+function month(R,D,hist){const fk=v=>kwhT(v).replace(/,0 kWh$|\.0 kWh$/,' kWh');const use=hist.filter(h=>h.d!==ymd(D.now));const today={d:ymd(D.now),we:/Sat|Sun/.test(D.wd),lo:R.tot[0],hi:R.tot[1],p:R.avgP};
+ const all=use.concat([today]),wdA=all.filter(h=>!h.we),weA=all.filter(h=>h.we),sv=hist.filter(h=>h.d),sw=sv.filter(h=>!h.we).length,sh=sv.filter(h=>h.we).length,ut=!sv.some(h=>h.d===today.d),split=sw>=2&&sh>=2;
+ let nWd=0;for(let d=1;d<=D.dim;d++){const w=new Date(Date.UTC(D.y,D.m-1,d)).getUTCDay();if(w>0&&w<6)nWd++}
+ const avg=(a,k)=>a.reduce((s,h)=>s+h[k],0)/a.length;let lo,hi;
+ if(split){lo=avg(wdA,'lo')*nWd+avg(weA,'lo')*(D.dim-nWd);hi=avg(wdA,'hi')*nWd+avg(weA,'hi')*(D.dim-nWd)}else{lo=avg(all,'lo')*D.dim;hi=avg(all,'hi')*D.dim}
+ const ps=all.filter(h=>h.p!=null),p=ps.length?avg(ps,'p'):null,ku=rng(lo,hi,v=>Math.round(v).toLocaleString(DLOC)+' '+T.kwhU),cu=p==null?'–':rng(lo*p,hi*p,v=>Math.round(v).toLocaleString(DLOC)+' '+T.krU);
+ return {txt:split?T.monthS(ku,cu):use.length?T.monthN(sv.length,ut,ku,cu):T.month1(ku,cu),wd:split,sw,sh,ut,hs:use.length>0}}
+function render(){stepsRender();const R=compute();liveRender(R);if(step===0)p1Render();else if(step===1)p2Render(render.open);else p3Render();render.open=null}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('main,.band'))return;
+ if(b.dataset.s!=null||b.dataset.go!=null){step=+(b.dataset.s??b.dataset.go);msg.tpl='';render();$('steps').scrollIntoView({block:'nearest'});return}
+ if(b.dataset.k&&b.dataset.v!=null){const k=b.dataset.k;S[k]=b.dataset.v;if(k==='heat'&&S.heat==='no')S.ht='';if(k==='area'){store.set('ek_area',S.area);loadPrices();return}render();return}
+ if(b.id==='addBtn'){const t=$('addSel').value,id=seq++;S.acts.push(Object.assign({id,type:t},DEF[t]));render.open=id;msg.tpl='';render();const c=document.querySelector(`[data-card="${id}"]`);if(c)c.scrollIntoView({block:'nearest'});return}
+ if(b.dataset.night){const a=S.acts.find(x=>x.id===+b.dataset.night);if(a){a.night=b.dataset.v;render.open=a.id}render();return}
+ if(b.dataset.del){S.acts=S.acts.filter(a=>a.id!==+b.dataset.del);render();return}
+ if(b.id==='tplSave'){store.set('ek_dag_tpl',{home:S.home,m2:S.m2,pers:S.pers,heat:S.heat,ht:S.ht,ins:S.ins,hw:S.hw,acts:S.acts.map(({id,...r})=>r)});msg.tpl=T.tplSaved;render();return}
+ if(b.id==='tplUse'){const t=store.get('ek_dag_tpl',null);if(t){Object.assign(S,{home:t.home,m2:t.m2,pers:t.pers,heat:t.heat,ht:t.ht||'',ins:t.ins||'mid',hw:t.hw});S.acts=(t.acts||[]).filter(a=>FIELDS[a.type]).map(a=>Object.assign({},a,{id:seq++}));msg.tpl=T.tplLoaded}render();return}
+ if(b.id==='tplDel'){store.del('ek_dag_tpl');msg.tpl=T.tplGone;render();return}
+ if(b.id==='saveDay'){const R=compute(),D=R.D,d=ymd(D.now),h=store.get('ek_dag_hist',[]).filter(x=>x&&x.d!==d);h.push({d,we:/Sat|Sun/.test(D.wd),lo:+R.tot[0].toFixed(3),hi:+R.tot[1].toFixed(3),p:R.avgP==null?null:+R.avgP.toFixed(4)});store.set('ek_dag_hist',h.slice(-62));msg.day=T.saved(h.length);render();return}
+ if(b.id==='clrDays'){store.del('ek_dag_hist');msg.day=T.cleared;render();return}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.a){const a=S.acts.find(x=>x.id===+el.dataset.a);if(a){a[el.dataset.f]=el.value;render.open=a.id;render();const n=$(el.id);if(n)n.focus()}return}
+ if(el.dataset.k){S[el.dataset.k]=el.value;if(el.dataset.k==='fee'||el.dataset.k==='net'){const c=store.get('ek_calc',{})||{};c[el.dataset.k]=el.value;store.set('ek_calc',c)}if(el.dataset.k==='tax')store.set('ek_tax',el.value);render();const n=$(el.id);if(n)n.focus()}});
+document.addEventListener('input',e=>{const el=e.target;if(el.type!=='number')return;if(el.dataset.a){const a=S.acts.find(x=>x.id===+el.dataset.a);if(a)a[el.dataset.f]=el.value}else if(el.dataset.k)S[el.dataset.k]=el.value;else return;liveRender(compute())});
+let rT=0;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(step===2)chart(compute())},150)});
+setInterval(()=>{if(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName))return;render()},60000);
+render();loadPrices();
+}
+</script>
+<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Your visits are no longer counted in the statistics on this device.':'Your visits are counted in the statistics again.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>
+<script defer src="/_vercel/insights/script.js"></script></body>
+</html>

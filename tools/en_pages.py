@@ -3,6 +3,7 @@ CITIES = ("CITIES={SE1:'Luleå, Kiruna, Skellefteå',SE2:'Sundsvall, Östersund,
           "CITIES={SE1:'Luleå, Kiruna, Skellefteå',SE2:'Sundsvall, Östersund, Härnösand',SE3:'Stockholm, Gothenburg, Uppsala',SE4:'Malmö, Helsingborg, Växjö'}")
 
 INDEX = [
+ ('<a class="ch wide" href="/dag"><h3>Räkna på din dag</h3><span class="mute">Se hur mycket el ditt hem beräknas använda idag och vad det kan kosta. Inga mätvärden behövs.</span><span class="go">Räkna på min dag →</span></a>', '<a class="ch wide" href="/dag"><h3>Calculate your day</h3><span class="mute">See how much electricity your home is estimated to use today and what it may cost. No meter readings needed.</span><span class="go">Calculate my day →</span></a>'),
  ('<span class="eyebrow"><i></i>Dagens och morgondagens elpris · SE1–SE4</span><h1>Se när elen är billigast – och om du betalar för mycket.</h1>',
   '<span class="eyebrow"><i></i>Today\'s and tomorrow\'s electricity price · SE1–SE4</span><h1>See when electricity is cheapest – and whether you pay too much.</h1>'),
  ('<p class="lead">Hitta de billigaste timmarna där du bor, förstå din elräkning och se hur mycket du kan spara – gratis och enkelt förklarat.</p>',
@@ -111,6 +112,7 @@ PRIV_MAIN = '''<main>
 
 from en_today import TODAY
 from en_contract import CONTRACT
+from en_dag import DAY
 
 PAGES = [
  dict(src='index.html', dst='en/index.html', en='/en/', sv='/',
@@ -125,6 +127,10 @@ PAGES = [
       title='Check your electricity contract – Din Elvakt',
       desc='Free check of your Swedish electricity contract. See what you pay today, compare contract types and understand your electricity bill – for households and businesses.',
       pairs=CONTRACT),
+ dict(src='dag.html', dst='en/my-day.html', en='/en/my-day', sv='/dag',
+      title='Calculate your day – Din Elvakt',
+      desc='See how much electricity your home is estimated to use today and what it may cost. Choose your type of home and what you use during the day. No meter readings needed.',
+      pairs=DAY),
  dict(src='integritet.html', dst='en/privacy.html', en='/en/privacy', sv='/integritet',
       title='Privacy – Din Elvakt',
       desc='How Din Elvakt handles your data: what is processed, why, for how long and what rights you have.',

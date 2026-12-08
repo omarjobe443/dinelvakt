@@ -1,6 +1,6 @@
 # Svenska sökvägar -> engelska sökvägar.
 SLUG_EN = {
-    '': '', 'idag': 'today', 'avtal': 'contract-check', 'integritet': 'privacy',
+    '': '', 'idag': 'today', 'dag': 'my-day', 'avtal': 'contract-check', 'integritet': 'privacy',
     'nyheter': 'news', 'guide': 'guide', 'om': 'about',
     'guide-elrakningen': 'guide-electricity-bill', 'guide-elavtal': 'guide-contract-types',
     'guide-effektavgift': 'guide-capacity-charges', 'guide-hogkostnadsskydd': 'guide-price-support-2026',
