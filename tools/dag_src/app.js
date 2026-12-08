@@ -23,10 +23,12 @@ const CFG={
  heater:{duty:.7,kw:1},          // portabel värmare: termostaten är på ungefär 70 % av tiden
  ev:{kw:7,eff:.9},             // elbil: standardeffekt laddbox, 90 % av elen hamnar i batteriet
  rooms:{vard:[5,7],kok:[4,7],sov:[2,6],bad:[2,6],hall:[2,5],ovr:[3,7]}, // antal lampor och watt per lampa (LED)
- unc:{base:[.8,1.2],mach:[.75,1.25],light:[.6,1.5],elec:[.6,1.4],shower:[.75,1.25],ev:[.97,1.03],heater:[.6,1.1],cook:[.7,1.3],heat:[1,1],hw:[.7,1.3]},
+ unc:{floorU:[.5,1.5],floorK:[.8,1.2],base:[.8,1.2],mach:[.75,1.25],light:[.6,1.5],elec:[.6,1.4],shower:[.75,1.25],ev:[.97,1.03],heater:[.6,1.1],cook:[.7,1.3],heat:[1,1],hw:[.7,1.3]},
  fee:6,net:30,   // öre/kWh exkl. moms om du inte fyllt i egna värden
  flex:{tvatt:[7,22],tork:[8,21],disk:[7,22],elbil:[0,24]}, // praktiska tider (samma som Dagens elpris); elbilen ska vara klar kl. 07
- evReady:7,minSave:.5
+ evReady:7,minSave:.5,
+ floor:{wm2:100,duty:.35,m2:{bad:5,hall:6,kok:10,vard:15,sov:12,ovr:10}}, // golvvärme i ett rum: W per m², andel av tiden termostaten är på, standardyta per rum
+ hdirect:['rad','floor','combo','boiler'] // direktverkande el, samma beräkningsmodell
 };
 const SHAPE={flat:u=>1,heatFirst:u=>u<.25?2.8:.4,twoPeaks:u=>(u<.2||(u>.55&&u<.75))?2.1:.4,preheat:u=>u<.2?1.8:.8,reheat:u=>1-u*.6};
 const PROF={ // relativ fördelning per timme
@@ -39,7 +41,7 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
  liveL:'Beräknad användning idag',liveC:'rörlig kostnad',
  home:'Bostad',apt:'Lägenhet',villa:'Villa',m2:'Bostadens storlek, m²',pers:'Antal personer i hushållet',area:'Elområde',areaHint:'Du hittar elområdet på din elräkning.',
  better:'Förbättra uppskattningen',heatQ:'Betalar du uppvärmningen via elräkningen?',hwQ:'Betalar du varmvattnet via elräkningen?',yes:'Ja',no:'Nej',dunno:'Vet inte',
- htQ:'Vilken uppvärmning har du?',hpump:'Värmepump',hdirect:'Element eller golvvärme med el',insQ:'Hur är huset isolerat?',insO:{new:'Nyare eller renoverat',mid:'Normalt',old:'Äldre eller dragigt'},nightQ:'Gäller detta natten som var eller kommande natt?',nightP:'Natten som var',nightN:'Kommande natt',errNight:'Välj vilken natt det gäller.',chipNight:'Välj natt',
+ htQ:'Vilken uppvärmning har du?',htO:{pump:'Värmepump',rad:'Elektriska element',floor:'Elektrisk golvvärme',combo:'Kombination av elektriska element och golvvärme',boiler:'Elpanna med vattenburna element',dunno:'Vet inte'},htH:'Välj det som huvudsakligen värmer bostaden. Golvvärme i endast ett badrum räknas inte som bostadens huvudsakliga uppvärmning.',errHt:'Välj vilken uppvärmning du har, eller Vet inte.',insQ:'Hur är huset isolerat?',insO:{new:'Nyare eller renoverat',mid:'Normalt',old:'Äldre eller dragigt'},nightQ:'Gäller detta natten som var eller kommande natt?',nightP:'Natten som var',nightN:'Kommande natt',errNight:'Välj vilken natt det gäller.',chipNight:'Välj natt',
  betterHint:'Svarar du ”Vet inte” fungerar verktyget ändå, men spannet blir bredare. Uppvärmningen påverkar resultatet mest.',betterX:'Fler detaljer om huset (frivilligt).',
  s2h:'Vad används idag?',s2p:'Lägg till det som redan har använts och det du planerar senare idag. Samma sak kan läggas till flera gånger. Kyl, frys, router, standby och ventilation räknas in automatiskt.',
  addL:'Lägg till',addB:'Lägg till',empty:'Inget tillagt ännu. Resultatet visar då bara den beräknade grundförbrukningen.',
@@ -49,8 +51,8 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
  kwh:'Antal kWh som ska laddas',kwhH:'Står ofta i bilens app. 20 kWh räcker till ungefär 10 mil.',evkw:'Laddeffekt, kW (frivilligt)',evkwH:'Lämna tomt om du inte vet. Då räknar vi med 7 kW.',
  hkw:'Värmarens effekt',hkwO:{'0.5':'500 W','1':'1 000 W','2':'2 000 W'},
  room:'Rum',rooms:{vard:'Vardagsrum',kok:'Kök',sov:'Sovrum',bad:'Badrum',hall:'Hall',ovr:'Övriga rum'},on:'Tänds',off:'Släcks',lamps:'Antal lampor (frivilligt)',watt:'Watt per lampa (frivilligt)',lampH:(n,w)=>`Lämna tomt så räknar vi med ${n} LED-lampor på ${w} W.`,
- by:'Måste vara klart senast (frivilligt)',
- act:{tvatt:'Tvättmaskin',tork:'Torktumlare',disk:'Diskmaskin',ugn:'Ugn och spis',mikro:'Mikrovågsugn',dusch:'Dusch och varmvatten',tv:'Tv',dator:'Stationär dator eller spelkonsol',laptop:'Bärbar dator',damm:'Dammsugare',elbil:'Elbilsladdning',varm:'Portabel värmare',ljus:'Belysning'},
+ by:'Måste vara klart senast (frivilligt)',fm2:'Ungefärlig yta, m² (frivilligt)',fw:'Effekt, watt (frivilligt)',fH:(m,w)=>`Lämna tomt om du inte vet. Då räknar vi med ${m} m² och ${w} W per m², och att termostaten är på ungefär en tredjedel av tiden.`,fIncl:'Golvvärmen ingår redan i bostadens uppvärmning från steg 1 och räknas inte en gång till.',
+ act:{tvatt:'Tvättmaskin',tork:'Torktumlare',disk:'Diskmaskin',ugn:'Ugn och spis',mikro:'Mikrovågsugn',dusch:'Dusch och varmvatten',tv:'Tv',dator:'Stationär dator eller spelkonsol',laptop:'Bärbar dator',damm:'Dammsugare',elbil:'Elbilsladdning',varm:'Portabel värmare',ljus:'Belysning',golv:'Elektrisk golvvärme i ett rum'},
  hm:(h,m)=>String(h).padStart(2,'0')+'.'+String(m).padStart(2,'0'),
  sumT:(a,b)=>`${a}–${b}`,
  errSame:'Starttid och sluttid kan inte vara samma.',errNum:'Ange ett tal som inte är negativt.',errRange:(a,b)=>`Ange ett värde mellan ${a} och ${b}.`,errTime:'Ange en giltig tid.',
@@ -96,18 +98,19 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
   ['Ventilation',`${c.base.vent.apt} kWh per dygn i lägenhet, ${c.base.vent.villa} kWh i villa`],
   ['Mindre apparater',`${c.base.small.pp} kWh per person och dygn`],
   ['Grundbelysning',`${c.base.light.all} kWh plus ${c.base.light.m2} kWh per m² och dygn, bara om ingen belysning lagts till`],
-  ['Uppvärmning via el',`${c.heat.villa[0]}–${c.heat.villa[1]} kWh per m² och år i villa, ${c.heat.apt[0]}–${c.heat.apt[1]} kWh i lägenhet. Lägre värde med värmepump, högre med direktverkande el. Fördelas efter månad och elområde`],
+  ['Uppvärmning via el',`${c.heat.villa[0]}–${c.heat.villa[1]} kWh per m² och år i villa, ${c.heat.apt[0]}–${c.heat.apt[1]} kWh i lägenhet. Lägre värde med värmepump. Elektriska element, elektrisk golvvärme, kombinationen och elpanna med vattenburna element räknas med samma modell för direktverkande el. Fördelas efter månad och elområde`],
   ['Övrigt varmvatten',`${c.hw.pp} kWh per person och dygn`],
   ['Dusch',`${c.showerMin} kWh per minut med elvärmt varmvatten. Energimyndigheten anger 1,25–1,50 kWh för en dusch på 5 minuter med ett flöde på 10 liter per minut. Flöde och vattentemperatur påverkar`],
   ['Tvättmaskin',`0,5–1,0 kWh för Eco-program (${c.wash.eco} kWh i beräkningen). Äldre maskiner och program med hög temperatur kan använda mer, upp till cirka ${c.wash['90']} kWh vid 90 grader. ${c.wash['']} kWh om programmet är okänt`],
   ['Torktumlare',`${c.dry} kWh per körning. Energimyndigheten anger 1,5–3 kWh beroende på maskinens ålder och energiklass`],['Diskmaskin',`${c.dish} kWh per körning. Energimyndigheten anger 0,5–1 kWh för Eco-programmet`],
   ['Ugn och spis',`${c.kw.ugn} kW i snitt, mer i början`],['Mikrovågsugn',`${c.kw.mikro} kW`],['Tv',`${c.kw.tv} kW`],['Stationär dator eller spelkonsol',`${c.kw.dator} kW`],['Bärbar dator',`${c.kw.laptop} kW`],['Dammsugare',`${c.kw.damm} kW`],
   ['Portabel värmare','Vald effekt, påslagen ungefär 70 % av tiden'],['Elbil',`${c.ev.kw} kW om inget annat anges. Cirka ${Math.round(c.ev.eff*100)} % av elen hamnar i batteriet, så 20 kWh laddning kräver cirka ${(20/c.ev.eff).toFixed(1)} kWh`],
-  ['Belysning','LED-lampor, 2–5 lampor per rum och 5–7 W per lampa om inget annat anges']],
+  ['Belysning','LED-lampor, 2–5 lampor per rum och 5–7 W per lampa om inget annat anges'],
+  ['Golvvärme i ett rum',`${c.floor.wm2} W per m² och termostaten på cirka ${Math.round(c.floor.duty*100)} % av tiden. Badrum ${c.floor.m2.bad} m², hall ${c.floor.m2.hall} m² och kök ${c.floor.m2.kok} m² om ytan inte anges. Räknas inte om golvvärme redan är bostadens huvudsakliga uppvärmning`]],
  howMach:'Maskinerna använder mest el när vattnet värms. Därför fördelas energin över programtiden och vi räknar aldrig maxeffekt under hela körningen.',
  srcH:'Källor',src:[['Energimyndigheten: Börja med energismarta vanor (dusch)','https://www.energimyndigheten.se/effektiv-energianvandning/guider/husguiden-for-dig-som-vill-energieffektivisera-ditt-hus/borja-med-energismarta-vanor/'],['Energimyndigheten: Spara energi – enkla tips (tvätt, disk, torktumlare och frys)','https://www.energimyndigheten.se/effektiv-energianvandning/hushall/spara-energi-enkla-tips/'],['Energimyndigheten: Vitvaror (kyl och frys)','https://www.energimyndigheten.se/effektiv-energianvandning/hushall/nar-du-ska-kopa-nya-produkter/vitvaror/']],
  howLocal:'Uppgifterna skickas inte till någon server. Dagsplan och sparade dagar finns bara i din webbläsare och kan tas bort här ovanför.',
- short:{tvatt:'Tvätt',tork:'Tork',disk:'Disk',ugn:'Ugn',elbil:'Elbil',dusch:'Dusch',varm:'Värmare'},
+ short:{golv:'Golvvärme',tvatt:'Tvätt',tork:'Tork',disk:'Disk',ugn:'Ugn',elbil:'Elbil',dusch:'Dusch',varm:'Värmare'},
  kwhU:'kWh',krU:'kr'};
 // ===== Hjälpfunktioner =====
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -129,7 +132,7 @@ const calc0=store.get('ek_calc',{})||{};
 const S={home:'apt',m2:'70',pers:'2',area:store.get('ek_area','SE3'),heat:'dunno',ht:'',ins:'mid',hw:'dunno',acts:[],
  fee:calc0.fee!=null&&calc0.fee!==''?String(calc0.fee):String(CFG.fee),net:calc0.net!=null&&calc0.net!==''?String(calc0.net):String(CFG.net),
  tax:(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})()};
-let step=0,PR={map:new Map(),state:'load'},seq=1,msg={tpl:'',day:''};
+let tried=false;const step0Touched=()=>tried;let step=0,PR={map:new Map(),state:'load'},seq=1,msg={tpl:'',day:''};
 // ===== Tid och dygn =====
 function dayInfo(){const now=Date.now(),p=parts(now),y=+p.year,m=+p.month,d=+p.day,t0=local(y,m,d,0,0),nx=new Date(Date.UTC(y,m-1,d+1)),t1=local(nx.getUTCFullYear(),nx.getUTCMonth()+1,nx.getUTCDate(),0,0);
  return {now,y,m,d,t0,t1,N:Math.round((t1-t0)/6e4),nowI:Math.max(0,Math.min(Math.round((t1-t0)/6e4),Math.floor((now-t0)/6e4))),wd:p.weekday,dim:new Date(Date.UTC(y,m,0)).getUTCDate(),nd:[nx.getUTCFullYear(),nx.getUTCMonth()+1,nx.getUTCDate()]}}
@@ -146,12 +149,12 @@ async function loadPrices(){const D=dayInfo(),a=S.area,ck='ek_pcq_'+a,dT=ymd(D.n
 const spotAt=t=>{const q=t-((t%9e5)+9e5)%9e5;const v=PR.map.get(q);return v==null?null:v};
 const perKwh=sp=>(sp+(+S.fee||0)/100+(+S.net||0)/100+(S.tax==='north'?taxPair()[1]:taxPair()[0]))*VAT;
 // ===== Aktiviteter =====
-const DEF={tvatt:{start:'18:00',end:'20:00',n:'1',prog:''},tork:{start:'20:00',end:'21:30',n:'1'},disk:{start:'19:00',end:'21:00',n:'1'},ugn:{start:'17:00',end:'18:00'},mikro:{start:'12:00',min:'5'},
+const DEF={golv:{room:'bad',start:'06:00',end:'23:00',fm2:'',fw:''},tvatt:{start:'18:00',end:'20:00',n:'1',prog:''},tork:{start:'20:00',end:'21:30',n:'1'},disk:{start:'19:00',end:'21:00',n:'1'},ugn:{start:'17:00',end:'18:00'},mikro:{start:'12:00',min:'5'},
  dusch:{start:'07:00',pers:'1',min:'8'},tv:{start:'19:00',end:'22:00'},dator:{start:'19:00',end:'22:00'},laptop:{start:'09:00',end:'17:00'},damm:{start:'10:00',min:'20'},
  elbil:{start:'22:00',end:'06:00',kwh:'20',kw:''},varm:{start:'18:00',end:'23:00',kw:'1'},ljus:{room:'vard',start:'16:00',end:'23:00',lamps:'',w:''}};
-const FIELDS={tvatt:['start','end','n','prog','by'],tork:['start','end','n','by'],disk:['start','end','n','by'],ugn:['start','end'],mikro:['start','min'],dusch:['start','pers','min'],
+const FIELDS={golv:['room','fm2','fw','start','end'],tvatt:['start','end','n','prog','by'],tork:['start','end','n','by'],disk:['start','end','n','by'],ugn:['start','end'],mikro:['start','min'],dusch:['start','pers','min'],
  tv:['start','end'],dator:['start','end'],laptop:['start','end'],damm:['start','min'],elbil:['start','end','kwh','kw','by'],varm:['start','end','kw'],ljus:['room','start','end','lamps','w']};
-const LIM={n:[1,6],min:[1,240],pers:[1,12],kwh:[1,150],kw:[1,22],lamps:[0,40],w:[1,100],m2:[10,1000],hpers:[1,15]};
+const LIM={n:[1,6],min:[1,240],pers:[1,12],kwh:[1,150],kw:[1,22],lamps:[0,40],w:[1,100],m2:[10,1000],hpers:[1,15],fm2:[1,80],fw:[50,8000]};
 function num(v,k,opt){if((v===''||v==null)&&opt)return {v:null};const x=parseFloat(String(v).replace(',','.'));if(!isFinite(x)||x<0)return {e:T.errNum};const L=LIM[k];if(L&&(x<L[0]||x>L[1]))return {e:T.errRange(L[0],L[1])};return {v:x}}
 // Bygg en aktivitets energi: returnerar {s,e,E,shape,unc,err,warn}
 function plan(a,D){const f=FIELDS[a.type],o={err:{},warn:''},st=parseT(a.start);if(!st)o.err.start=T.errTime;
@@ -169,6 +172,7 @@ function plan(a,D){const f=FIELDS[a.type],o={err:{},warn:''},st=parseT(a.start);
   case 'dusch':{const p=g('pers'),m=g('min');if(s!=null&&p&&m)e=s+Math.max(90,p*m+30)*6e4;E=CFG.showerMin*(p||0)*(m||0);shape='reheat';unc='shower';break}
   case 'tv':case 'dator':case 'laptop':E=CFG.kw[a.type]*hrs;break;
   case 'varm':E=(+a.kw||CFG.heater.kw)*CFG.heater.duty*hrs;unc='heater';break;
+  case 'golv':{const fl=CFG.floor,m=g('fm2',true),w=g('fw',true),P=(w!=null?w:(m!=null?m:fl.m2[a.room]||fl.m2.ovr)*fl.wm2)/1000;o.incl=S.heat==='yes'&&['floor','combo'].includes(S.ht);E=o.incl?0:P*fl.duty*hrs;unc=w!=null||m!=null?'floorK':'floorU';break}
   case 'ljus':{const r=CFG.rooms[a.room]||CFG.rooms.ovr,l=g('lamps',true),w=g('w',true);E=(l==null?r[0]:l)*(w==null?r[1]:w)/1000*hrs;unc='light';break}
   case 'elbil':{const k=g('kwh'),kw=g('kw',true)||CFG.ev.kw;E=(k||0)/CFG.ev.eff;unc='ev';
    if(s!=null&&e!=null&&!Object.keys(o.err).length){const need=E/kw*36e5;if(need>e-s+1){o.warn=T.evShort(kwhT((e-s)/36e5*kw*CFG.ev.eff));E=(e-s)/36e5*kw}else e=s+need}break}}
@@ -181,13 +185,13 @@ function spread(o,D){const arr=new Float64Array(D.N);let tom=0,pre=0;if(o.s==nul
 const HC={};function hours(D){if(HC.t0!==D.t0){HC.t0=D.t0;HC.h=new Uint8Array(D.N);for(let i=0;i<D.N;i+=15){const h=+parts(D.t0+i*6e4).hour%24;for(let j=i;j<Math.min(D.N,i+15);j++)HC.h[j]=h}}return HC.h}
 function profArr(D,kwh,prof){const arr=new Float64Array(D.N),hh=hours(D);let W=0;const w=[];for(let i=0;i<D.N;i++){const x=prof[hh[i]];w.push(x);W+=x}for(let i=0;i<D.N;i++)arr[i]=kwh*w[i]/W;return arr}
 // ===== Beräkning =====
-function compute(){const D=dayInfo(),C=[],home=S.home,P=num(S.pers,'hpers'),M2=num(S.m2,'m2'),errs={};if(P.e)errs.pers=P.e;if(M2.e)errs.m2=M2.e;
+function compute(){const D=dayInfo(),C=[],home=S.home,P=num(S.pers,'hpers'),M2=num(S.m2,'m2'),errs={};if(P.e)errs.pers=P.e;if(M2.e)errs.m2=M2.e;if(S.heat==='yes'&&!S.ht)errs.ht=T.errHt;
  const pers=P.v||1,m2=M2.v||10,bf=CFG.base,dayF=D.N/1440;
  const hasLight=S.acts.some(a=>a.type==='ljus');
  const baseK=(bf.fridge[home]+bf.fridge.pp*pers)+(bf.router.all+bf.router.pp*pers)+bf.vent[home]+bf.small.pp*pers+(hasLight?0:bf.light.all+bf.light.m2*m2);
  C.push({id:'base',label:T.base,arr:profArr(D,baseK*dayF,PROF.day),lo:CFG.unc.base[0],hi:CFG.unc.base[1]});
  if(S.heat!=='no'){const H=CFG.heat,ms=H.month.reduce((a,b)=>a+b,0),sh=H.month[D.m-1]/ms/D.dim*H.area[S.area],rg=H[home].map(v=>v*m2*sh*(home==='villa'?CFG.ins[S.ins]||1:1));
-  let lo,hi;const lo1=S.ht==='direct'?rg[1]*.85:rg[0],hi1=S.ht==='pump'?rg[0]*1.4:rg[1];if(S.heat==='yes'){lo=lo1;hi=hi1}else{lo=0;hi=S.ht?hi1:home==='apt'?rg[0]:rg[1]}
+  let lo,hi;const grp=S.ht==='pump'?'pump':CFG.hdirect.includes(S.ht)?'direct':'dunno',lo1=grp==='direct'?rg[1]*.85:rg[0],hi1=grp==='pump'?rg[0]*1.4:rg[1];if(S.heat==='yes'){lo=lo1;hi=hi1}else{lo=0;hi=grp!=='dunno'?hi1:home==='apt'?rg[0]:rg[1]}
   const mid=(lo+hi)/2;if(mid>0)C.push({id:'heat',label:T.heat,arr:profArr(D,mid*dayF,PROF.heat),lo:lo/mid,hi:hi/mid})}
  const hwF=S.hw==='yes'?[1,1]:S.hw==='no'?[0,0]:[0,1],hwM=(hwF[0]+hwF[1])/2;
  if(hwM>0){const k=CFG.hw.pp*pers;C.push({id:'hw',label:T.hw,arr:profArr(D,k*hwM*dayF,PROF.day),lo:hwF[0]/hwM*CFG.unc.hw[0],hi:hwF[1]/hwM*CFG.unc.hw[1]})}
@@ -221,30 +225,30 @@ function p1Render(){const e=compute().errs;$('p1').innerHTML=`<h2>${T.step[0]}</
  <div><label for="pers">${T.pers}</label><input type="number" id="pers" data-k="pers" min="1" max="15" step="1" inputmode="numeric" value="${esc(S.pers)}"${e.pers?' class="bad"':''}>${e.pers?`<p class="err">${e.pers}</p>`:''}</div></div>
  <label>${T.area}</label>${seg('area',S.area,['SE1','SE2','SE3','SE4'].map(a=>[a,a]))}<p class="hint">${T.areaHint}</p>
  <label>${T.heatQ}</label>${seg('heat',S.heat,[['yes',T.yes],['no',T.no],['dunno',T.dunno]])}
- ${S.heat!=='no'?`<label>${T.htQ}</label>${seg('ht',S.ht,[['pump',T.hpump],['direct',T.hdirect],['',T.dunno]])}`:''}
+ ${S.heat!=='no'?`<label>${T.htQ}</label><div class="seg col" role="group">${Object.entries(T.htO).map(([v,l])=>`<button type="button" data-k="ht" data-v="${v}" aria-pressed="${S.ht===v}">${l}</button>`).join('')}</div><p class="hint">${T.htH}</p>${e.ht&&step0Touched()?`<p class="err">${e.ht}</p>`:''}`:''}
  <label>${T.hwQ}</label>${seg('hw',S.hw,[['yes',T.yes],['no',T.no],['dunno',T.dunno]])}<p class="hint">${T.betterHint}</p>
  ${S.home==='villa'&&S.heat!=='no'?`<details class="more"${S.ins!=='mid'?' open':''}><summary>${T.better}</summary><p class="hint">${T.betterX}</p><label>${T.insQ}</label>${seg('ins',S.ins,Object.entries(T.insO))}</details>`:''}
  <div class="nav2"><button type="button" class="btn main" data-go="1">${T.next}</button></div>`}
 function field(a,k,it){const id=`f${a.id}_${k}`,er=it.o.err[k],cls=er?' class="bad"':'',E=er?`<p class="err">${er}</p>`:'';
- const lab={start:a.type==='ljus'?T.on:T.start,end:a.type==='ljus'?T.off:(a.type==='tvatt'||a.type==='disk'?T.end:T.end2),n:a.type==='tvatt'?T.nWash:T.nRun,prog:T.prog,min:a.type==='dusch'?T.sMin:T.min,pers:T.sPers,kwh:T.kwh,kw:a.type==='varm'?T.hkw:T.evkw,room:T.room,lamps:T.lamps,w:T.watt,by:T.by}[k];
+ const lab={start:a.type==='ljus'?T.on:T.start,end:a.type==='ljus'?T.off:(a.type==='tvatt'||a.type==='disk'?T.end:T.end2),n:a.type==='tvatt'?T.nWash:T.nRun,prog:T.prog,min:a.type==='dusch'?T.sMin:T.min,pers:T.sPers,kwh:T.kwh,kw:a.type==='varm'?T.hkw:T.evkw,room:T.room,lamps:T.lamps,w:T.watt,by:T.by,fm2:T.fm2,fw:T.fw}[k];
  const v=esc(a[k]??'');let inp;
  if(k==='start'||k==='end'||k==='by')inp=`<input type="time" id="${id}" data-a="${a.id}" data-f="${k}" value="${v}" step="900"${cls}>`;
  else if(k==='prog')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.progOpt).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else if(k==='room')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.rooms).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else if(k==='kw'&&a.type==='varm')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.hkwO).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else{const L=LIM[k]||[0,999];inp=`<input type="number" id="${id}" data-a="${a.id}" data-f="${k}" min="${L[0]}" max="${L[1]}" step="${k==='kw'||k==='kwh'?'0.1':'1'}" inputmode="decimal" value="${v}"${cls}>`}
- let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}
+ let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}if(k==='fw')h=`<p class="hint">${T.fH(CFG.floor.m2[a.room]||CFG.floor.m2.ovr,CFG.floor.wm2)}</p>`;
  return `<div><label for="${id}">${lab}</label>${inp}${E}${h}</div>`}
 function p2Render(open){const R=compute(),D=R.D;$('p2').innerHTML=`<h2>${T.s2h}</h2><p>${T.s2p}</p>
  <div class="add"><div><label for="addSel">${T.addL}</label><select id="addSel">${Object.entries(T.act).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><button type="button" class="btn main" id="addBtn">${T.addB}</button></div>
  ${S.acts.length?`<div class="acts">${R.items.map(it=>{const a=it.a,o=it.o,st=it.o.err.night&&Object.keys(it.o.err).length===1?['bad',T.chipNight]:it.bad?['bad',T.bad]:o.e!=null&&o.e<=D.now?['done',T.done]:o.s!=null&&o.s<=D.now?['now',T.now]:['',T.plan];
   const tm=o.s==null?'':a.type==='dusch'?hmOf(o.s):T.sumT(hmOf(o.s),o.e!=null?hmOf(o.e):'?');
   return `<details${open===a.id||it.bad?' open':''} data-card="${a.id}"><summary><b>${it.label}</b><span>${tm}${!it.bad&&o.E>0?' · '+kwhT(o.E*(it.lo+it.hi)/2):''}</span><span class="chip ${st[0]}">${st[1]}</span></summary>
-  <div class="fgrid">${FIELDS[a.type].map(k=>field(a,k,it)).join('')}</div>${o.cross?`<label>${T.nightQ}</label><div class="seg" role="group">${[['prev',T.nightP],['next',T.nightN]].map(([v,l])=>`<button type="button" data-night="${a.id}" data-v="${v}" aria-pressed="${a.night===v}">${l}</button>`).join('')}</div>${o.err.night?`<p class="err">${o.err.night}</p>`:''}`:''}${o.warn?`<p class="warn3">${o.warn}</p>`:''}${o.note?`<p class="hint">${o.note}</p>`:''}${it.tom>0.005?`<p class="hint">${T.nightNote(kwhT(it.tom))}</p>`:''}${it.pre>0.005?`<p class="hint">${T.prevNote(kwhT(it.pre))}</p>`:''}
+  <div class="fgrid">${FIELDS[a.type].map(k=>field(a,k,it)).join('')}</div>${o.cross?`<label>${T.nightQ}</label><div class="seg" role="group">${[['prev',T.nightP],['next',T.nightN]].map(([v,l])=>`<button type="button" data-night="${a.id}" data-v="${v}" aria-pressed="${a.night===v}">${l}</button>`).join('')}</div>${o.err.night?`<p class="err">${o.err.night}</p>`:''}`:''}${o.warn?`<p class="warn3">${o.warn}</p>`:''}${o.note?`<p class="hint">${o.note}</p>`:''}${o.incl?`<p class="warn3">${T.fIncl}</p>`:''}${it.tom>0.005?`<p class="hint">${T.nightNote(kwhT(it.tom))}</p>`:''}${it.pre>0.005?`<p class="hint">${T.prevNote(kwhT(it.pre))}</p>`:''}
   <div class="nav2" style="margin-top:10px"><button type="button" class="btn ghost" data-del="${a.id}">${T.remove}</button></div></details>`}).join('')}</div>`:`<p class="empty">${T.empty}</p>`}
  <div class="nav2"><button type="button" class="btn ghost" id="tplSave">${T.tplSave}</button>${store.get('ek_dag_tpl',null)?`<button type="button" class="btn ghost" id="tplUse">${T.tplUse}</button><button type="button" class="btn ghost" id="tplDel">${T.tplDel}</button>`:''}</div>${msg.tpl?`<p class="hint" role="status">${msg.tpl}</p>`:''}
  <div class="nav2"><button type="button" class="btn ghost" data-go="0">${T.back}</button><button type="button" class="btn main" data-go="2">${T.showRes}</button></div>`}
-function liveRender(R){if(Object.keys(R.errs).length){$('live').hidden=false;$('live').innerHTML=`<span>${T.fix1}</span>`;return}const c=PR.state==='ok'?` · ${T.liveC} <b>${rng(R.ctot[0],R.ctot[1],krT)}</b>`:'';$('live').hidden=step===2;
+function liveRender(R){if(Object.keys(R.errs).filter(k=>k!=='ht'||tried).length){$('live').hidden=false;$('live').innerHTML=`<span>${T.fix1}</span>`;return}const c=PR.state==='ok'?` · ${T.liveC} <b>${rng(R.ctot[0],R.ctot[1],krT)}</b>`:'';$('live').hidden=step===2;
  $('live').innerHTML=`<span>${T.liveL}: <b>${rng(R.tot[0],R.tot[1],kwhT)}</b>${c}</span>${step<2?`<button type="button" class="btn" data-go="2">${T.showRes}</button>`:''}`}
 function chart(R){const D=R.D,box=$('chart');if(!box)return;const W=Math.max(320,Math.min(1100,box.clientWidth||700)),mob=W<560,H=mob?250:290,L=mob?30:40,Rr=mob?34:46,top=16,bot=mob?74:70,cw=W-L-Rr,ch=H-top-bot;
  const nq=Math.ceil(D.N/15),q=new Float64Array(nq),qp=new Array(nq).fill(null);for(let i=0;i<D.N;i++){let s=0;for(const c of R.C)s+=c.arr[i];q[Math.floor(i/15)]+=s}
@@ -297,13 +301,13 @@ function month(R,D,hist){const fk=v=>kwhT(v).replace(/,0 kWh$|\.0 kWh$/,' kWh');
 function render(){stepsRender();const R=compute();liveRender(R);if(step===0)p1Render();else if(step===1)p2Render(render.open);else p3Render();render.open=null}
 // ===== Händelser =====
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('main,.band'))return;
- if(b.dataset.s!=null||b.dataset.go!=null){step=+(b.dataset.s??b.dataset.go);msg.tpl='';render();$('steps').scrollIntoView({block:'nearest'});return}
+ if(b.dataset.s!=null||b.dataset.go!=null){if(step===0&&compute().errs.ht){tried=true;render();$('steps').scrollIntoView({block:'nearest'});return}step=+(b.dataset.s??b.dataset.go);msg.tpl='';render();$('steps').scrollIntoView({block:'nearest'});return}
  if(b.dataset.k&&b.dataset.v!=null){const k=b.dataset.k;S[k]=b.dataset.v;if(k==='heat'&&S.heat==='no')S.ht='';if(k==='area'){store.set('ek_area',S.area);loadPrices();return}render();return}
  if(b.id==='addBtn'){const t=$('addSel').value,id=seq++;S.acts.push(Object.assign({id,type:t},DEF[t]));render.open=id;msg.tpl='';render();const c=document.querySelector(`[data-card="${id}"]`);if(c)c.scrollIntoView({block:'nearest'});return}
  if(b.dataset.night){const a=S.acts.find(x=>x.id===+b.dataset.night);if(a){a.night=b.dataset.v;render.open=a.id}render();return}
  if(b.dataset.del){S.acts=S.acts.filter(a=>a.id!==+b.dataset.del);render();return}
  if(b.id==='tplSave'){store.set('ek_dag_tpl',{home:S.home,m2:S.m2,pers:S.pers,heat:S.heat,ht:S.ht,ins:S.ins,hw:S.hw,acts:S.acts.map(({id,...r})=>r)});msg.tpl=T.tplSaved;render();return}
- if(b.id==='tplUse'){const t=store.get('ek_dag_tpl',null);if(t){Object.assign(S,{home:t.home,m2:t.m2,pers:t.pers,heat:t.heat,ht:t.ht||'',ins:t.ins||'mid',hw:t.hw});S.acts=(t.acts||[]).filter(a=>FIELDS[a.type]).map(a=>Object.assign({},a,{id:seq++}));msg.tpl=T.tplLoaded}render();return}
+ if(b.id==='tplUse'){const t=store.get('ek_dag_tpl',null);if(t){Object.assign(S,{home:t.home,m2:t.m2,pers:t.pers,heat:t.heat,ht:t.ht==='direct'?'rad':t.ht||'',ins:t.ins||'mid',hw:t.hw});S.acts=(t.acts||[]).filter(a=>FIELDS[a.type]).map(a=>Object.assign({},a,{id:seq++}));msg.tpl=T.tplLoaded}render();return}
  if(b.id==='tplDel'){store.del('ek_dag_tpl');msg.tpl=T.tplGone;render();return}
  if(b.id==='saveDay'){const R=compute(),D=R.D,d=ymd(D.now),h=store.get('ek_dag_hist',[]).filter(x=>x&&x.d!==d);h.push({d,we:/Sat|Sun/.test(D.wd),lo:+R.tot[0].toFixed(3),hi:+R.tot[1].toFixed(3),p:R.avgP==null?null:+R.avgP.toFixed(4)});store.set('ek_dag_hist',h.slice(-62));msg.day=T.saved(h.length);render();return}
  if(b.id==='clrDays'){store.del('ek_dag_hist');msg.day=T.cleared;render();return}});
