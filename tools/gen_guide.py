@@ -327,7 +327,7 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <p>Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten. Utbetalningen kommer ändå, men kan ta längre tid utan registrerat konto.</p>
 
 <h2>Gäller skyddet efter nyår?</h2>
-<p>Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027. Något nytt skydd finns inte med i regeringens aviserade budget för 2027.</p>
+<p>Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027. Budgetöverenskommelsen mellan SD, M, KD och L avsätter cirka två miljarder kronor till elstöd 2027, men hur stödet ska utformas är ännu inte bestämt. <a href="/nyhet-elstod-2027-budget">Läs mer i vår nyhet.</a></p>
 
 <h2>Hur fungerar skyddet?</h2>
 <p>Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.</p>
@@ -630,6 +630,21 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elstod-2027-budget', date='2026-12-09', datestr='9 december 2026',
+  title='Två miljarder avsätts till elstöd 2027 – men hur stödet ska fungera är inte klart',
+  lead='SD, M, KD och L har kommit överens om att avsätta cirka två miljarder kronor till elstöd för hushållen 2027. Riksdagen röstar om budgeten i dag, onsdag 9 december. Hur stödet ska utformas är ännu inte bestämt.',
+  body="""
+<p>Den 4 december kom SD, M, KD och L överens om att ställa sig bakom övergångsbudgeten för 2027 med två tillägg. Det ena är cirka två miljarder kronor till elstöd för hushåll. Det andra är billigare diesel för jordbruket.</p>
+<p>Riksdagen röstar om budgeten onsdag 9 december. Om budgeten går igenom är pengarna avsatta, men det betyder inte att ett stöd redan är beslutat. Hittills har ingen presenterat hur stödet ska fungera: vilken prisnivå som ska utlösa det, vilka månader det gäller eller vilka elområden som omfattas.</p>
+<h2>Vad gäller just nu?</h2>
+<p>Dagens högkostnadsskydd gäller hela 2026 och upphör den 31 december. Stöd betalas för oktober i SE4 och för november i SE3 och SE4. December omfattas om månadens snittpris i elområdet överstiger 1,50 kr/kWh. Försäkringskassan planerar att betala ut allt i en samlad utbetalning under vårvintern 2027. Du behöver inte ansöka.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Tills det finns ett beslut om hur stödet ska fungera vet ingen om januari och februari kommer att omfattas. Har du rörligt pris eller ett anvisat avtal, som ofta är dyrare, kan det löna sig att se över elavtalet och flytta förbrukning till billigare timmar. Vi uppdaterar när utformningen är känd.</p>
+""",
+  cta=('Så fungerar högkostnadsskyddet', 'Guiden visar hur skyddet fungerar och hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('Ny Teknik/TT – Tidöpartierna överens om budgeten – elstöd på två miljarder kronor', 'https://www.nyteknik.se/samhaelle/tidoepartierna-oeverens-om-budgeten-elstoed-pa-tva-miljarder-kronor/4519993'),
+   ('GP/TT – Centern duckar om framtida budgetstöd', 'https://www.gp.se/nyheter/sverige/centern-duckar-om-framtida-budgetstod.b733adff-463c-52a5-b5eb-a450ee2ea912'),
+   ('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/')]),
  dict(slug='nyhet-natavgiften-hojs-2027', date='2026-12-08', datestr='8 december 2026',
   title='Nätavgiften höjs vid nyår för många – så mycket dyrare blir det',
   lead='Vattenfall och Ellevio höjer elnätsavgiften med ungefär 5 procent den 1 januari 2027. Nätbolaget kan du inte byta, men du kan se vad höjningen betyder för dig.',
@@ -719,7 +734,7 @@ NEWS = [
   title='Högkostnadsskyddet försvinner vid nyår – det här kan du göra',
   lead='Skyddet mot extrema elpriser gäller bara 2026. Inför januari och februari, som ofta är årets kallaste månader, är det du själv som behöver hålla nere kostnaden.',
   body="""
-<p>Högkostnadsskyddet för el gäller kalenderåret 2026 och löper ut den 31 december. Det finns ännu inget beslut om ett motsvarande skydd för 2027, och något nytt skydd finns inte med i regeringens aviserade budget för 2027.</p>
+<p>Högkostnadsskyddet för el gäller kalenderåret 2026 och löper ut den 31 december. Det finns ännu inget beslut om ett motsvarande skydd för 2027. Budgetöverenskommelsen mellan SD, M, KD och L avsätter cirka två miljarder kronor till elstöd 2027, men hur stödet ska utformas är ännu inte bestämt.</p>
 <p>Läget kan ändras, men som det ser ut i dag får hushållen själva bära hela kostnaden om januari och februari blir dyra.</p>
 <h2>Tre saker du kan göra redan nu</h2>
 <p><b>1. Kolla vilket elavtal du har.</b> Har du aldrig valt elavtal själv – till exempel efter en flytt – kan du ha ett så kallat anvisat avtal. Det är ofta dyrare än ett avtal du väljer själv. Om du har ett anvisat avtal kan du när som helst välja ett annat elavtal. Uppsägningstiden får vara högst 14 dagar. <a href="/avtal">Kolla ditt avtal här.</a></p>
