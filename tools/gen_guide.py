@@ -401,7 +401,7 @@ pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så
 <h2>Läget i början av december 2026</h2>
 <ul>
 <li><b>Lägre vattenmagasin</b> än normalt i Norden efter perioder med lite nederbörd, enligt branschbedömningar under hösten.</li>
-<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 21 december enligt besked via Nord Pool. Forsmark 2 hade ett planerat kortstopp 27 november–2 december.</li>
+<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 28 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen runt den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-3-star-over-jul">Läs mer i vår nyhet.</a></li>
 <li><b>Kyla och svag vind i Europa:</b> i Danmark var november den dyraste månaden sedan 2022, med vindstilla, kalla dagar och dyr gas som förklaringar, och prognoserna pekar på en kall start på december.</li>
 </ul>
 <p class="meta">Läget ändras snabbt. Uppgifterna gäller när artikeln uppdaterades.</p>
@@ -630,6 +630,35 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-budgeten-klubbad-elstod-2027', date='2026-12-10', datestr='10 december 2026',
+  title='Budgeten klubbad – två miljarder till elstöd 2027, men hur stödet ska fungera är inte bestämt',
+  lead='Riksdagen röstade i går igenom budgeten för 2027, med cirka två miljarder kronor till elstöd för hushållen. Hur stödet ska fungera och när det betalas ut är ännu inte bestämt.',
+  body="""
+<p>Riksdagen sa ja till budgeten för 2027 onsdag 9 december med röstsiffrorna 176–136. M, KD, SD, L och C röstade ja. S, V och MP röstade för sina egna förslag. Budgeten bygger på den tidigare regeringens övergångsbudget med några tillägg. Ett av dem är cirka två miljarder kronor till elstöd för hushållens elanvändning 2027.</p>
+<p>Att pengarna finns i budgeten betyder inte att det finns ett färdigt stöd. Regeringen måste först bestämma hur stödet ska fungera: vilken prisnivå som utlöser det, vilka månader och elområden som omfattas och hur det betalas ut. Det kan ske genom en ändringsbudget under 2027.</p>
+<p>SD har sagt att man vill ha samma modell som dagens högkostnadsskydd, som betalar ut stöd när månadens snittpris i ett elområde är över 1,50 kr/kWh. Det är ett förslag, inte ett beslut.</p>
+<h2>Vad gäller för i år?</h2>
+<p>Beslutet påverkar inte stödet för 2026. Ersättning för oktober–december betalas ut automatiskt av Försäkringskassan under våren 2027, och du behöver inte ansöka.</p>
+""",
+  cta=('Så fungerar högkostnadsskyddet', 'Guiden visar hur skyddet fungerar och hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('Finanstid – Budgeten 2027 klubbad: 2 miljarder i elstöd', 'https://finanstid.se/budgeten-2027-klubbad-elstod-2-miljarder'),
+   ('TV4 – Budgeten klubbad', 'https://www.tv4.se/just-nu/54qOPpSeR2eEtPDBmXWVGa/riksdagen-rostar-ja-till-budgeten'),
+   ('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/')]),
+ dict(slug='nyhet-ringhals-3-star-over-jul', date='2026-12-10', datestr='10 december 2026',
+  title='Ringhals 3 står still över jul – återstarten flyttas till 28 december',
+  lead='Vattenfall har skjutit upp återstarten av Ringhals 3 med drygt en vecka, till den 28 december. Ringhals 4 ska enligt planen vara tillbaka runt den 14 december. Båda datumen är preliminära.',
+  body="""
+<p>Ringhals 3 har stått avställd sedan början av maj. Först var det planerat underhåll, och sedan behövdes extra arbete. Senast var planen att reaktorn skulle starta den 20 december. Den 6 december meddelade Vattenfall att återstarten flyttas till den 28 december, eftersom en tätning i en av reaktorns kylvattenpumpar måste kontrolleras först.</p>
+<p>Ringhals 4 stoppades den 1 december på grund av ett läckage i en kylpump, kort efter att den startat efter sin årliga revision. Vattenfall räknar fortfarande med att den startar igen runt den 14 december.</p>
+<h2>Vad betyder det för elpriset?</h2>
+<p>När reaktorer i södra Sverige står still finns det mindre el i SE3 och SE4. Då kan priset där i större utsträckning styras av dyrare el från kontinenten. Hur mycket priset påverkas beror också på väder, vind och efterfrågan, så ingen kan säga exakt vad julveckan kommer att kosta.</p>
+<h2>Vad kan du göra?</h2>
+<p>Har du timpris eller kvartspris kan du spara på att flytta disk, tvätt och laddning av elbil till nattens billigare timmar. Med fast pris påverkas du inte direkt. Har du ett anvisat avtal, som ofta är dyrare, kan det löna sig att se över elavtalet.</p>
+""",
+  cta=('Se timpriserna för ditt elområde', 'Kolla när elen är billigast i dag och i morgon.', '/idag', 'Till dagens priser'),
+  sources=[('Energinyheter – Ringhals 3 blir stående över jul', 'https://energinyheter.se/20261208/35830/ringhals-3-blir-staende-over-jul-ny-kontroll-forsenar-aterstarten'),
+   ('Vattenfall – Återstarten av Ringhals 3 flyttas fram till den 28 december', 'https://group.vattenfall.com/se/nyheter-och-press/nyheter/2026/uppdaterade-umm-for-ringhals-3-och-4'),
+   ('Vattenfall – Läckage i reaktorkylpump, Ringhals 4 tas ur drift', 'https://group.vattenfall.com/se/nyheter-och-press/nyheter/2026/lackage-i-reaktorkylpump--ringhals-4-tas-ur-drift')]),
  dict(slug='nyhet-elstod-2027-budget', date='2026-12-09', datestr='9 december 2026',
   title='Två miljarder avsätts till elstöd 2027 – men hur stödet ska fungera är inte klart',
   lead='SD, M, KD och L har kommit överens om att avsätta cirka två miljarder kronor till elstöd för hushållen 2027. Riksdagen röstar om budgeten i dag, onsdag 9 december. Hur stödet ska utformas är ännu inte bestämt.',
