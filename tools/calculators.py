@@ -1,0 +1,71 @@
+# Register över Din Elvakts kalkylatorer, för samlingssidan /kalkylatorer (och /en/calculators).
+# Lägg till en rad här när en ny kalkylator byggs. Kortet visas bara om sidans fil finns,
+# alltså först när kalkylatorn faktiskt är publicerad i repot.
+import os
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+
+CATS = [('hem', 'Hela hemmet', 'Your whole home'),
+        ('app', 'Apparater och aktiviteter', 'Appliances and activities'),
+        ('pris', 'Elpris och elavtal', 'Electricity prices and contracts')]
+
+# cat, sökväg (svensk), fil som måste finnas, svensk titel, svensk text, engelsk titel, engelsk text, huvudval
+CALCS = [
+ ('hem', '/dag', 'dag.html', 'Räkna på din dag',
+  'Se vad hela hemmet beräknas använda och kosta i dag: uppvärmning, varmvatten, maskiner, matlagning och elbil.',
+  'Calculate your day',
+  'See what your whole home is estimated to use and cost today: heating, hot water, appliances, cooking and EV charging.', True),
+ ('hem', '/idag#manad', 'idag.html', 'Månadskalkylen',
+  'Uppskatta månadens rörliga elkostnad utifrån din förbrukning och se hur mycket du kan sänka den.',
+  'Monthly calculator',
+  'Estimate this month’s variable electricity cost from your consumption and see how much you could lower it.', False),
+ ('app', '/vad-kostar-en-tvattmaskin', 'vad-kostar-en-tvattmaskin.html', 'Vad kostar det att köra en tvättmaskin?',
+  'Kostnad per tvätt med dagens elpris, för varje program och elområde, och billigaste starttid.',
+  'How much does it cost to run a washing machine?',
+  'Cost per wash at today’s electricity price, for each programme and price area, and the cheapest start time.', False),
+ ('pris', '/idag', 'idag.html', 'Dagens elpris',
+  'Elpriset kvart för kvart i SE1–SE4 och när elen är billigast i dag och i morgon.',
+  'Today’s electricity price',
+  'The electricity price for each 15-minute period in SE1–SE4, and when electricity is cheapest today and tomorrow.', False),
+ ('pris', '/avtal', 'avtal.html', 'Kolla ditt elavtal',
+  'Se vad du betalar med ditt elavtal och vad du kan spara. Du kan använda din egen förbrukningsfil.',
+  'Check your electricity contract',
+  'See what you pay with your electricity contract and how much you could save. You can use your own consumption file.', False),
+ ('pris', '/guide-hogkostnadsskydd', 'guide-hogkostnadsskydd.html', 'Högkostnadsskyddet',
+  'Se hur månadens snittpris i ditt elområde ligger till mot gränsen för högkostnadsskyddet.',
+  'Price support (högkostnadsskydd)',
+  'See how this month’s average price in your price area compares with the price support threshold.', False),
+]
+
+SV = dict(title='Kalkylatorer', desc='Alla kalkylatorer från Din Elvakt: räkna på hela hemmet, enskilda apparater, dagens elpris och ditt elavtal. Gratis och utan konto.',
+          lead='Välj vad du vill räkna på. Alla kalkylatorer är gratis och kräver inget konto.', open='Öppna kalkylatorn →', main='Börja här')
+EN = dict(title='Calculators', desc='All calculators from Din Elvakt: work out costs for your whole home, single appliances, today’s electricity price and your contract. Free, no account needed.',
+          lead='Choose what you want to calculate. All calculators are free and need no account.', open='Open the calculator →', main='Start here')
+
+def live():
+    return [c for c in CALCS if os.path.exists(R + c[2])]
+
+def body():
+    L = live()
+    s = f'<main class="wrap wide">\n<h1>{SV["title"]}</h1>\n<p class="lead">{SV["lead"]}</p>\n'
+    for k, sv, en in CATS:
+        cs = [c for c in L if c[0] == k]
+        if not cs: continue
+        s += f'<h2 class="ch">{sv}</h2>\n<div class="cgrid">' + ''.join(
+            f'<a class="ccard{" main" if c[7] else ""}" href="{c[1]}">{"<div class=\"ck\">" + SV["main"] + "</div>" if c[7] else ""}<h3>{c[3]}</h3><p>{c[4]}</p><div class="go">{SV["open"]}</div></a>' for c in cs) + '</div>\n'
+    return s + '</main>'
+
+CSS = ('<style>.ch{font-size:clamp(22px,2.6vw,28px);margin:34px 0 12px}'
+       '.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}'
+       '.ccard{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:100%}'
+       '.ccard:hover,.ccard:focus-visible{border-color:var(--ok)}.ccard h3{margin:0;font-size:19px;line-height:1.2}.ccard p{margin:0;color:var(--mute);font-size:15px}'
+       '.ccard .go{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;color:var(--ok)}'
+       '.ccard .ck{font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ok)}'
+       '.ccard.main{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}</style>')
+
+def tm_pairs():
+    P = [(SV['title'] + ' – Din Elvakt', EN['title'] + ' – Din Elvakt'), (SV['title'], EN['title']), (SV['desc'], EN['desc']),
+         (SV['lead'], EN['lead']), (SV['open'], EN['open']), (SV['main'], EN['main'])]
+    P += [(sv, en) for k, sv, en in CATS]
+    for c in CALCS:
+        P += [(c[3], c[5]), (c[4], c[6])]
+    return P

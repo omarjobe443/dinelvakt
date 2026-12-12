@@ -20,9 +20,11 @@ IC = {
 def svg(p): return f'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
 def nav(cur, sv_href, en_href=None):
+    pair = en_href or cur
+    if cur in ('/en/my-day', '/en/washing-machine-cost'): cur = '/en/calculators'
     items = [('/en/today', 'today', "Today's price", 'When is power cheapest today?'),
              ('/en/contract-check', 'deal', 'Check your contract', 'Are you paying too much?'),
-             ('/en/my-day', 'day', 'Calculate your day', 'What does your power cost today?'),
+             ('/en/calculators', 'day', 'Calculators', 'Work out your electricity costs'),
              ('/en/news', 'news', 'Price news', "Tomorrow's price and the week's trend"),
              ('/en/guide', 'guide', 'Energy guide', 'Your electricity bill explained')]
     s = ('<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" '
@@ -33,7 +35,7 @@ def nav(cur, sv_href, en_href=None):
         hl = '' if h.startswith('/en') else ' hreflang="sv"'
         s += f'<a href="{h}"{ac}{hl}>{svg(IC[ic])}<b>{t}</b><small>{d}</small></a>'
     from langsw import pill
-    return s + '</div>' + pill(sv_href, en_href or cur, 'en') + '</nav>'
+    return s + '</div>' + pill(sv_href, pair, 'en') + '</nav>'
 
 FOOT = ('<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/en/about">About</a><a href="/en/privacy">Privacy</a>'
         '<a href="/en/guide">Energy guide</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span>'
@@ -159,12 +161,12 @@ def gen_page(src, missing):
     e = en_path('/' + slug)
     s = s.replace(f'<link rel="canonical" href="{B}/{slug}">', f'<link rel="canonical" href="{B}{e}">', 1)
     s = all_links(s)
-    cur = {'nyheter': '/en/news', 'om': ''}.get(slug, '/en/news' if slug.startswith('nyhet-') else '/en/guide')
+    cur = {'nyheter': '/en/news', 'om': '', 'kalkylatorer': '/en/calculators'}.get(slug, '/en/news' if slug.startswith('nyhet-') else '/en/guide')
     s = s.replace('@@NAV@@', nav(cur, '/' + slug, e)).replace('@@FOOT@@', FOOT)
     return e, s
 
 missing = set(); built = []
-for src in [ROOT + 'guide.html', ROOT + 'nyheter.html', ROOT + 'om.html'] + sorted(glob.glob(ROOT + 'guide-*.html')) + sorted(glob.glob(ROOT + 'nyhet-*.html')):
+for src in [ROOT + 'guide.html', ROOT + 'nyheter.html', ROOT + 'om.html', ROOT + 'kalkylatorer.html'] + sorted(glob.glob(ROOT + 'guide-*.html')) + sorted(glob.glob(ROOT + 'nyhet-*.html')):
     e, s = gen_page(src, missing)
     open(ROOT + e.strip('/') + '.html', 'w').write(s); built.append(e)
 if missing:
