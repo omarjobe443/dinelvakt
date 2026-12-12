@@ -67,7 +67,7 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
  flexH:'Billigare tider',flexNone:'Lägg till en planerad tvätt, torktumling, disk eller elbilsladdning så jämför vi med dagens billigaste lämpliga tid.',
  flexOk:'De planerade aktiviteterna ligger redan på en billig tid.',
  flexS:(a,b,c,s)=>`Om du startar ${a} klockan ${b} i stället för ${c} kan du spara ungefär ${s}.`,
- flexWin:(a,b)=>`Vi jämför bara med starttider från kl. ${a} som gör att maskinen är klar senast kl. ${b}, när de flesta är hemma och vakna.`,flexEv:'Elbilen ska vara laddad senast klockan 07.',
+ flexWin:f=>`För tvättmaskin och diskmaskin jämför vi starttider från kl. ${T.hm(f.tvatt[0],0)} som gör att programmet är klart senast kl. ${T.hm(f.tvatt[1],0)}. För torktumlaren jämför vi starttider från kl. ${T.hm(f.tork[0],0)} som gör att programmet är klart senast kl. ${T.hm(f.tork[1],0)}.`,flexEv:'Elbilen ska vara laddad senast klockan 07.',
  flexTot:s=>`Möjlig besparing genom att flytta flexibla aktiviteter: ungefär ${s}.`,
  aname:{tvatt:'tvättmaskinen',tork:'torktumlaren',disk:'diskmaskinen',elbil:'elbilsladdningen'},
  monthH:'Om varje dag såg ut ungefär så här',monthH2:'Din uppskattning för månaden',
@@ -283,7 +283,7 @@ function p3Render(){const R=compute(),D=R.D,ok=PR.state==='ok',tl=rng(R.tot[0],R
  <div class="res" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
  <div class="box2" style="margin:0"><h3>${T.topH}</h3><p class="note" style="margin:0 0 6px">${T.topP}</p><div class="top5">${top.slice(0,6).map(x=>`<div><span>${x.l}</span><b>${rng(x.lo,x.hi,kwhT)}</b><i style="width:${Math.max(2,x.k/tsum*100)}%"></i></div>`).join('')}</div><p class="note">${T.baseD}.</p></div>
  <div class="box2" style="margin:0"><h3>${T.flexH}</h3>${!ok?`<p class="note">${T.pNone}</p>`:!R.flex.length?`<p class="note">${T.flexNone}</p>`:fx.length?fx.map(f=>`<div class="sv">${T.flexS(T.aname[f.it.a.type],hmOf(f.bs),hmOf(f.it.o.s),krT(f.save))}</div>`).join('')+(fx.length>1?`<p><b>${T.flexTot(krT(fs))}</b></p>`:''):`<p>${T.flexOk}</p>`}
-  ${R.flex.length?`<p class="note">${R.flex.some(f=>f.it.a.type!=='elbil')?T.flexWin(T.hm(7,0),T.hm(22,0))+' ':''}${R.flex.some(f=>f.it.a.type==='elbil')?T.flexEv:''}</p>`:''}</div></div>
+  ${R.flex.length?`<p class="note">${R.flex.some(f=>f.it.a.type!=='elbil')?T.flexWin(CFG.flex)+' ':''}${R.flex.some(f=>f.it.a.type==='elbil')?T.flexEv:''}</p>`:''}</div></div>
  <div class="box2"><h3>${mo.wd?T.monthH2:T.monthH}</h3><p>${mo.txt}</p>${mo.wd?`<p class="note">${T.monthWd(mo.sw,mo.sh,mo.ut)}</p>`:''}<p class="note">${mo.hs?T.monthNote2:T.monthNote}</p>
   <div class="nav2" style="margin-top:8px"><button type="button" class="btn main" id="saveDay">${T.saveDay}</button>${hist.length?`<button type="button" class="btn ghost" id="clrDays">${T.clearDays}</button>`:''}</div><p class="hint">${msg.day||T.saveDayH}</p></div>
  <details class="more"><summary>${T.howH}</summary><p>${T.howP}</p><p>${T.howCost}</p>

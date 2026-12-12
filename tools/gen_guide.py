@@ -621,6 +621,7 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 <div class="scroll"><table>
 <tr><th>Fråga</th><th>Svar</th></tr>
 <tr><td>Hur hög är energiskatten?</td><td>36,0 öre/kWh under 2026, 45 öre med moms.</td></tr>
+<tr><td>Vad kostar det att köra en tvättmaskin?</td><td>Det beror på program och dagens elpris. <a href="/vad-kostar-en-tvattmaskin">Räkna ut vad en tvätt kostar i dag</a>.</td></tr>
 <tr><td>När släpps morgondagens elpris?</td><td>Runt kl 13 dagen innan. <a href="/idag">Se dem här</a>.</td></tr>
 <tr><td>Kan jag byta elnätsbolag?</td><td>Nej, det beror på var du bor. Elhandelsbolaget kan du byta, men kolla först uppsägningstid, bindningstid och eventuell brytavgift.</td></tr>
 <tr><td>Bryts elen när jag byter elavtal?</td><td>Nej. Ett vanligt byte av elhandelsföretag avbryter inte elleveransen. Det nya företaget anmäler bytet, men kontrollera om du själv behöver säga upp ditt nuvarande avtal.</td></tr>
@@ -828,7 +829,7 @@ open(_p, 'w').write(_s)
 # Sajtkarta
 import glob as _g, datetime as _dt
 _today = _dt.date.today().isoformat()
-_prio = {'index': '1.0', 'idag': '0.9', 'avtal': '0.9', 'nyheter': '0.8', 'guide': '0.8'}
+_prio = {'index': '1.0', 'idag': '0.9', 'avtal': '0.9', 'nyheter': '0.8', 'guide': '0.8', 'vad-kostar-en-tvattmaskin': '0.6', 'washing-machine-cost': '0.6'}
 _x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for _f in sorted(_g.glob(OUT + '*.html')) + sorted(_g.glob(OUT + 'en/*.html')):
     _sl = _f.rsplit('/', 1)[-1][:-5]

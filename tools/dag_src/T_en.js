@@ -28,7 +28,7 @@ const DLOC='en-GB',T={step:['Your home','What is used today?','Result'],next:'Ne
  flexH:'Cheaper times',flexNone:'Add a planned wash, tumble dry, dishwasher run or car charging and we will compare it with today\'s cheapest suitable time.',
  flexOk:'The planned activities are already at a cheap time.',
  flexS:(a,b,c,s)=>`If you start ${a} at ${b} instead of ${c}, you could save about ${s}.`,
- flexWin:(a,b)=>`We only compare with start times from ${a} that finish by ${b}, when most people are at home and awake.`,flexEv:'The car should be charged by 07:00.',
+ flexWin:f=>`For the washing machine and dishwasher, we compare start times from ${T.hm(f.tvatt[0],0)} that finish the cycle by ${T.hm(f.tvatt[1],0)}. For the tumble dryer, we compare start times from ${T.hm(f.tork[0],0)} that finish the cycle by ${T.hm(f.tork[1],0)}.`,flexEv:'The car should be charged by 07:00.',
  flexTot:s=>`Possible saving from moving flexible activities: about ${s}.`,
  aname:{tvatt:'the washing machine',tork:'the tumble dryer',disk:'the dishwasher',elbil:'charging the car'},
  monthH:'If every day looked roughly like this',monthH2:'Your estimate for the month',
