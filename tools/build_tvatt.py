@@ -123,7 +123,8 @@ APP = re.sub(r'(?m)[ \t]+//[^\n]*$', '', re.sub(r'(?m)^[ \t]*//[^\n]*\n', '', AP
 def page(tpl, lang, title, desc, main, T, self_path):
     s = open(R + tpl, encoding='utf-8').read()
     head, rest = s.split('<body>\n', 1)
-    nav = re.search(r'<nav class="top">.*?</nav>', rest, re.S).group(0).replace(' aria-current="page"', '')
+    nav = re.search(r'<nav class="top">.*?</nav>', rest, re.S).group(0)
+    assert 'href="/kalkylatorer" aria-current="page"' in nav or 'href="/en/calculators" aria-current="page"' in nav
     foot = re.search(r'<footer class="ft">.*?</footer>', rest, re.S).group(0)
     tail = rest[rest.index('<script>(function(){var h=location.hash'):]
     old_sv, old_en = ('/dag', '/en/my-day')

@@ -393,3 +393,7 @@ t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target
 t('''Vad kostar det att köra en tvättmaskin?''', '''How much does it cost to run a washing machine?''')
 t('''Det beror på program och dagens elpris. <a href="/vad-kostar-en-tvattmaskin">Räkna ut vad en tvätt kostar i dag</a>.''',
   '''It depends on the programme and today’s electricity price. <a href="/vad-kostar-en-tvattmaskin">Work out what a wash costs today</a>.''')
+
+# ---------- Kalkylatorer (texterna kommer från tools/calculators.py) ----------
+import calculators as _calc
+for _a, _b in _calc.tm_pairs(): t(_a, _b)
