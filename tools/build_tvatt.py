@@ -8,30 +8,15 @@ SRC = R + 'tools/tvatt_src/'
 B = 'https://www.dinelvakt.se'
 SV_PATH, EN_PATH = '/vad-kostar-en-tvattmaskin', '/en/washing-machine-cost'
 
-dag = open(R + 'tools/dag_src/app.js', encoding='utf-8').read()
-def grab(start, end):
-    i = dag.index(start); j = dag.index(end, i) + len(end); return dag[i:j]
-SHARED = '\n'.join([
-    grab('const CFG={', "const VAT=1.25,TZ='Europe/Stockholm';"),
-    grab('const store={', '}};'),
-    grab('const dtf=', "const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});"),
-    grab('const taxPair=', 'TAXTAB[ks.length?Math.max(...ks):2026]};'),
-    grab('async function fetchDay(', 'return out}'),
-    grab('const DEF={', "lamps:'',w:''}};"),
-])
-for k in ['const dtf=', 'function parts(', 'function tzOff(', 'function local(', 'const ymd=']:
-    assert k in SHARED, k
-SHARED = re.sub(r'(?m)[ \t]+//[^\n]*$', '', re.sub(r'(?m)^[ \t]*//[^\n]*\n', '', SHARED))
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from calc_page import SHARED, values, sv, en, write
 
 # Läs normalvärdena med node, för den statiska texten (sökmotorer och läsare utan JavaScript)
-V = json.loads(subprocess.run(['node', '-e', SHARED + ';console.log(JSON.stringify({wash:CFG.wash,fee:CFG.fee,net:CFG.net,flex:CFG.flex.tvatt,tax:TAXTAB,def:DEF.tvatt}))'],
-                              capture_output=True, text=True, check=True).stdout)
+V = values('{wash:CFG.wash,fee:CFG.fee,net:CFG.net,flex:CFG.flex.tvatt,tax:TAXTAB,def:DEF.tvatt}')
 W = V['wash']; lo, hi = min(W.values()), max(W.values())
 h1_, h2_ = V['def']['start'], V['def']['end']
 DURH = (int(h2_[:2]) * 60 + int(h2_[3:]) - int(h1_[:2]) * 60 - int(h1_[3:])) / 60
 yr = max(int(k) for k in V['tax'])
-def sv(x): return ('%g' % x).replace('.', ',')
-def en(x): return '%g' % x
 def k1(x, f): return f(round(x, 2)) if round(x, 2) != round(x, 1) else f(round(x, 1))
 
 PROG_SV = {'eco': 'Eco 40–60', '30': '30 grader', '40': '40 grader', '60': '60 grader', '90': '90 grader', '': 'Vet inte'}
@@ -116,37 +101,11 @@ MAIN_EN = f"""<section class="band"><div class="wrap">
   <ul class="src"><li><a href="{ES}" rel="noopener" target="_blank">Swedish Energy Agency – Save energy, simple tips (range for Eco programmes)</a> <small class="sv-src">(source in Swedish)</small></li><li><a href="https://www.elprisetjustnu.se/" rel="noopener" target="_blank">elprisetjustnu.se – Spot prices by price area (data from ENTSO-E)</a> <small class="sv-src">(source in Swedish)</small></li><li><a href="/en/guide-energy-tax">Din Elvakt – Energy tax on electricity</a></li></ul>
 </div></section>
 """
-CSS = open(R + 'tools/dag_src/style.css', encoding='utf-8').read() + open(SRC + 'style.css', encoding='utf-8').read()
 APP = open(SRC + 'app.js', encoding='utf-8').read()
-APP = re.sub(r'(?m)[ \t]+//[^\n]*$', '', re.sub(r'(?m)^[ \t]*//[^\n]*\n', '', APP))
-
-def page(tpl, lang, title, desc, main, T, self_path):
-    s = open(R + tpl, encoding='utf-8').read()
-    head, rest = s.split('<body>\n', 1)
-    nav = re.search(r'<nav class="top">.*?</nav>', rest, re.S).group(0)
-    assert 'href="/kalkylatorer" aria-current="page"' in nav or 'href="/en/calculators" aria-current="page"' in nav
-    foot = re.search(r'<footer class="ft">.*?</footer>', rest, re.S).group(0)
-    tail = rest[rest.index('<script>(function(){var h=location.hash'):]
-    old_sv, old_en = ('/dag', '/en/my-day')
-    for a, b in [(f'href="/dag" hreflang="sv" lang="sv"', f'href="{SV_PATH}" hreflang="sv" lang="sv"'), (f'href="/en/my-day" hreflang="en" lang="en"', f'href="{EN_PATH}" hreflang="en" lang="en"')]:
-        assert nav.count(a) == 1, a; nav = nav.replace(a, b)
-    head = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', head, count=1)
-    head = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', head, count=1)
-    head = re.sub(r'<meta (property="og:description"|name="description") content="[^"]*">', lambda m: f'<meta {m.group(1)} content="{desc}">', head)
-    for a, b in [(f'<link rel="canonical" href="{B}{"/dag" if lang == "sv" else "/en/my-day"}">', f'<link rel="canonical" href="{B}{self_path}">'),
-                 (f'hreflang="sv" href="{B}/dag"', f'hreflang="sv" href="{B}{SV_PATH}"'), (f'hreflang="en" href="{B}/en/my-day"', f'hreflang="en" href="{B}{EN_PATH}"'),
-                 (f'hreflang="x-default" href="{B}/dag"', f'hreflang="x-default" href="{B}{SV_PATH}"')]:
-        assert head.count(a) == 1, a; head = head.replace(a, b)
-    head = re.sub(r'<style>\n\.intro\{.*?</style>\n', '', head, flags=re.S)  # ta bort dag-sidans egna stil
-    head = head.replace('</head>', '<style>\n' + CSS + '</style>\n</head>', 1)
-    js = '<script>\n' + APP.replace('/*@@SHARED@@*/', SHARED).replace('/*@@T@@*/', T) + '</script>\n'
-    return head + '<body>\n' + nav + '\n\n<main>\n' + main + '</main>\n' + foot + '\n' + js + tail
 
 TITLE_SV = 'Vad kostar det att köra en tvättmaskin? – Din Elvakt'
 DESC_SV = 'Se vad det kostar att köra en tvättmaskin med dagens elpris i SE1–SE4, hur mycket el olika program använder och vilken starttid som är billigast.'
 TITLE_EN = 'How much does it cost to run a washing machine? – Din Elvakt'
 DESC_EN = 'See what it costs to run a washing machine at today’s electricity price in SE1–SE4, how much each programme uses and which start time is cheapest.'
-os.makedirs(R + 'en', exist_ok=True)
-open(R + SV_PATH.strip('/') + '.html', 'w', encoding='utf-8').write(page('dag.html', 'sv', TITLE_SV, DESC_SV, MAIN_SV, T_SV, SV_PATH))
-open(R + EN_PATH.strip('/') + '.html', 'w', encoding='utf-8').write(page('en/my-day.html', 'en', TITLE_EN, DESC_EN, MAIN_EN, T_EN, EN_PATH))
+write(SV_PATH, EN_PATH, (TITLE_SV, DESC_SV, MAIN_SV, APP, T_SV, ''), (TITLE_EN, DESC_EN, MAIN_EN, APP, T_EN, ''))
 print('Klart:', SV_PATH, EN_PATH, '| kWh', lo, '–', hi, '| tid', DURH, 'h')

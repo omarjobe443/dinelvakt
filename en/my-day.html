@@ -172,7 +172,7 @@ const CFG={
  dry:2.5,dish:1.0,
  kw:{ugn:1.1,mikro:.9,tv:.1,dator:.2,laptop:.05,damm:1.0},
  heater:{duty:.7,kw:1},
- ev:{kw:7,eff:.9},
+ ev:{kw:7,eff:.9,mil:2},
  rooms:{vard:[5,7],kok:[4,7],sov:[2,6],bad:[2,6],hall:[2,5],ovr:[3,7]},
  unc:{floorU:[.5,1.5],floorK:[.8,1.2],base:[.8,1.2],mach:[.75,1.25],light:[.6,1.5],elec:[.6,1.4],shower:[.75,1.25],ev:[.97,1.03],heater:[.6,1.1],cook:[.7,1.3],heat:[1,1],hw:[.7,1.3]},
  fee:6,net:30,
@@ -199,7 +199,7 @@ const DLOC='en-GB',T={step:['Your home','What is used today?','Result'],next:'Ne
  remove:'Remove',done:'Done',now:'In progress',plan:'Planned',bad:'Check',
  start:'Start time',end:'Approximate end time',end2:'End time',fix1:'Check the details in step 1.',badActs:n=>n===1?'One activity has incorrect details and is not included. Correct it in step 2.':`${n} activities have incorrect details and are not included. Correct them in step 2.`,n:'Number',nWash:'Number of washes',nRun:'Number of runs',prog:'Programme (optional)',progOpt:{'':'Don\'t know',eco:'Eco 40–60','30':'30 degrees','40':'40 degrees','60':'60 degrees','90':'90 degrees'},
  min:'Minutes',sMin:'Approximate shower time per person, minutes',sPers:'Number of people showering',
- kwh:'Number of kWh to charge',kwhH:'Often shown in the car\'s app. 20 kWh is enough for about 100 km.',evkw:'Charging power, kW (optional)',evkwH:'Leave empty if you don\'t know. We then assume 7 kW.',
+ kwh:'Number of kWh to charge',kwhH:c=>`Often shown in the car’s app. 20 kWh is enough for about ${200/c.ev.mil} km.`,evkw:'Charging power, kW (optional)',evkwH:'Leave empty if you don\'t know. We then assume 7 kW.',
  hkw:'Heater power',hkwO:{'0.5':'500 W','1':'1,000 W','2':'2,000 W'},
  room:'Room',rooms:{vard:'Living room',kok:'Kitchen',sov:'Bedroom',bad:'Bathroom',hall:'Hallway',ovr:'Other rooms'},on:'Lights on',off:'Lights off',lamps:'Number of lamps (optional)',watt:'Watts per lamp (optional)',lampH:(n,w)=>`Leave empty and we assume ${n} LED lamps of ${w} W.`,
  by:'Must be finished by (optional)',fm2:'Approximate area, m² (optional)',fw:'Power, watts (optional)',fH:(m,w)=>`Leave blank if you don\'t know. We then assume ${m} m² and ${w} W per m², and that the thermostat is on about a third of the time.`,fIncl:'The underfloor heating is already included in your home\'s heating from step 1 and is not counted twice.',
@@ -378,7 +378,7 @@ function field(a,k,it){const id=`f${a.id}_${k}`,er=it.o.err[k],cls=er?' class="b
  else if(k==='room')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.rooms).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else if(k==='kw'&&a.type==='varm')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.hkwO).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else{const L=LIM[k]||[0,999];inp=`<input type="number" id="${id}" data-a="${a.id}" data-f="${k}" min="${L[0]}" max="${L[1]}" step="${k==='kw'||k==='kwh'?'0.1':'1'}" inputmode="decimal" value="${v}"${cls}>`}
- let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}if(k==='fw')h=`<p class="hint">${T.fH(CFG.floor.m2[a.room]||CFG.floor.m2.ovr,CFG.floor.wm2)}</p>`;
+ let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH(CFG)}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}if(k==='fw')h=`<p class="hint">${T.fH(CFG.floor.m2[a.room]||CFG.floor.m2.ovr,CFG.floor.wm2)}</p>`;
  return `<div><label for="${id}">${lab}</label>${inp}${E}${h}</div>`}
 function p2Render(open){const R=compute(),D=R.D;$('p2').innerHTML=`<h2>${T.s2h}</h2><p>${T.s2p}</p>
  <div class="add"><div><label for="addSel">${T.addL}</label><select id="addSel">${Object.entries(T.act).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><button type="button" class="btn main" id="addBtn">${T.addB}</button></div>
