@@ -1,0 +1,14 @@
+
+.h3x{font-size:clamp(22px,2.6vw,28px);margin-top:34px}
+.tblw{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.wt{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.wt th,.wt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wt thead th{font-size:13.5px;color:var(--mute);font-weight:700}
+.wt tbody tr:last-child>*{border-bottom:0}
+.wt td small{display:block;color:var(--mute);font-size:13px}
+.wt tr.me{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.wt tbody th{font-weight:700}
+#wcalc .seg button[disabled]{opacity:.45;cursor:not-allowed}
+#wcalc .ro .v2{font-size:clamp(20px,3vw,26px)}
+#wcalc .sv{margin-top:18px}
+@media(max-width:560px){.wt th,.wt td{padding:8px 8px;font-size:14px}}
