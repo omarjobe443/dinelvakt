@@ -41,6 +41,33 @@ SV = dict(title='Kalkylatorer', desc='Alla kalkylatorer från Din Elvakt: räkna
 EN = dict(title='Calculators', desc='All calculators from Din Elvakt: work out costs for your whole home, single appliances, today’s electricity price and your contract. Free, no account needed.',
           lead='Choose what you want to calculate. All calculators are free and need no account.', open='Open the calculator →', main='Start here')
 
+# Kort som byter text från ett visst datum (svensk tid). Sidan ligger kvar på samma adress.
+# Byggs sidan efter datumet visas bara den nya texten; före datumet byter ett litet skript texten i webbläsaren.
+LATER = {
+ '/guide-hogkostnadsskydd': ('2027-01-01', 'Högkostnadsskydd 2026',
+   'Kontrollera om ditt elområde omfattades och uppskatta ersättningen för stödperioden.',
+   'Price support 2026 (högkostnadsskydd)',
+   'Check whether your price area was covered and estimate the compensation for the support period.'),
+}
+SWAP_JS = ("<script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});"
+           "document.querySelectorAll('[data-byt]').forEach(function(c){if(d>=c.dataset.byt){c.querySelectorAll('[data-v]').forEach(function(e){e.hidden=e.dataset.v==='nu'})}})})();</script>")
+
+def _today():
+    import datetime, zoneinfo
+    return datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Stockholm')).date().isoformat()
+
+def _card(c):
+    top = '<div class="ck">' + SV['main'] + '</div>' if c[7] else ''
+    L = LATER.get(c[1]); attr = ''
+    if L and _today() >= L[0]:
+        txt = f'<h3>{L[1]}</h3><p>{L[2]}</p>'
+    elif L:
+        attr = f' data-byt="{L[0]}"'
+        txt = f'<h3 data-v="nu">{c[3]}</h3><p data-v="nu">{c[4]}</p><h3 data-v="sen" hidden>{L[1]}</h3><p data-v="sen" hidden>{L[2]}</p>'
+    else:
+        txt = f'<h3>{c[3]}</h3><p>{c[4]}</p>'
+    return f'<a class="ccard{" main" if c[7] else ""}" href="{c[1]}"{attr}>{top}{txt}<div class="go">{SV["open"]}</div></a>'
+
 def live():
     return [c for c in CALCS if os.path.exists(R + c[2])]
 
@@ -50,9 +77,8 @@ def body():
     for k, sv, en in CATS:
         cs = [c for c in L if c[0] == k]
         if not cs: continue
-        s += f'<h2 class="ch">{sv}</h2>\n<div class="cgrid">' + ''.join(
-            f'<a class="ccard{" main" if c[7] else ""}" href="{c[1]}">{"<div class=\"ck\">" + SV["main"] + "</div>" if c[7] else ""}<h3>{c[3]}</h3><p>{c[4]}</p><div class="go">{SV["open"]}</div></a>' for c in cs) + '</div>\n'
-    return s + '</main>'
+        s += f'<h2 class="ch">{sv}</h2>\n<div class="cgrid">' + ''.join(_card(c) for c in cs) + '</div>\n'
+    return s + (SWAP_JS if 'data-byt=' in s else '') + '</main>'
 
 CSS = ('<style>.ch{font-size:clamp(22px,2.6vw,28px);margin:34px 0 12px}'
        '.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}'
@@ -68,4 +94,6 @@ def tm_pairs():
     P += [(sv, en) for k, sv, en in CATS]
     for c in CALCS:
         P += [(c[3], c[5]), (c[4], c[6])]
+    for L in LATER.values():
+        P += [(L[1], L[3]), (L[2], L[4])]
     return P
