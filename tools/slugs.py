@@ -6,6 +6,7 @@ SLUG_EN = {
     'guide-effektavgift': 'guide-capacity-charges', 'guide-hogkostnadsskydd': 'guide-price-support-2026',
     'guide-varfor-dyr-el': 'guide-why-electricity-is-expensive',
     'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
+    'nyhet-ringhals-4-startar-tidigare': 'news-ringhals-4-restarts-early',
     'nyhet-budgeten-klubbad-elstod-2027': 'news-budget-passed-support-2027',
     'nyhet-ringhals-3-star-over-jul': 'news-ringhals-3-offline-over-christmas',
     'nyhet-elstod-2027-budget': 'news-support-2027-budget',

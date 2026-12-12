@@ -121,8 +121,8 @@ t('''Mellan ungefär 17 och 20 lagar folk mat, tvättar, laddar bilen och kommer
 t('''Läget i början av december 2026''', '''The situation in early December 2026''')
 t('''<b>Lägre vattenmagasin</b> än normalt i Norden efter perioder med lite nederbörd, enligt branschbedömningar under hösten.''',
   '''<b>Lower hydro reservoirs</b> than normal in the Nordics after periods of little rainfall, according to industry assessments during the autumn.''')
-t('''<b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 28 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen runt den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-3-star-over-jul">Läs mer i vår nyhet.</a>''',
-  '''<b>Nuclear:</b> Ringhals 3, which has been offline since May, has had its restart postponed to 28 December. Ringhals 4 was stopped on 1 December after a leak and is expected to restart around 14 December. Both dates are preliminary. <a href="/nyhet-ringhals-3-star-over-jul">Read more in our news story.</a>''')
+t('''<b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 28 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen på kvällen den 12 december, två dagar tidigare än planerat, med full produktion från den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-4-startar-tidigare">Läs mer i vår nyhet.</a>''',
+  '''<b>Nuclear:</b> Ringhals 3, which has been offline since May, has had its restart postponed to 28 December. Ringhals 4 was stopped on 1 December after a leak and is expected to restart on the evening of 12 December, two days earlier than planned, with full output from 14 December. Both dates are preliminary. <a href="/nyhet-ringhals-4-startar-tidigare">Read more in our news story.</a>''')
 t('''<b>Kyla och svag vind i Europa:</b> i Danmark var november den dyraste månaden sedan 2022, med vindstilla, kalla dagar och dyr gas som förklaringar, och prognoserna pekar på en kall start på december.''',
   '''<b>Cold and weak wind in Europe:</b> in Denmark, November was the most expensive month since 2022, explained by still, cold days and expensive gas, and forecasts point to a cold start to December.''')
 t('''Läget ändras snabbt. Uppgifterna gäller när artikeln uppdaterades.''', '''The situation changes quickly. The information applies as of when the article was updated.''')
@@ -363,3 +363,28 @@ t('''<a href="https://finanstid.se/budgeten-2027-klubbad-elstod-2-miljarder" rel
   '''<a href="https://finanstid.se/budgeten-2027-klubbad-elstod-2-miljarder" rel="noopener" target="_blank">Finanstid – 2027 budget passed: SEK 2 billion in electricity support</a>''')
 t('''<a href="https://www.tv4.se/just-nu/54qOPpSeR2eEtPDBmXWVGa/riksdagen-rostar-ja-till-budgeten" rel="noopener" target="_blank">TV4 – Budgeten klubbad</a>''',
   '''<a href="https://www.tv4.se/just-nu/54qOPpSeR2eEtPDBmXWVGa/riksdagen-rostar-ja-till-budgeten" rel="noopener" target="_blank">TV4 – Budget passed</a>''')
+
+# ---------- Nyhet 12 december: Ringhals 4 startar tidigare ----------
+t('''Ringhals 4 startar i kväll – två dagar tidigare än planerat – Din Elvakt''', '''Ringhals 4 restarts tonight – two days ahead of schedule – Din Elvakt''')
+t('''Ringhals 4 startar i kväll – två dagar tidigare än planerat''', '''Ringhals 4 restarts tonight – two days ahead of schedule''')
+t('''Ringhals 4 väntas starta igen i kväll, lördag 12 december, och nå full produktion på måndag morgon. Ringhals 3 står fortsatt still till den 28 december.''',
+  '''Ringhals 4 is expected to restart this evening, Saturday 12 December, and reach full output on Monday morning. Ringhals 3 remains offline until 28 December.''')
+t('''Reparationen av en tätning på en av reaktorkylvattenpumparna i Ringhals 4 har gått bra. Därför kan reaktorn starta två dagar tidigare än Vattenfall hade planerat. Enligt SVT, med uppgifter från Ringhals, är den nya tidplanen lördag kväll den 12 december, med normal produktion från måndag morgon den 14 december.''',
+  '''The repair of a seal on one of Ringhals 4’s reactor coolant pumps has gone well, so the reactor can restart two days earlier than Vattenfall had planned. According to SVT, citing Ringhals, the new schedule is Saturday evening, 12 December, with normal output from Monday morning, 14 December.''')
+t('''Ringhals 4 stoppades den 1 december på grund av ett läckage, bara omkring en vecka efter att reaktorn startat efter sin årliga revision.''',
+  '''Ringhals 4 was stopped on 1 December because of a leak, only about a week after it had restarted following its annual outage.''')
+t('''Ringhals 3 är fortfarande avställd. Enligt Vattenfall är återstarten planerad till den 28 december, efter att en tätning i en kylvattenpump har kontrollerats. Datumen är preliminära och kan ändras.''',
+  '''Ringhals 3 is still offline. According to Vattenfall, its restart is planned for 28 December, once a seal in a coolant pump has been inspected. The dates are preliminary and may change.''')
+t('''Mer el från kärnkraften i SE3 gör att södra Sverige blir mindre beroende av dyrare import. Hur mycket priset påverkas beror också på vind, temperatur och efterfrågan, så det går inte att säga i förväg hur stor effekten blir.''',
+  '''More nuclear power in SE3 makes southern Sweden less dependent on more expensive imports. How much prices are affected also depends on wind, temperature and demand, so the size of the effect cannot be known in advance.''')
+t('''Högkostnadsskyddet i december''', '''Price support (högkostnadsskydd) in December''')
+t('''Hittills i december har snittpriset på elbörsen legat på cirka 1,83 kr/kWh i SE3 och 2,77 kr/kWh i SE4, enligt en sammanställning från Elprisradar (till och med 11 december). Om december omfattas av högkostnadsskyddet avgörs av hela månadens snittpris, som måste vara över 1,50 kr/kWh.''',
+  '''So far in December, the average spot price has been about 1.83 kr/kWh in SE3 and 2.77 kr/kWh in SE4, according to a compilation by Elprisradar (up to and including 11 December). Whether December qualifies for price support (högkostnadsskydd) depends on the average price for the whole month, which must be above 1.50 kr/kWh.''')
+t('''Har du timpris eller kvartspris lönar det sig fortfarande att flytta disk, tvätt och elbilsladdning till billigare timmar.''',
+  '''If you have an hourly or quarter-hourly price, it still pays to move dishwashing, laundry and EV charging to cheaper hours.''')
+t('''<a href="https://www.placera.se/nyheter/ringhals-4-vantas-aterstarta-pa-lordag-2026-12-11" rel="noopener" target="_blank">Placera – Ringhals 4 väntas återstarta på lördag</a>''',
+  '''<a href="https://www.placera.se/nyheter/ringhals-4-vantas-aterstarta-pa-lordag-2026-12-11" rel="noopener" target="_blank">Placera – Ringhals 4 expected to restart on Saturday</a>''')
+t('''<a href="https://borsvarlden.com/artiklar/ringhals-4-vantas-aterstarta-pa-lordag-tidigare-an-planerat-svt" rel="noopener" target="_blank">Börsvärlden/SVT – Ringhals 4 väntas återstarta på lördag, tidigare än planerat</a>''',
+  '''<a href="https://borsvarlden.com/artiklar/ringhals-4-vantas-aterstarta-pa-lordag-tidigare-an-planerat-svt" rel="noopener" target="_blank">Börsvärlden/SVT – Ringhals 4 expected to restart on Saturday, earlier than planned</a>''')
+t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target="_blank">Elprisradar – Snittpris el 2026</a>''',
+  '''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target="_blank">Elprisradar – Average electricity prices 2026</a>''')

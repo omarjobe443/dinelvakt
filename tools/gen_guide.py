@@ -401,7 +401,7 @@ pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så
 <h2>Läget i början av december 2026</h2>
 <ul>
 <li><b>Lägre vattenmagasin</b> än normalt i Norden efter perioder med lite nederbörd, enligt branschbedömningar under hösten.</li>
-<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 28 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen runt den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-3-star-over-jul">Läs mer i vår nyhet.</a></li>
+<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 28 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen på kvällen den 12 december, två dagar tidigare än planerat, med full produktion från den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-4-startar-tidigare">Läs mer i vår nyhet.</a></li>
 <li><b>Kyla och svag vind i Europa:</b> i Danmark var november den dyraste månaden sedan 2022, med vindstilla, kalla dagar och dyr gas som förklaringar, och prognoserna pekar på en kall start på december.</li>
 </ul>
 <p class="meta">Läget ändras snabbt. Uppgifterna gäller när artikeln uppdaterades.</p>
@@ -630,6 +630,25 @@ pages['guide'] = page('guide', 'Energiguide', 'Energiguiden från Din Elvakt: el
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-ringhals-4-startar-tidigare', date='2026-12-12', datestr='12 december 2026',
+  title='Ringhals 4 startar i kväll – två dagar tidigare än planerat',
+  lead='Ringhals 4 väntas starta igen i kväll, lördag 12 december, och nå full produktion på måndag morgon. Ringhals 3 står fortsatt still till den 28 december.',
+  body="""
+<p>Reparationen av en tätning på en av reaktorkylvattenpumparna i Ringhals 4 har gått bra. Därför kan reaktorn starta två dagar tidigare än Vattenfall hade planerat. Enligt SVT, med uppgifter från Ringhals, är den nya tidplanen lördag kväll den 12 december, med normal produktion från måndag morgon den 14 december.</p>
+<p>Ringhals 4 stoppades den 1 december på grund av ett läckage, bara omkring en vecka efter att reaktorn startat efter sin årliga revision.</p>
+<p>Ringhals 3 är fortfarande avställd. Enligt Vattenfall är återstarten planerad till den 28 december, efter att en tätning i en kylvattenpump har kontrollerats. Datumen är preliminära och kan ändras.</p>
+<h2>Vad betyder det för elpriset?</h2>
+<p>Mer el från kärnkraften i SE3 gör att södra Sverige blir mindre beroende av dyrare import. Hur mycket priset påverkas beror också på vind, temperatur och efterfrågan, så det går inte att säga i förväg hur stor effekten blir.</p>
+<h2>Högkostnadsskyddet i december</h2>
+<p>Hittills i december har snittpriset på elbörsen legat på cirka 1,83 kr/kWh i SE3 och 2,77 kr/kWh i SE4, enligt en sammanställning från Elprisradar (till och med 11 december). Om december omfattas av högkostnadsskyddet avgörs av hela månadens snittpris, som måste vara över 1,50 kr/kWh.</p>
+<h2>Vad kan du göra?</h2>
+<p>Har du timpris eller kvartspris lönar det sig fortfarande att flytta disk, tvätt och elbilsladdning till billigare timmar.</p>
+""",
+  cta=('Se timpriserna för ditt elområde', 'Kolla när elen är billigast i dag och i morgon.', '/idag', 'Till dagens priser'),
+  sources=[('Placera – Ringhals 4 väntas återstarta på lördag', 'https://www.placera.se/nyheter/ringhals-4-vantas-aterstarta-pa-lordag-2026-12-11'),
+   ('Börsvärlden/SVT – Ringhals 4 väntas återstarta på lördag, tidigare än planerat', 'https://borsvarlden.com/artiklar/ringhals-4-vantas-aterstarta-pa-lordag-tidigare-an-planerat-svt'),
+   ('Vattenfall – Återstarten av Ringhals 3 flyttas fram till den 28 december', 'https://group.vattenfall.com/se/nyheter-och-press/nyheter/2026/uppdaterade-umm-for-ringhals-3-och-4'),
+   ('Elprisradar – Snittpris el 2026', 'https://elprisradar.se/elpris/historik/2026')]),
  dict(slug='nyhet-budgeten-klubbad-elstod-2027', date='2026-12-10', datestr='10 december 2026',
   title='Budgeten klubbad – två miljarder till elstöd 2027, men hur stödet ska fungera är inte bestämt',
   lead='Riksdagen röstade i går igenom budgeten för 2027, med cirka två miljarder kronor till elstöd för hushållen. Hur stödet ska fungera och när det betalas ut är ännu inte bestämt.',
