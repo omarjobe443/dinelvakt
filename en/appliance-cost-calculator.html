@@ -212,11 +212,14 @@ const PROF={
 const TAXTAB={2026:[.36,.264],2027:[.362,.266]};
 const VAT=1.25,TZ='Europe/Stockholm';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
-function parts(ms){const p={};for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value;return p}
+let dtf=null;try{dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'})}catch(e){}
+function ruleOff(ms){const y=new Date(ms).getUTCFullYear(),ls=m=>{const d=new Date(Date.UTC(y,m+1,0));return Date.UTC(y,m,d.getUTCDate()-d.getUTCDay(),1)};return ms>=ls(2)&&ms<ls(9)?72e5:36e5}
+const pad=v=>String(v).padStart(2,'0'),okP=p=>+p.year>1900&&+p.month>=1&&+p.month<=12&&+p.day>=1&&isFinite(+p.hour)&&isFinite(+p.minute)&&isFinite(+p.second)&&!!p.weekday;
+function parts(ms){let p={};try{if(dtf)for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value}catch(e){}if(okP(p)){p.hour=pad(+p.hour%24);return p}
+ const d=new Date(ms+ruleOff(ms));return {year:''+d.getUTCFullYear(),month:pad(d.getUTCMonth()+1),day:pad(d.getUTCDate()),hour:pad(d.getUTCHours()),minute:pad(d.getUTCMinutes()),second:pad(d.getUTCSeconds()),weekday:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]}}
 function tzOff(ms){const p=parts(ms);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute,+p.second)-ms}
 function local(y,mo,d,h,mi){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(g);const o2=tzOff(t);if(g-o2!==t)t=g-o2;return t}
-const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const ymd=t=>{const p=parts(t);return p.year+'-'+p.month+'-'+p.day};
 const taxPair=()=>{const y=+parts(Date.now()).year;const ks=Object.keys(TAXTAB).map(Number).filter(k=>k<=y);return TAXTAB[ks.length?Math.max(...ks):2026]};
 async function fetchDay(a,y,m,d){const r=await fetch(`https://www.elprisetjustnu.se/api/v1/prices/${y}/${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}_${a}.json`);if(!r.ok)throw 0;const j=await r.json();
  const out=[];for(const p of j){const t=new Date(p.time_start).getTime(),e=p.time_end?new Date(p.time_end).getTime():t+9e5,n=Math.max(1,Math.round((e-t)/9e5));for(let k=0;k<n;k++)out.push([t+k*9e5,+p.SEK_per_kWh])}return out}
