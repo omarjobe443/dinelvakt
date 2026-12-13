@@ -25,8 +25,8 @@ t('Försäkringskassan planerar en samlad utbetalning under vårvintern 2027 och
   'Försäkringskassan (the Swedish Social Insurance Agency) plans a single payment in late winter 2027 and determines the actual amount.')
 t('Räkna på oktober, november och december 2026', 'Calculate for October, November and December 2026')
 t('Kalkylatorn behöver JavaScript för att hämta elpriserna.', 'The calculator needs JavaScript to fetch the electricity prices.')
-t('Formel: 90 % av månadens förbrukning × den del av månadsmedelpriset som överstiger 1,50 kr/kWh. Oktober och november är fastställda månader. December är preliminär tills priserna för hela månaden finns. Januari 2027 och senare månader ingår inte.',
-  'Formula: 90% of the month’s consumption × the part of the monthly average price above 1.50 kr/kWh. October and November are confirmed months. December is preliminary until prices for the whole month are available. January 2027 and later months are not included.')
+t('Formel: 90 % av månadens förbrukning, högst 5 000 kWh per månad och uttagspunkt, × den del av månadsmedelpriset som överstiger 1,50 kr/kWh. För oktober i SE4 anger förordningen ett fast stödbelopp på 7 öre/kWh. Oktober och november är fastställda månader. December är preliminär tills priserna för hela månaden finns. Januari 2027 och senare månader ingår inte.',
+  'Formula: 90% of the month’s consumption, at most 5,000 kWh per month and metering point, × the part of the monthly average price above 1.50 kr/kWh. For October in SE4, the regulation sets a fixed support rate of 7 öre/kWh. October and November are confirmed months. December is preliminary until prices for the whole month are available. January 2027 and later months are not included.')
 _tail_sv = ' Budgetöverenskommelsen mellan SD, M, KD och L avsätter cirka två miljarder kronor till elstöd 2027, men hur stödet ska utformas är ännu inte bestämt. <a href="/nyhet-elstod-2027-budget">Läs mer i vår nyhet.</a>'
 _tail_en = ' The budget agreement between SD, M, KD and L sets aside around SEK 2 billion for electricity support in 2027, but how the support will be designed has not yet been decided. <a href="/nyhet-elstod-2027-budget">Read more in our news story.</a>'
 _n_sv = 'Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027.'
@@ -38,3 +38,4 @@ t(_s_sv + _tail_sv, _s_en + _tail_en)
 t('Högkostnadsskyddet 2026 – Din Elvakt', "Sweden's 2026 electricity price support (Högkostnadsskyddet 2026) – Din Elvakt")
 t('Högkostnadsskyddet gällde oktober, november och december 2026. Uppskatta ersättningen i ditt elområde: 90 % av förbrukningen × den del av månadsmedelpriset som överstiger 1,50 kr/kWh.',
   'The price support applied to October, November and December 2026. Estimate the compensation in your price area: 90% of consumption × the part of the monthly average price above 1.50 kr/kWh.')
+t('Högkostnadsskyddet gäller oktober, november och december 2026.', 'The price support (högkostnadsskydd) applies to October, November and December 2026.')
