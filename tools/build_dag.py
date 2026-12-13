@@ -1,5 +1,5 @@
 # Bygger dag.html ("Räkna på din dag") från tools/dag_src/ och sidhuvud/meny/sidfot i idag.html.
-# Kör: python3 tools/build_dag.py && python3 tools/gen_guide.py && python3 tools/make_en.py && python3 tools/build_tvatt.py && python3 tools/gen_guide.py
+# Kör: python3 tools/build_dag.py && python3 tools/gen_guide.py && python3 tools/make_en.py && python3 tools/build_tvatt.py && python3 tools/build_elbil.py && python3 tools/gen_guide.py
 import os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 S = R + 'tools/dag_src/'

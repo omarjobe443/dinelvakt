@@ -21,7 +21,7 @@ def svg(p): return f'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" strok
 
 def nav(cur, sv_href, en_href=None):
     pair = en_href or cur
-    if cur in ('/en/my-day', '/en/washing-machine-cost'): cur = '/en/calculators'
+    if cur in ('/en/my-day', '/en/washing-machine-cost', '/en/ev-charging-cost'): cur = '/en/calculators'
     items = [('/en/today', 'today', "Today's price", 'When is power cheapest today?'),
              ('/en/contract-check', 'deal', 'Check your contract', 'Are you paying too much?'),
              ('/en/calculators', 'day', 'Calculators', 'Work out your electricity costs'),

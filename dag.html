@@ -172,7 +172,7 @@ const CFG={
  dry:2.5,dish:1.0,
  kw:{ugn:1.1,mikro:.9,tv:.1,dator:.2,laptop:.05,damm:1.0},
  heater:{duty:.7,kw:1},
- ev:{kw:7,eff:.9},
+ ev:{kw:7,eff:.9,mil:2},
  rooms:{vard:[5,7],kok:[4,7],sov:[2,6],bad:[2,6],hall:[2,5],ovr:[3,7]},
  unc:{floorU:[.5,1.5],floorK:[.8,1.2],base:[.8,1.2],mach:[.75,1.25],light:[.6,1.5],elec:[.6,1.4],shower:[.75,1.25],ev:[.97,1.03],heater:[.6,1.1],cook:[.7,1.3],heat:[1,1],hw:[.7,1.3]},
  fee:6,net:30,
@@ -199,7 +199,7 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
  remove:'Ta bort',done:'Gjord',now:'Pågår',plan:'Planerad',bad:'Kontrollera',
  start:'Starttid',end:'Ungefärlig sluttid',end2:'Sluttid',fix1:'Kontrollera uppgifterna i steg 1.',badActs:n=>n===1?'En aktivitet har felaktiga uppgifter och räknas inte in. Rätta den i steg 2.':`${n} aktiviteter har felaktiga uppgifter och räknas inte in. Rätta dem i steg 2.`,n:'Antal',nWash:'Antal tvättar',nRun:'Antal körningar',prog:'Program (frivilligt)',progOpt:{'':'Vet inte',eco:'Eco 40–60','30':'30 grader','40':'40 grader','60':'60 grader','90':'90 grader'},
  min:'Minuter',sMin:'Ungefärlig duschtid per person, minuter',sPers:'Antal personer som duschar',
- kwh:'Antal kWh som ska laddas',kwhH:'Står ofta i bilens app. 20 kWh räcker till ungefär 10 mil.',evkw:'Laddeffekt, kW (frivilligt)',evkwH:'Lämna tomt om du inte vet. Då räknar vi med 7 kW.',
+ kwh:'Antal kWh som ska laddas',kwhH:c=>`Står ofta i bilens app. 20 kWh räcker till ungefär ${20/c.ev.mil} mil.`,evkw:'Laddeffekt, kW (frivilligt)',evkwH:'Lämna tomt om du inte vet. Då räknar vi med 7 kW.',
  hkw:'Värmarens effekt',hkwO:{'0.5':'500 W','1':'1 000 W','2':'2 000 W'},
  room:'Rum',rooms:{vard:'Vardagsrum',kok:'Kök',sov:'Sovrum',bad:'Badrum',hall:'Hall',ovr:'Övriga rum'},on:'Tänds',off:'Släcks',lamps:'Antal lampor (frivilligt)',watt:'Watt per lampa (frivilligt)',lampH:(n,w)=>`Lämna tomt så räknar vi med ${n} LED-lampor på ${w} W.`,
  by:'Måste vara klart senast (frivilligt)',fm2:'Ungefärlig yta, m² (frivilligt)',fw:'Effekt, watt (frivilligt)',fH:(m,w)=>`Lämna tomt om du inte vet. Då räknar vi med ${m} m² och ${w} W per m², och att termostaten är på ungefär en tredjedel av tiden.`,fIncl:'Golvvärmen ingår redan i bostadens uppvärmning från steg 1 och räknas inte en gång till.',
@@ -378,7 +378,7 @@ function field(a,k,it){const id=`f${a.id}_${k}`,er=it.o.err[k],cls=er?' class="b
  else if(k==='room')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.rooms).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else if(k==='kw'&&a.type==='varm')inp=`<select id="${id}" data-a="${a.id}" data-f="${k}">${Object.entries(T.hkwO).map(([o,l])=>`<option value="${o}"${a[k]===o?' selected':''}>${l}</option>`).join('')}</select>`;
  else{const L=LIM[k]||[0,999];inp=`<input type="number" id="${id}" data-a="${a.id}" data-f="${k}" min="${L[0]}" max="${L[1]}" step="${k==='kw'||k==='kwh'?'0.1':'1'}" inputmode="decimal" value="${v}"${cls}>`}
- let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}if(k==='fw')h=`<p class="hint">${T.fH(CFG.floor.m2[a.room]||CFG.floor.m2.ovr,CFG.floor.wm2)}</p>`;
+ let h='';if(k==='kwh')h=`<p class="hint">${T.kwhH(CFG)}</p>`;if(k==='kw'&&a.type==='elbil')h=`<p class="hint">${T.evkwH}</p>`;if(k==='w'){const r=CFG.rooms[a.room]||CFG.rooms.ovr;h=`<p class="hint">${T.lampH(r[0],r[1])}</p>`}if(k==='fw')h=`<p class="hint">${T.fH(CFG.floor.m2[a.room]||CFG.floor.m2.ovr,CFG.floor.wm2)}</p>`;
  return `<div><label for="${id}">${lab}</label>${inp}${E}${h}</div>`}
 function p2Render(open){const R=compute(),D=R.D;$('p2').innerHTML=`<h2>${T.s2h}</h2><p>${T.s2p}</p>
  <div class="add"><div><label for="addSel">${T.addL}</label><select id="addSel">${Object.entries(T.act).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><button type="button" class="btn main" id="addBtn">${T.addB}</button></div>
