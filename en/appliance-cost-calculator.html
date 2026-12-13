@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much do your electrical appliances cost to run? – Din Elvakt</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Din Elvakt">
+<meta property="og:title" content="How much do your electrical appliances cost to run? – Din Elvakt">
+<meta property="og:description" content="Work out what radiators, underfloor heating, saunas, fridges, dishwashers, TVs and other appliances cost per use, day, month and year at the price in SE1–SE4.">
+<meta property="og:image" content="https://www.dinelvakt.se/img/og-v3.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Work out what radiators, underfloor heating, saunas, fridges, dishwashers, TVs and other appliances cost per use, day, month and year at the price in SE1–SE4.">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" hreflang="sv" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations'),url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}</style>
+<style>
+/* VOICE: lugn, rak, hjälpsam – som en bra elräkning borde vara
+   IDEA: elmätarens display + en dygnsremsa där kyla = billigt, värme = dyrt
+   PICTURE: stor kvartsprisremsa för dygnet med "nu"-nål och billigaste fönster
+   COLOUR and TYPE: frostvit/nattsvart, is-turkos för billigt, glödande rödorange för dyrt; Archivo smal+bred
+   LAYOUT: mätare överst, sen "när ska jag…", påminnelser, kalkyl, tips */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0c1317);--panel:light-dark(#fff,#141e24);--ink:light-dark(#0f1a20,#e8eef1);--mute:light-dark(#53636c,#93a4ad);--line:light-dark(#d5dde2,#24323a);--cold:#17a2c6;--hot:#ff4f1f;--ok:light-dark(#0b7d5a,#3fd39c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-stretch:78%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,36px)}
+p{margin:.3em 0 1em;max-width:68ch}.mute{color:var(--mute)}.small{font-size:13.5px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main{background:var(--cold);border-color:var(--cold);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.meter{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch}
+.readout{background:var(--ink);color:var(--bg);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.big{font-stretch:75%;font-weight:800;font-size:clamp(56px,9vw,92px);line-height:.95;white-space:nowrap}
+.big small{font-size:.32em;font-weight:600;font-stretch:100%}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;width:max-content}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;font-size:14px}
+.stats b{display:block;font-size:20px;white-space:nowrap}
+.fig{position:relative;min-height:320px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.src{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:19px}
+.when{font-stretch:78%;font-weight:800;font-size:30px;line-height:1.1;white-space:nowrap}
+.save{color:var(--ok);font-weight:700}
+.card .btn{margin-top:auto}
+.rem{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rem li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rem li.due{border-color:var(--cold);box-shadow:0 0 0 2px var(--cold) inset}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=number],select{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--cold);min-height:32px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;align-self:start}
+.result .big{color:var(--ok)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{white-space:nowrap;font-weight:700;text-align:right}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;padding:0;list-style:none}
+.tips li{padding-left:16px;border-left:3px solid var(--cold)}
+details{margin-top:10px}
+@media(max-width:760px){.meter,.calc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#nowline{transition:transform .6s}}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel);font-weight:600}nav.top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a[aria-current]{color:var(--cold)}nav.top .brand{font-stretch:78%;font-weight:800;font-size:20px;margin-right:auto}nav.top{justify-content:flex-start;margin-bottom:0}@media(max-width:760px){nav.top{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px 10px}nav.top .brand{grid-column:1/-1;margin:0;min-height:40px}nav.top a:not(.brand){justify-content:center;min-height:40px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}nav.top a[aria-current]{background:var(--ink);color:var(--panel);border-color:var(--ink)}}footer.ft{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 18px}footer.ft a{color:inherit}
+nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;flex:none;border-radius:7px;background:url(/img/icon.svg) center/contain no-repeat}:where(a:not([class])){color:var(--cold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}:where(a:not([class])):hover{text-decoration-color:currentColor}h1,h2{letter-spacing:-.02em}footer.ft a{text-decoration:none}footer.ft a:hover{color:var(--ink)}:root{--bg:light-dark(#f2f6f4,#0b1411);--brand:light-dark(#0b8a5c,#2fd38a);--hero:#081c17}:where(a:not([class])){color:var(--brand)}nav.top{background:var(--hero);border-bottom:1px solid rgba(255,255,255,.08)}nav.top a{color:rgba(255,255,255,.82)}nav.top a:hover{color:#fff}nav.top .brand{color:#fff}nav.top a[aria-current]{color:#2fd38a}@media(max-width:760px){nav.top a:not(.brand){background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}nav.top a[aria-current]{background:#2fd38a;color:#06231a;border-color:#2fd38a}}.big{font-size:clamp(48px,4.6vw,64px);white-space:normal}nav.top .burger{display:none}nav.top .menu{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}nav.top .menu small,nav.top .menu svg{display:none}nav.top .menu b{font-weight:inherit}@media(max-width:760px){nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:8px 16px}nav.top .brand{margin-right:auto}nav.top .burger{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;cursor:pointer}nav.top .burger .x{display:none}nav.top.open .burger .x{display:inline}nav.top.open .burger .l{display:none}nav.top .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:8px;padding:12px 0 8px}nav.top.open .menu{display:flex}nav.top .menu a{display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:left;min-height:0;color:#fff}nav.top .menu svg{display:block;grid-row:span 2;width:42px;height:42px;padding:10px;box-sizing:border-box;border-radius:11px;background:rgba(47,211,138,.15);stroke:#2fd38a}nav.top .menu b{font-size:16.5px;font-weight:700;color:#fff}nav.top .menu small{display:block;color:rgba(255,255,255,.65);font-weight:500;font-size:13.5px}nav.top .menu a[aria-current]{background:rgba(47,211,138,.14);border-color:#2fd38a;color:#fff}}@media(max-width:760px){#areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}#areas button{width:100%;padding-left:8px;padding-right:8px;font-size:14px}}.btn.main{background:#0f7a55;border-color:#0f7a55}.btn.main:hover{background:#0b6646}#acts .when{white-space:normal;font-size:24px}@media(min-width:900px){#acts{grid-template-columns:repeat(3,minmax(0,1fr))}}.kom{margin-top:6px;font-size:14px}.kom summary{cursor:pointer;color:var(--brand);font-weight:600}.kom ul{margin:8px 0;padding-left:20px}.kom p{margin:0;color:var(--mute)}#acts .when{word-spacing:.15em}.line span:first-child{flex:1;min-width:0;padding-right:12px}.line span:last-child{white-space:nowrap;flex:none}.scbox{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.scbox>b{display:block;margin-bottom:4px}.scbox p{margin:0 0 6px}.dstat{font-size:13.5px;line-height:1.55;margin:10px 0 0;color:var(--mute)}.dstat b{color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;flex:none}.dot.g{background:#1fa86a}.dot.y{background:#e0a100}.dot.r{background:#d9381e}.dbox{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.dbox h2{font-size:17px;margin:0 0 6px;font-stretch:90%}.dbox p{margin:4px 0;font-size:14.5px}.dbox.y{border-color:#e0a100}.dbox.r{border-color:#d9381e}body.nodata .meter,body.nodata #actsSec,body.nodata .calc .result{display:none}.how{margin-top:10px;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:var(--brand)}.how .lines{margin-top:8px}.how .lines>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed rgba(127,127,127,.35)}.how .lines>div:last-of-type{border:0}</style>
+<link rel="icon" href="/img/icon.svg" hreflang="sv" type="image/svg+xml"><link rel="icon" href="/img/favicon-32.png" hreflang="sv" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png" hreflang="sv"><meta name="theme-color" content="#081c17"><link rel="canonical" href="https://www.dinelvakt.se/en/appliance-cost-calculator"><link rel="alternate" hreflang="sv" href="https://www.dinelvakt.se/apparatkalkylator"><link rel="alternate" hreflang="en" href="https://www.dinelvakt.se/en/appliance-cost-calculator"><link rel="alternate" hreflang="x-default" href="https://www.dinelvakt.se/apparatkalkylator"><style>
+.intro{font-size:17px;max-width:70ch}
+.steps{list-style:none;display:flex;gap:8px;padding:0;margin:18px 0 12px;flex-wrap:wrap}
+.steps li{flex:1 1 0;min-width:150px}
+.steps button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;font:600 15px Archivo,sans-serif;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.steps button b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);flex:none}
+.steps button[aria-current=step]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset}
+.steps button[aria-current=step] b{background:var(--brand);color:#06231a}
+@media(max-width:560px){.steps li{min-width:0}.steps button{flex-direction:column;gap:4px;text-align:center;font-size:13px;padding:8px 4px}}
+.live{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:var(--hero);color:#fff;margin-bottom:18px}
+.live[hidden]{display:none}.live b{color:#2fd38a}.live .btn{min-height:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.pane h2{font-size:clamp(22px,3vw,30px);margin-top:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px}
+.fgrid>div{min-width:0}
+.hint{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+.err{color:#d9381e;font-weight:600;font-size:14px;margin:6px 0 0}
+input.bad{border-color:#d9381e;box-shadow:0 0 0 1px #d9381e inset}
+input[type=time]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.more{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:4px 16px 14px}
+.more>summary,.acts details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#06231a}
+.btn.ghost{background:transparent}
+.acts{display:grid;gap:10px;margin:8px 0 14px}
+.acts details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 16px 14px}
+.acts details>summary{gap:10px;justify-content:space-between;flex-wrap:wrap;padding:8px 0}
+.acts summary span{color:var(--mute);font-weight:500;font-size:14.5px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--line);color:var(--ink)}
+.chip.done{background:color-mix(in srgb,var(--brand) 22%,transparent)}
+.chip.now{background:color-mix(in srgb,#e0a100 30%,transparent)}
+.chip.bad{background:color-mix(in srgb,#d9381e 25%,transparent)}
+.add{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.add>div{flex:1 1 220px}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);margin:8px 0 14px}
+.res{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.ro{background:var(--hero);color:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.ro .lbl{font-size:13.5px;opacity:.8}
+.ro .v{font-stretch:78%;font-weight:800;font-size:clamp(30px,4.6vw,42px);line-height:1.05;color:#2fd38a}
+.ro .v2{font-stretch:78%;font-weight:800;font-size:clamp(24px,3.6vw,32px);line-height:1.05}
+.ro p{margin:4px 0 0;font-size:14.5px;opacity:.85}
+.lines{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 10px}
+.lines h3{margin:12px 0 4px;font-size:17px}
+.fig2{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:18px}
+.fig2 svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin:8px 4px 0}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.top5{display:grid;gap:8px;margin:6px 0 4px}
+.top5 div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.top5 i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--brand);display:block}
+.sv{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px;margin:8px 0}
+.box2{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px}
+.box2 h3{margin:0 0 6px;font-size:18px}
+.cfg{width:100%;border-collapse:collapse;font-size:14.5px}
+.cfg td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.cfg td:first-child{font-weight:600;width:38%;padding-right:12px}
+@media(max-width:560px){.cfg td{display:block;width:auto;border:0;padding:2px 0}.cfg tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}}
+.note{font-size:14px;color:var(--mute)}
+.warn3{background:color-mix(in srgb,#e0a100 14%,var(--panel));border:1px solid #e0a100;border-radius:10px;padding:10px 14px;font-size:14.5px;margin:10px 0}
+@media(max-width:820px){.res{grid-template-columns:1fr}}
+@media(max-width:560px){.lines .line{flex-direction:column;gap:0}.lines .line span:last-child{text-align:left}}
+.src{margin:4px 0 8px;padding-left:20px;font-size:14.5px}.src li{margin:4px 0}
+.seg.col{display:flex;flex-wrap:wrap}.seg.col button{flex:1 1 230px;text-align:left;justify-content:flex-start}
+
+.h3x{font-size:clamp(22px,2.6vw,28px);margin-top:34px}
+.tblw{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.wt{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.wt th,.wt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wt thead th{font-size:13.5px;color:var(--mute);font-weight:700}
+.wt tbody tr:last-child>*{border-bottom:0}
+.wt td small{display:block;color:var(--mute);font-size:13px}
+.wt tr.me{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.wt tbody th{font-weight:700}
+#wcalc .seg button[disabled]{opacity:.45;cursor:not-allowed}
+#wcalc .ro .v2{font-size:clamp(20px,3vw,26px)}
+#wcalc .sv{margin-top:18px}
+@media(max-width:560px){.wt th,.wt td{padding:8px 8px;font-size:14px}}
+.dt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}.lab{display:block;font-weight:600;margin:0 0 6px}#acalc .fgrid .full{grid-column:1/-1}#acalc select{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}input[type=date]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.info{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--cold) 10%,var(--panel));font-size:15px}.dt.nper{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.box2 ul{margin:6px 0 0;padding-left:20px}.box2 li{margin:4px 0}.wt.at td,.wt.at th{vertical-align:top}@media(max-width:640px){.wt.at thead{display:none}.wt.at,.wt.at tbody,.wt.at tr,.wt.at th,.wt.at td{display:block;width:auto}.wt.at tr{padding:10px 0;border-bottom:1px solid var(--line)}.wt.at th,.wt.at td{border:0;padding:2px 12px;text-align:left}.wt.at td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}}</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="menu" id="menu"><a href="/en/today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><b>Today's price</b><small>When is power cheapest today?</small></a><a href="/en/contract-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/></svg><b>Check your contract</b><small>Are you paying too much?</small></a><a href="/en/calculators" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>Calculators</b><small>Work out your electricity costs</small></a><a href="/en/news"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><b>Price news</b><small>Tomorrow's price and the week's trend</small></a><a href="/en/guide"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>Energy guide</b><small>Your electricity bill explained</small></a></div><style>nav.top .langsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-left:auto;order:5}nav.top .langsw a{display:inline-flex!important;align-items:center;gap:6px;padding:5px 9px!important;min-height:0!important;border-radius:999px!important;border:0!important;background:none!important;color:rgba(255,255,255,.75)!important;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1}nav.top .langsw a[aria-current]{background:#fff!important;color:#06231a!important}nav.top .langsw svg{width:20px;height:13px;border-radius:2px;flex:none;display:block}@media(max-width:760px){nav.top .langsw{order:1;margin:0 8px 0 auto}nav.top .burger{order:2}nav.top .menu{order:3}nav.top .brand{margin-right:0!important}}nav.top .langsw a[aria-current]{box-shadow:inset 0 0 0 2px #2fd38a}@media(max-width:900px) and (min-width:761px){nav.top .menu{gap:6px 12px!important}nav.top{gap:6px 12px!important}nav.top .menu a{font-size:14.5px}}@media(max-width:640px){nav.top .langsw a.home span{display:none}}@media(max-width:1100px) and (min-width:761px){nav.top .langsw span{display:none}nav.top .langsw a{padding:6px 8px!important}}@media(max-width:470px){nav.top .langsw a{padding:6px 8px!important}nav.top .langsw span{display:none}}@media(max-width:360px){nav.top .langsw{margin-right:6px}nav.top .burger{padding:0 11px!important}nav.top .burger span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style><div class="langsw"><a href="/apparatkalkylator" hreflang="sv" lang="sv" aria-label="Svenska" title="Svenska"><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg><span>SV</span></a><a href="/en/appliance-cost-calculator" hreflang="en" lang="en" aria-current="true" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbclip"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbclip)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span></a></div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+  <h1>How much do your electrical appliances cost to run?</h1>
+  <p class="intro">Choose an appliance or enter your own values and see how much electricity it uses and what it costs per use, per day, per month and per year at the electricity price in your price area (elområde).</p>
+  <p class="note">Swedish terms are shown in parentheses to help you recognise them on your electricity bill.</p>
+  <div id="acalc" aria-live="polite"><noscript><p class="warn3">The calculator needs JavaScript to fetch the electricity prices. The table below shows the typical values.</p></noscript></div>
+  <h2 class="h3x">Appliances and typical values</h2>
+  <p>The table shows every appliance in the calculator, how we calculate and which typical values we use. Where there is no reliable typical value, you enter the power or consumption yourself, for example from the rating plate or the energy label.</p>
+  <div class="tblw"><table class="wt at"><thead><tr><th>Appliance</th><th>How we calculate</th><th>Typical value</th><th>Source</th></tr></thead><tbody><tr id="t-elelement"><th scope="row">Electric radiator</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-varmare"><th scope="row">Portable heater</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-golvvarme"><th scope="row">Electric underfloor heating – Bathroom floor, annual use</th><td data-l="How we calculate">kWh per year (standard figure and measurements)</td><td data-l="Typical value">1,000 kWh per year (standard figure). Measured in apartments: 327–973 kWh, 617 kWh on average.</td><td data-l="Source"><a href="#k-sbuf1">SBUF 13866</a>, <a href="#k-sbuf2">SBUF 13208</a></td></tr><tr id="t-golvvarme-effekt"><th scope="row">Electric underfloor heating – Power and time</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value for the power. You enter it.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-motorvarmare"><th scope="row">Engine heater and car interior heater – Engine heater</th><td data-l="How we calculate">Power × time</td><td data-l="Typical value">500 W (normally 400–600 W)</td><td data-l="Source"><a href="#k-motor">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-kupevarmare"><th scope="row">Engine heater and car interior heater – Interior heater</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">1,500 W (about three times an engine heater)</td><td data-l="Source"><a href="#k-motor">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-bastu"><th scope="row">Sauna</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-avfuktare"><th scope="row">Dehumidifier</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-kylfrys"><th scope="row">Fridge and freezer – New fridge-freezer</th><td data-l="How we calculate">kWh per year from the energy label</td><td data-l="Typical value">200 kWh per year</td><td data-l="Source"><a href="#k-vit">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-frys"><th scope="row">Fridge and freezer – New freezer</th><td data-l="How we calculate">kWh per year from the energy label</td><td data-l="Typical value">250 kWh per year</td><td data-l="Source"><a href="#k-tips">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-frys-aldre"><th scope="row">Fridge and freezer – Freezer, about 10 years old</th><td data-l="How we calculate">kWh per year from the energy label</td><td data-l="Typical value">450 kWh per year (about 400–500 kWh)</td><td data-l="Source"><a href="#k-tips">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-diskmaskin"><th scope="row">Dishwasher</th><td data-l="How we calculate">kWh per run</td><td data-l="Typical value">1 kWh per load (Eco 0.5–1 kWh)</td><td data-l="Source"><a href="#k-tips">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-torktumlare"><th scope="row">Tumble dryer</th><td data-l="How we calculate">kWh per run</td><td data-l="Typical value">2.5 kWh per run (1.5–3 kWh)</td><td data-l="Source"><a href="#k-tips">Swedish Energy Agency (Energimyndigheten)</a></td></tr><tr id="t-ugn"><th scope="row">Oven and hob – Oven</th><td data-l="How we calculate">kWh per run</td><td data-l="Typical value">No typical value. You enter kWh per cycle from the energy label.</td><td data-l="Source"><a href="#k-ugn">Regulation (EU) No 65/2014 on energy labelling of ovens and range hoods (published by the Swedish Energy Agency)</a></td></tr><tr id="t-spisplatta"><th scope="row">Oven and hob – Hob ring</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-airfryer"><th scope="row">Air fryer</th><td data-l="How we calculate">Thermostat-controlled: power × time × share of time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-vattenkokare"><th scope="row">Kettle</th><td data-l="How we calculate">Energy to heat the water</td><td data-l="Typical value">0.105 kWh per litre (physics: water from 10 to 100 °C)</td><td data-l="Source">Physics</td></tr><tr id="t-tv"><th scope="row">TV</th><td data-l="How we calculate">Power × time</td><td data-l="Typical value">No typical value. You enter the power (kWh/1,000 h on the label = watts).</td><td data-l="Source"><a href="#k-tv">Regulation (EU) 2019/2013 on energy labelling of electronic displays (published by the Swedish Energy Agency)</a></td></tr><tr id="t-spel"><th scope="row">Gaming PC and games console</th><td data-l="How we calculate">Power × time</td><td data-l="Typical value">No typical value. You enter the power.</td><td data-l="Source">None – you enter it</td></tr><tr id="t-router"><th scope="row">Router</th><td data-l="How we calculate">Power × time</td><td data-l="Typical value">7 W per device (one measured household)</td><td data-l="Source"><a href="#k-router">Ericsson Research</a></td></tr><tr id="t-dammsugare"><th scope="row">Vacuum cleaner</th><td data-l="How we calculate">Power × time</td><td data-l="Typical value">900 W (maximum allowed for new ones since 2017)</td><td data-l="Source"><a href="#k-damm">European Commission</a></td></tr><tr><th scope="row">Washing machine</th><td colspan="3">Separate calculator: <a href="/en/washing-machine-cost">How much does it cost to run a washing machine?</a></td></tr><tr><th scope="row">Electric car</th><td colspan="3">Separate calculator: <a href="/en/ev-charging-cost">How much does it cost to charge an electric car?</a></td></tr><tr><th scope="row">Heat pump</th><td colspan="3">Not included yet. Its consumption depends on the outdoor temperature, the home’s heating need and the pump’s efficiency, and needs a separate calculation model.</td></tr></tbody></table></div>
+  <details class="more"><summary>How we calculate</summary>
+   <p><b>Power × time:</b> for appliances that draw roughly the same power the whole time, such as a TV or an engine heater. 1,000 W for one hour = 1 kWh.</p>
+   <p><b>Thermostat-controlled appliances:</b> radiators, heaters, saunas, underfloor heating, air fryers and similar do not run at full power the whole time. We therefore calculate power × time × share of time at full power. If you do not know the share, we show a maximum.</p>
+   <p><b>kWh per run:</b> dishwashers, tumble dryers and ovens have different phases in their programmes. We therefore use the consumption per run, not the rated power.</p>
+   <p><b>kWh per year:</b> fridges and freezers run around the clock with the compressor switching on and off. The energy label shows the consumption per year, which we divide by 365 days.</p>
+   <p><b>Electricity price:</b> cost per kWh = (spot price + mark-up + variable transmission fee + energy tax) × 1.25 for VAT. If you choose a date and time, we use the actual 15-minute prices. Otherwise we use this month’s average price so far, as a worked example and not a forecast. Unless you enter your own figures, we use a mark-up of 6 öre/kWh and a variable transmission fee of 30 öre/kWh, excluding VAT. Energy tax follows <a href="/en/guide-energy-tax">the rate for the year</a>.</p>
+  </details>
+  <div class="box2"><h3>Want to calculate your whole day?</h3><p>With <a href="/en/my-day">Calculate your day</a> you can see what heating, hot water, appliances, cooking and EV charging are estimated to cost together. More calculators are available under <a href="/en/calculators">Calculators</a>.</p></div>
+  <h2 class="h3x">Sources</h2>
+  <ul class="src"><li id="k-tips"><a href="https://www.energimyndigheten.se/effektiv-energianvandning/hushall/spara-energi-enkla-tips/" rel="noopener" target="_blank">Swedish Energy Agency (Energimyndigheten) – Save energy: simple tips</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-vit"><a href="https://www.energimyndigheten.se/effektiv-energianvandning/hushall/nar-du-ska-kopa-nya-produkter/vitvaror/" rel="noopener" target="_blank">Swedish Energy Agency (Energimyndigheten) – White goods</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-motor"><a href="https://osthammar.se/link/b3cc4643d8234954ba3f5c8986f20f54.aspx" rel="noopener" target="_blank">Swedish Energy Agency (Energimyndigheten) – Use engine heaters correctly (leaflet, hosted by Östhammar Municipality)</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-sbuf1"><a href="https://vpp.sbuf.se/Public/Documents/ProjectDocuments/c2d97d11-2bd4-4466-bd5d-d178004331c0/FinalReport/Slutrapport%20SBUF%2013866%20M%C3%A4tning%20av%20komfortgolvv%C3%A4rme%20(2).pdf" rel="noopener" target="_blank">SBUF 13866 – Measurement of comfort floor heating (2023)</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-sbuf2"><a href="https://vpp.sbuf.se/Public/Documents/ProjectDocuments/2a9db9c2-d16f-4952-b903-362a066f8a0b/FinalReport/SBUF%2013208%20Slutrapport%20Komfortgolvv%C3%A4rme%20i%20flerbostadshus%20161111.pdf" rel="noopener" target="_blank">SBUF 13208 – Comfort floor heating in apartment buildings (2016)</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-damm"><a href="https://www.energimyndigheten.se/4a96cf/globalassets/energieffektivisering_/jag-ar-saljare-eller-tillverkare/dokument/produktgrupper/guidelines-665-666-2013-vacuum-cleaners---final.pdf" rel="noopener" target="_blank">European Commission – Guidelines on the ecodesign requirements for vacuum cleaners, Regulation (EU) No 666/2013 (published by the Swedish Energy Agency)</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-tv"><a href="https://www.energimyndigheten.se/globalassets/energieffektivisering_/jag-ar-saljare-eller-tillverkare/dokument/produkter-med-krav/tv-apparater/markn_tv_2019-2013_sv.pdf" rel="noopener" target="_blank">Regulation (EU) 2019/2013 on energy labelling of electronic displays (published by the Swedish Energy Agency)</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-ugn"><a href="https://www.energimyndigheten.se/globalassets/energieffektivisering_/jag-ar-saljare-eller-tillverkare/dokument/produkter-med-krav/koksflaktar-ungar-spishallar-hushall/energimarkning_ugnarkoksflaktar_sv_65-2014.pdf" rel="noopener" target="_blank">Regulation (EU) No 65/2014 on energy labelling of ovens and range hoods (published by the Swedish Energy Agency)</a> <small class="sv-src">(source in Swedish)</small></li><li id="k-router"><a href="https://www.ericsson.com/4ac286/assets/local/about-ericsson/sustainability-and-corporate-responsibility/documents/2023/malmodin2023-just-measure-it.pdf" rel="noopener" target="_blank">Ericsson Research – Just measure IT! (Malmodin, 2023)</a></li><li><a href="https://www.elprisetjustnu.se/" rel="noopener" target="_blank">elprisetjustnu.se – Spot prices by price area (data from ENTSO-E)</a> <small class="sv-src">(source in Swedish)</small></li></ul>
+</div></section>
+</main>
+<footer class="ft"><span>© 2026 Din Elvakt</span><a href="/en/about">About</a><a href="/en/privacy">Privacy</a><a href="/en/guide">Energy guide</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span><span>Estimates – not financial advice</span></footer>
+<script>
+{
+const CFG={
+ base:{
+  fridge:{apt:.9,villa:1.4,pp:.1},
+  router:{all:.35,pp:.05},
+  vent:{apt:.25,villa:1.1},
+  small:{pp:.35},
+  light:{all:.15,m2:.003}
+ },
+ heat:{
+  villa:[40,110],apt:[30,90],
+  month:[.16,.14,.12,.08,.04,.01,0,0,.03,.08,.12,.15],
+  area:{SE1:1.3,SE2:1.15,SE3:1,SE4:.9}
+ },
+ hw:{pp:.8},ins:{new:.75,mid:1,old:1.3},
+ showerMin:.28,
+ wash:{eco:.75,'30':.5,'40':.7,'60':1.2,'90':1.9,'':.8},
+ dry:2.5,dish:1.0,
+ kw:{ugn:1.1,mikro:.9,tv:.1,dator:.2,laptop:.05,damm:1.0},
+ heater:{duty:.7,kw:1},
+ ev:{kw:7,eff:.9,mil:2},
+ rooms:{vard:[5,7],kok:[4,7],sov:[2,6],bad:[2,6],hall:[2,5],ovr:[3,7]},
+ unc:{floorU:[.5,1.5],floorK:[.8,1.2],base:[.8,1.2],mach:[.75,1.25],light:[.6,1.5],elec:[.6,1.4],shower:[.75,1.25],ev:[.97,1.03],heater:[.6,1.1],cook:[.7,1.3],heat:[1,1],hw:[.7,1.3]},
+ fee:6,net:30,
+ flex:{tvatt:[7,22],tork:[8,21],disk:[7,22],elbil:[0,24]},
+ evReady:7,minSave:.5,
+ floor:{wm2:100,duty:.35,m2:{bad:5,hall:6,kok:10,vard:15,sov:12,ovr:10}},
+ hdirect:['rad','floor','combo','boiler']
+};
+const SHAPE={flat:u=>1,heatFirst:u=>u<.25?2.8:.4,twoPeaks:u=>(u<.2||(u>.55&&u<.75))?2.1:.4,preheat:u=>u<.2?1.8:.8,reheat:u=>1-u*.6};
+const PROF={
+ day:[.6,.5,.5,.5,.5,.6,.9,1.3,1.3,1,.9,.9,.9,.9,.9,1,1.2,1.5,1.6,1.5,1.4,1.2,1,.8],
+ light:[.2,.15,.15,.15,.15,.3,.8,.9,.5,.3,.3,.3,.3,.3,.3,.5,1.2,1.6,1.8,1.8,1.7,1.5,1.1,.6],
+ heat:[1,1,1,1,1.05,1.15,1.25,1.2,1.05,.95,.9,.9,.9,.9,.9,.95,1.05,1.15,1.15,1.1,1.05,1,1,1]};
+const TAXTAB={2026:[.36,.264],2027:[.362,.266]};
+const VAT=1.25,TZ='Europe/Stockholm';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
+function parts(ms){const p={};for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value;return p}
+function tzOff(ms){const p=parts(ms);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute,+p.second)-ms}
+function local(y,mo,d,h,mi){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(g);const o2=tzOff(t);if(g-o2!==t)t=g-o2;return t}
+const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const taxPair=()=>{const y=+parts(Date.now()).year;const ks=Object.keys(TAXTAB).map(Number).filter(k=>k<=y);return TAXTAB[ks.length?Math.max(...ks):2026]};
+async function fetchDay(a,y,m,d){const r=await fetch(`https://www.elprisetjustnu.se/api/v1/prices/${y}/${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}_${a}.json`);if(!r.ok)throw 0;const j=await r.json();
+ const out=[];for(const p of j){const t=new Date(p.time_start).getTime(),e=p.time_end?new Date(p.time_end).getTime():t+9e5,n=Math.max(1,Math.round((e-t)/9e5));for(let k=0;k<n;k++)out.push([t+k*9e5,+p.SEK_per_kWh])}return out}
+const DEF={golv:{room:'bad',start:'06:00',end:'23:00',fm2:'',fw:''},tvatt:{start:'18:00',end:'20:00',n:'1',prog:''},tork:{start:'20:00',end:'21:30',n:'1'},disk:{start:'19:00',end:'21:00',n:'1'},ugn:{start:'17:00',end:'18:00'},mikro:{start:'12:00',min:'5'},
+ dusch:{start:'07:00',pers:'1',min:'8'},tv:{start:'19:00',end:'22:00'},dator:{start:'19:00',end:'22:00'},laptop:{start:'09:00',end:'17:00'},damm:{start:'10:00',min:'20'},
+ elbil:{start:'22:00',end:'06:00',kwh:'20',kw:''},varm:{start:'18:00',end:'23:00',kw:'1'},ljus:{room:'vard',start:'16:00',end:'23:00',lamps:'',w:''}};
+const DLOC='en-GB',T={hm:(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'),when:(d,t)=>`${d} ${t}`,ownHash:'own',
+ modeL:'How do you want to calculate?',modeApp:'Choose an appliance',modeOwn:'Your own values',appL:'Appliance',varL:'Type',
+ deep:'Washing machines and electric cars have their own calculators: <a href="/en/washing-machine-cost">washing machine</a> and <a href="/en/ev-charging-cost">electric car</a>.',
+ wL:'Power, watts',wOwnH:'Shown on the rating plate or in the manual. 1,000 W = 1 kW.',defH:V=>V.def,wNeedH:V=>V.need,kwhNeedH:V=>V.need,
+ kwhL:'kWh per run',yrL:'kWh per year',LL:'Litres of water each time',LH:k=>`Heating 1 litre of water from 10 to 100 °C takes about ${k} kWh. Heat losses come on top, so actual consumption is slightly higher.`,
+ tMin:m=>m==='run'?'Programme time, minutes':'Time per use, minutes',tH:m=>m==='run'?'Programme time, hours':'Time per use, hours',
+ runTH:'The programme time does not affect how much electricity is used. It is only used to spread the electricity over the right 15-minute periods when you choose a date and time.',
+ nL:'How often?',perL:'Per',perD:'times per day',perW:'times per week',perM:'times per month',
+ shL:'Share of time at full power, % (optional)',shH:'If you roughly know how much of the time the thermostat keeps the heat on. If you leave it blank, we show a maximum.',
+ shOwnH:'Fill in if the appliance has a thermostat or does not run at full power the whole time. If left blank, we assume full power.',
+ area:'Price area',pmL:'Which electricity price?',pmAvg:'This month’s average so far',pmAt:'Choose date and time',pmDay:'Choose date',dayL:'Date',startL:'Start',date:'date',time:'time',
+ errTime:'Enter a valid date and time.',errLong:'With a date and time you can calculate at most 24 hours per use.',errNeed:'Enter a value.',errRange:(a,b)=>`Enter a value between ${a} and ${b}.`,
+ fix:'Fill in the empty or highlighted fields above to see the cost.',load:'Fetching electricity prices…',noMon:'The electricity prices could not be fetched. Please try again in a moment.',
+ missing:'Electricity prices are missing for the chosen time, so the cost below uses this month’s average price. Tomorrow’s prices are usually published after 13:00.',
+ perUseL:x=>`Cost per use, ${x}`,perDayL:x=>`Cost per day, ${x}`,onDay:d=>d,atTime:(s,e)=>`${s}–${e}`,atAvgL:'at this month’s average price',
+ upTo:'at most',upNote:'Maximum: we calculate as if the appliance runs at full power the whole time. The thermostat means it usually uses less. Enter the share of time for an estimate.',
+ upOwn:'Applies if the appliance draws full power the whole time. If it has a thermostat or several power settings, consumption is often lower.',
+ cost:'Cost',sumH:'Per use, day, month and year',rUse:'Per use',rDay:'Per day',rMon:'Per month',rYr:'Per year',
+ usage:(n,p)=>`${n} ${+n===1?'time':'times'} per ${p==='d'?'day':p==='w'?'week':'month'}`,
+ span:(a,b,p)=>p?`${a}–${b}, the whole of last month`:`${a}–${b}`,
+ tblNote:(u,o,sp)=>`The table uses ${u?u+' and ':''}this month’s average spot price so far, ${o}/kWh excl. VAT (${sp}). It is a worked example, not a forecast.`,
+ incH:c=>c?'What is included in the cost per day?':'What is included in the cost per use?',incE:'Electricity',incSpot:o=>`Spot price, average ${o}/kWh`,
+ incFee:v=>`Supplier mark-up (påslag), ${v} öre/kWh`,incNet:v=>`Variable transmission fee (överföringsavgift), ${v} öre/kWh`,incTax:v=>`Energy tax (energiskatt), ${v} öre/kWh`,incVat:'VAT 25%',incTot:'Total',
+ fixed:'Fixed fees, such as the supplier’s monthly fee and the fixed grid fee, are not included.',
+ perH:'Electricity price:',wholeDay:d=>`the whole day ${d}`,
+ perAt:(t,o)=>`the 15-minute prices ${t}, average ${o}/kWh excl. VAT. Day, month and year in the table use this month’s average price so far.`,
+ perAvg:(sp,o,p)=>`simple average of all 15-minute prices ${sp}, ${o}/kWh excl. VAT.${p?' On the 1st of the month we use the whole of last month, because there are otherwise too few prices.':''} It is a worked example, not a forecast. The price may be higher or lower for the rest of the month.`,
+ assH:'Assumptions',ass:(I,mode)=>{const m=I.V.m,a=[];
+  if(m==='w')a.push('Energy = power × time. We assume the appliance draws the same power the whole time.');
+  if(m==='thermo')a.push('The appliance is thermostat-controlled. Energy = power × time × share of time at full power. Without a share, we assume full power the whole time, which gives a maximum.');
+  if(m==='run')a.push('Energy per run from the typical value or the energy label. With a date and time we spread the electricity evenly over the programme time. In reality most electricity is used while water or air is being heated.');
+  if(m==='yr')a.push('Energy per day = annual consumption ÷ 365, spread evenly over the day. Consumption can vary with the season and room temperature.');
+  if(m==='kettle')a.push('Energy = litres × 0.105 kWh, heating from 10 to 100 °C. Heat losses are not included.');
+  if(mode==='own')a.push('You have entered your own values. The result is only as good as the figures.');
+  a.push('Per month = per day × 365 ÷ 12. Per year = per day × 365.');
+  a.push('Cost per kWh = (spot price + mark-up + variable transmission fee + energy tax) × 1.25 for VAT.');
+  a.push('The comparison between different times applies if you have a quarter-hourly or hourly price (kvartspris or timpris). With a variable monthly price (rörligt månadspris), you pay the month’s average price whatever the time.');return a},
+ editH:'Change mark-up, transmission fee and energy tax',editP:(f,n)=>`Unless you change anything, we use a mark-up of ${f} öre/kWh and a variable transmission fee of ${n} öre/kWh, both excluding VAT. You can find your own figures on your electricity bill.`,
+ feeL:'Supplier mark-up, öre/kWh excl. VAT',netL:'Variable transmission fee, öre/kWh excl. VAT',taxL:'Energy tax',taxN:'Standard',taxR:'Reduced',
+ editSave:'The values are only saved in your browser and are also used in Calculate your day and the other calculators.',
+ src:t=>`Spot prices from elprisetjustnu.se (data from ENTSO-E), fetched at ${t}.`};
+const APPS=[{"id": "elelement", "n": "Electric radiator", "v": [{"id": "elelement", "m": "thermo", "w": null, "t": 8, "u": "h", "n": 1, "per": "d", "nm": "Electric radiator", "def": "", "need": "Enter the radiator’s power from its rating plate, for example 1,000 W. There is no typical value that fits every radiator."}]}, {"id": "varmare", "n": "Portable heater", "v": [{"id": "varmare", "m": "thermo", "w": null, "t": 3, "u": "h", "n": 1, "per": "d", "nm": "Portable heater", "def": "", "need": "Enter the heater’s power from its rating plate. Many have several power settings – choose the one you use."}]}, {"id": "golvvarme", "n": "Electric underfloor heating", "v": [{"id": "golvvarme", "m": "yr", "yr": 1000, "n": 1, "nm": "Bathroom floor, annual use", "def": "Typical value 1,000 kWh per year for underfloor heating in a bathroom, the standard figure used in energy calculations (Sveby). Measurements in apartments gave 327–973 kWh per year, 617 kWh on average. A lower temperature and a timer reduce consumption.", "need": ""}, {"id": "golvvarme-effekt", "m": "thermo", "w": null, "t": 24, "u": "h", "n": 1, "per": "d", "nm": "Power and time", "def": "", "need": "Enter the underfloor heating’s power, for example from the installation documents. The thermostat switches it on and off, so it does not run at full power the whole time."}]}, {"id": "motorvarmare", "n": "Engine heater and car interior heater", "v": [{"id": "motorvarmare", "m": "w", "w": 500, "t": 60, "u": "min", "n": 1, "per": "d", "nm": "Engine heater", "def": "Typical value 500 W. An engine heater normally draws 400–600 W according to the Swedish Energy Agency. The power is shown on the heater.", "need": ""}, {"id": "kupevarmare", "m": "thermo", "w": 1500, "t": 30, "u": "min", "n": 1, "per": "d", "nm": "Interior heater", "def": "Typical value 1,500 W. An interior heater normally uses about three times as much electricity as an engine heater according to the Swedish Energy Agency. If it has a thermostat, it does not always run at full power.", "need": ""}]}, {"id": "bastu", "n": "Sauna", "v": [{"id": "bastu", "m": "thermo", "w": null, "t": 2, "u": "h", "n": 1, "per": "w", "nm": "Sauna", "def": "", "need": "Enter the heater’s power from its rating plate. The sauna first heats at full power, then the thermostat switches on and off. Include the warm-up time."}]}, {"id": "avfuktare", "n": "Dehumidifier", "v": [{"id": "avfuktare", "m": "thermo", "w": null, "t": 12, "u": "h", "n": 1, "per": "d", "nm": "Dehumidifier", "def": "", "need": "Enter the dehumidifier’s power from its rating plate. With a humidistat it only runs when the air is humid."}]}, {"id": "kylfrys", "n": "Fridge and freezer", "v": [{"id": "kylfrys", "m": "yr", "yr": 200, "n": 1, "nm": "New fridge-freezer", "def": "Typical value 200 kWh per year for a new combined fridge-freezer according to the Swedish Energy Agency. The energy label shows your appliance’s kWh per year.", "need": ""}, {"id": "frys", "m": "yr", "yr": 250, "n": 1, "nm": "New freezer", "def": "Typical value 250 kWh per year for a new freezer according to the Swedish Energy Agency. The energy label shows your freezer’s kWh per year.", "need": ""}, {"id": "frys-aldre", "m": "yr", "yr": 450, "n": 1, "nm": "Freezer, about 10 years old", "def": "Typical value 450 kWh per year. A ten-year-old freezer uses about 400–500 kWh per year according to the Swedish Energy Agency.", "need": ""}]}, {"id": "diskmaskin", "n": "Dishwasher", "v": [{"id": "diskmaskin", "m": "run", "kwh": 1, "t": 3, "u": "h", "n": 1, "per": "d", "nm": "Dishwasher", "def": "Typical value 1 kWh per load on the Eco programme. The Swedish Energy Agency gives 0.5–1 kWh depending on age and energy class. We use the upper end, the same value as in Calculate your day.", "need": ""}]}, {"id": "torktumlare", "n": "Tumble dryer", "v": [{"id": "torktumlare", "m": "run", "kwh": 2.5, "t": 2, "u": "h", "n": 3, "per": "w", "nm": "Tumble dryer", "def": "Typical value 2.5 kWh per run. The Swedish Energy Agency gives 1.5–3 kWh per drying programme depending on age and energy class. A heat pump dryer often uses less – the energy label shows your dryer’s consumption.", "need": ""}]}, {"id": "ugn", "n": "Oven and hob", "v": [{"id": "ugn", "m": "run", "kwh": null, "t": 1, "u": "h", "n": 3, "per": "w", "nm": "Oven", "def": "", "need": "Enter the energy consumption per cycle from the oven’s energy label (kWh/cycle). The label is based on a standard test – how long and how hot you cook affects the result."}, {"id": "spisplatta", "m": "thermo", "w": null, "t": 30, "u": "min", "n": 1, "per": "d", "nm": "Hob ring", "def": "", "need": "Enter the ring’s power from the rating plate or the manual. When you turn the heat down, the ring does not run at full power."}]}, {"id": "airfryer", "n": "Air fryer", "v": [{"id": "airfryer", "m": "thermo", "w": null, "t": 20, "u": "min", "n": 3, "per": "w", "nm": "Air fryer", "def": "", "need": "Enter the power from the rating plate. The thermostat switches the heat on and off while cooking."}]}, {"id": "vattenkokare", "n": "Kettle", "v": [{"id": "vattenkokare", "m": "kettle", "L": 1, "t": 4, "u": "min", "n": 3, "per": "d", "nm": "Kettle", "def": "Heating 1 litre of water from 10 to 100 °C takes about 0.105 kWh. Heat losses come on top, so actual consumption is slightly higher.", "need": ""}]}, {"id": "tv", "n": "TV", "v": [{"id": "tv", "m": "w", "w": null, "t": 3, "u": "h", "n": 1, "per": "d", "nm": "TV", "def": "", "need": "Enter the TV’s power. The energy label shows kWh per 1,000 hours – the same number is the TV’s average power in watts in normal mode."}]}, {"id": "spel", "n": "Gaming PC and games console", "v": [{"id": "spel", "m": "w", "w": null, "t": 2, "u": "h", "n": 1, "per": "d", "nm": "Gaming PC and games console", "def": "", "need": "Enter the power, ideally measured with a plug-in power meter. Power varies a lot between games, menus and standby."}]}, {"id": "router", "n": "Router", "v": [{"id": "router", "m": "w", "w": 7, "t": 24, "u": "h", "n": 1, "per": "d", "nm": "Router", "def": "Typical value 7 W. In measurements of one Swedish household, the fibre modem, router and extra router together used 191 kWh per year, about 7 W per device. Your router may use more or less.", "need": ""}]}, {"id": "dammsugare", "n": "Vacuum cleaner", "v": [{"id": "dammsugare", "m": "w", "w": 900, "t": 20, "u": "min", "n": 2, "per": "w", "nm": "Vacuum cleaner", "def": "Typical value 900 W, the highest power new mains-powered vacuum cleaners may have since 1 September 2017 under EU ecodesign rules. Older vacuum cleaners may have a higher power. The power is shown on the rating plate.", "need": ""}]}];APPS.forEach(a=>a.v.forEach(v=>{v.cnt=v.n;v.n=v.nm}));
+const $=id=>document.getElementById(id),AREAS=['SE1','SE2','SE3','SE4'],Q=9e5,M=6e4,KETTLE=4.186*90/3600;
+const n2=v=>v.toLocaleString(DLOC,{minimumFractionDigits:2,maximumFractionDigits:2});
+const n1=v=>v.toLocaleString(DLOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+const nk=v=>v.toLocaleString(DLOC,{maximumFractionDigits:v<1?3:v<10?2:1});
+const kr=v=>(v>=100?Math.round(v).toLocaleString(DLOC):n2(v))+' kr',ore=v=>n1(v*100)+' öre';
+const hm=t=>{const p=parts(t);return T.hm(+p.hour%24,+p.minute)};
+const dm=t=>{const p=parts(t);return new Date(Date.UTC(+p.year,p.month-1,+p.day,12)).toLocaleDateString(DLOC,{day:'numeric',month:'short',timeZone:'UTC'})};
+const when=t=>T.when(dm(t),hm(t));
+const parseT=s=>/^\d{2}:\d{2}$/.test(s||'')?[+s.slice(0,2),+s.slice(3)]:null;
+const parseD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?[+s.slice(0,4),+s.slice(5,7),+s.slice(8)]:null;
+const dstr=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
+const shiftD=(s,k)=>{const d=parseD(s);return dstr(d[0],d[1],d[2]+k)};
+const today=()=>{const p=parts(Date.now());return dstr(+p.year,+p.month,+p.day)};
+const num=(v,lo,hi)=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>=lo&&x<=hi?x:null};
+const blank=v=>v==null||String(v).trim()==='';
+const PERD={d:1,w:7,m:365/12};
+const LIM={w:[1,20000],kwh:[0.01,20],yr:[1,5000],L:[0.1,3],n:[1,100],share:[1,100],h:[0.05,24],min:[1,1440]};
+const calc0=store.get('ek_calc',{})||{};
+const S={area:AREAS.includes(store.get('ek_area','SE3'))?store.get('ek_area','SE3'):'SE3',mode:'app',app:APPS[0].id,v:APPS[0].v[0].id,
+ pm:'avg',d:today(),tm:'19:00',
+ fee:calc0.fee!=null&&calc0.fee!==''?String(calc0.fee):String(CFG.fee),net:calc0.net!=null&&calc0.net!==''?String(calc0.net):String(CFG.net),
+ tax:(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})()};
+S.edit=S.fee!==String(CFG.fee)||S.net!==String(CFG.net)||S.tax!=='normal';
+const OWN={id:'own',m:'w',w:null,t:1,u:'h',cnt:1,per:'d'};
+const app=()=>APPS.find(a=>a.id===S.app)||APPS[0];
+const vr=()=>S.mode==='own'?OWN:(app().v.find(x=>x.id===S.v)||app().v[0]);
+function reset(){const V=vr();S.w=V.w!=null?String(V.w):'';S.kwh=V.kwh!=null?String(V.kwh):'';S.yr=V.yr!=null?String(V.yr):'';
+ S.L=V.L!=null?String(V.L):'';S.t=V.t!=null?String(V.t):'';S.n=String(V.cnt||1);S.per=V.per||'d';S.share=''}
+(function(){const h=decodeURIComponent(location.hash.slice(1));if(h==='egna'||h==='own')S.mode='own';else{const a=APPS.find(x=>x.id===h||x.v.some(v=>v.id===h));if(a){S.app=a.id;const v=a.v.find(v=>v.id===h);S.v=v?v.id:a.v[0].id}}})();
+reset();
+function setHash(){try{history.replaceState(null,'','#'+(S.mode==='own'?T.ownHash:(app().v.length>1?S.v:S.app)))}catch(e){}}
+const PR={map:Object.fromEntries(AREAS.map(a=>[a,new Map()])),done:new Set(),busy:0,fail:new Set(),at:null};
+async function ensure(a,dates){const todo=dates.filter(d=>!PR.done.has(a+'|'+d));if(!todo.length)return;todo.forEach(d=>PR.done.add(a+'|'+d));PR.busy++;render();
+ await Promise.all(todo.map(async d=>{try{const p=parseD(d);for(const [t,v] of await fetchDay(a,p[0],p[1],p[2]))if(isFinite(v))PR.map[a].set(t,v)}catch(e){PR.fail.add(a+'|'+d)}}));
+ PR.busy--;PR.at=Date.now();render()}
+const spot=(a,t)=>{const v=PR.map[a].get(t-((t%Q)+Q)%Q);return v==null?null:v};
+function monSpan(){const p=parts(Date.now()),y=+p.year,m=+p.month,d=+p.day;
+ if(d===1){const pm=m===1?12:m-1,py=m===1?y-1:y,last=new Date(Date.UTC(py,pm,0)).getUTCDate();return {from:dstr(py,pm,1),to:dstr(py,pm,last),end:local(y,m,1,0,0),prev:true}}
+ return {from:dstr(y,m,1),to:dstr(y,m,d),end:Math.floor(Date.now()/Q)*Q+Q,prev:false}}
+function monDates(){const s=monSpan(),out=[];for(let d=s.from;d<=s.to;d=shiftD(d,1))out.push(d);return out}
+function monAvg(a){const s=monSpan(),f=parseD(s.from),t0=local(f[0],f[1],f[2],0,0);let sum=0,n=0,miss=0;
+ for(let t=t0;t<s.end;t+=Q){const v=spot(a,t);if(v==null)miss++;else{sum+=v;n++}}
+ return n&&miss<=8?{avg:sum/n,n,miss,from:t0,to:s.end,prev:s.prev}:null}
+const fee=()=>Math.max(0,parseFloat(String(S.fee).replace(',','.'))||0)/100,net=()=>Math.max(0,parseFloat(String(S.net).replace(',','.'))||0)/100;
+const tax=()=>S.tax==='north'?taxPair()[1]:taxPair()[0];
+function split(E,sp){const c={spot:sp,fee:E*fee(),net:E*net(),tax:E*tax(),E};const ex=c.spot+c.fee+c.net+c.tax;c.vat=ex*(VAT-1);c.tot=ex*VAT;c.avg=E?sp/E:0;return c}
+const atAvg=(E,avg)=>split(E,E*avg);
+function costOf(a,s,dur,E){let sp=0;const per=E/(dur/M);for(let t=s;t<s+dur;t+=M){const v=spot(a,t);if(v==null)return null;sp+=per*v}return split(E,sp)}
+function inp(){const V=vr(),e={},g=(k,L)=>{const x=num(S[k],L[0],L[1]);if(x==null)e[k]=blank(S[k])?T.errNeed:T.errRange(L[0],L[1]);return x};
+ let E=null,dur=null,upper=false,full=false,perDay=1,h=null;
+ if(V.m!=='yr'){const tt=g('t',V.u==='min'?LIM.min:LIM.h);if(tt!=null)h=V.u==='min'?tt/60:tt;const n=g('n',LIM.n);if(n!=null)perDay=n/PERD[S.per]||1}
+ if(V.m==='w'||V.m==='thermo'){const w=g('w',LIM.w);let sh=1;if(!blank(S.share)){const x=num(S.share,1,100);if(x==null)e.share=T.errRange(1,100);else sh=x/100}else if(V.m==='thermo')upper=true;else if(S.mode==='own')full=true;
+  if(w!=null&&h!=null){E=w/1000*h*sh;dur=h*36e5}}
+ else if(V.m==='run'){const k=g('kwh',LIM.kwh);if(k!=null&&h!=null){E=k;dur=h*36e5}}
+ else if(V.m==='kettle'){const L=g('L',LIM.L);if(L!=null&&h!=null){E=L*KETTLE;dur=h*36e5}}
+ else if(V.m==='yr'){const y=g('yr',LIM.yr);if(y!=null){E=y/365;dur=864e5;perDay=1}}
+ const ok=!Object.keys(e).length&&E!=null;return {ok,e,E,dur,perDay,upper,full,V,cont:V.m==='yr'}}
+function win(I){if(S.pm!=='at')return null;const d=parseD(S.d);if(!d)return {err:T.errTime};
+ if(I.cont)return {s:local(d[0],d[1],d[2],0,0),e:local(d[0],d[1],d[2]+1,0,0)};
+ const t=parseT(S.tm);if(!t)return {err:T.errTime};const s=local(d[0],d[1],d[2],t[0],t[1]);return {s,e:s+I.dur}}
+function winDates(W){const out=[];for(let d=ymd(W.s);d<=ymd(W.e-1);d=shiftD(d,1))out.push(d);return out}
+const seg=(k,val,o,lab)=>`<div class="seg" role="group" aria-label="${lab}">${o.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join('')}</div>`;
+const line=(l,v)=>`<div class="line"><span>${l}</span><span>${v}</span></div>`;
+const nin=(k,lab,step,hint,err)=>{const bad=err&&err!==T.errNeed;return `<div><label for="a_${k}">${lab}</label><input type="number" id="a_${k}" data-k="${k}" min="0" step="${step}" inputmode="decimal" value="${S[k]}"${bad?' class="bad" aria-invalid="true"':''}>${bad?`<p class="err">${err}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}</div>`};
+function fields(I){const V=I.V,e=I.e,h=[];
+ if(V.m==='w'||V.m==='thermo')h.push(nin('w',T.wL,1,S.mode==='own'?T.wOwnH:(V.w!=null?T.defH(V):T.wNeedH(V)),e.w));
+ if(V.m==='run')h.push(nin('kwh',T.kwhL,0.01,V.kwh!=null?T.defH(V):T.kwhNeedH(V),e.kwh));
+ if(V.m==='yr')h.push(nin('yr',T.yrL,1,T.defH(V),e.yr));
+ if(V.m==='kettle')h.push(nin('L',T.LL,0.1,T.LH(n2(KETTLE)),e.L));
+ if(V.m!=='yr'){h.push(nin('t',V.u==='min'?T.tMin(V.m):T.tH(V.m),V.u==='min'?1:0.25,V.m==='run'?T.runTH:'',e.t));
+  h.push(`<div><label for="a_n">${T.nL}</label><div class="dt nper"><input type="number" id="a_n" data-k="n" min="1" step="1" inputmode="numeric" value="${S.n}"${e.n&&e.n!==T.errNeed?' class="bad"':''}><select id="a_per" data-k="per" aria-label="${T.perL}">${[['d',T.perD],['w',T.perW],['m',T.perM]].map(([v,l])=>`<option value="${v}"${S.per===v?' selected':''}>${l}</option>`).join('')}</select></div>${e.n&&e.n!==T.errNeed?`<p class="err">${e.n}</p>`:''}</div>`)}
+ if(V.m==='thermo'||S.mode==='own')h.push(nin('share',T.shL,1,S.mode==='own'?T.shOwnH:T.shH,e.share));
+ return h.join('')}
+function render(){const box=$('acalc');if(!box)return;const a=S.area,I=inp(),A=app(),V=I.V;
+ let h=`<div class="fgrid"><div class="full"><label>${T.modeL}</label>${seg('mode',S.mode,[['app',T.modeApp],['own',T.modeOwn]],T.modeL)}</div>`;
+ if(S.mode==='app'){h+=`<div class="full"><label for="a_app">${T.appL}</label><select id="a_app" data-k="app">${APPS.map(x=>`<option value="${x.id}"${x.id===A.id?' selected':''}>${x.n}</option>`).join('')}</select><p class="hint">${T.deep}</p></div>`;
+  if(A.v.length>1)h+=`<div class="full"><label>${T.varL}</label>${seg('v',V.id,A.v.map(x=>[x.id,x.n]),T.varL)}</div>`}
+ h+=fields(I);
+ h+=`<div class="full"><label>${T.area}</label>${seg('area',a,AREAS.map(x=>[x,x]),T.area)}</div>
+  <div class="full"><label>${T.pmL}</label>${seg('pm',S.pm,[['avg',T.pmAvg],['at',I.cont?T.pmDay:T.pmAt]],T.pmL)}</div>`;
+ if(S.pm==='at')h+=`<div class="full"><span class="lab">${I.cont?T.dayL:T.startL}</span><div class="dt"><input type="date" id="a_d" data-k="d" value="${S.d}" aria-label="${T.date}"${parseD(S.d)?'':' class="bad"'}>${I.cont?'':`<input type="time" id="a_tm" data-k="tm" step="900" value="${S.tm}" aria-label="${T.time}"${parseT(S.tm)?'':' class="bad"'}>`}</div></div>`;
+ h+=`</div>`;
+ if(V.note)h+=`<p class="info">${V.note}</p>`;
+ const mon=monAvg(a);let W=null,at=null,wmiss=false;
+ if(I.ok&&S.pm==='at'){W=win(I);if(!W.err){if(W.e-W.s>864e5)W={err:T.errLong};else{at=costOf(a,W.s,W.e-W.s,I.E);wmiss=!at}}}
+ if(!I.ok)h+=`<p class="warn3">${T.fix}</p>`;
+ else if(W&&W.err)h+=`<p class="warn3">${W.err}</p>`;
+ else if(!mon&&PR.busy)h+=`<p class="note" role="status">${T.load}</p>`;
+ else if(!mon)h+=`<p class="warn3">${T.noMon}</p>`;
+ else{const u=at||atAvg(I.E,mon.avg),day=I.E*I.perDay,ca=atAvg(day,mon.avg),yr=ca.tot*365,mo=yr/12,up=I.upper?T.upTo+' ':'';
+  const perL=I.cont?T.perDayL:T.perUseL;
+  if(wmiss)h+=`<p class="warn3">${PR.busy?T.load:T.missing}</p>`;
+  h+=`<div class="res" style="margin-top:18px"><div class="ro"><span class="lbl">${perL(at?(I.cont?T.onDay(dm(W.s)):T.atTime(when(W.s),hm(W.e))):T.atAvgL)}</span><span class="v">${up}${kr(u.tot)}</span>
+   <span class="lbl" style="margin-top:6px">${up}${nk(I.E)} kWh</span>
+   ${I.upper||I.full?`<p class="note" style="margin-top:8px">${I.full?T.upOwn:T.upNote}</p>`:''}</div>
+   <div class="lines"><h3>${T.sumH}</h3><div class="tblw"><table class="wt"><thead><tr><th></th><th>kWh</th><th>${T.cost}</th></tr></thead><tbody>
+    ${I.cont?'':`<tr><th scope="row">${T.rUse}</th><td>${up}${nk(I.E)}</td><td>${up}${kr(atAvg(I.E,mon.avg).tot)}</td></tr>`}
+    <tr><th scope="row">${T.rDay}</th><td>${up}${nk(day)}</td><td>${up}${kr(ca.tot)}</td></tr>
+    <tr><th scope="row">${T.rMon}</th><td>${up}${nk(day*365/12)}</td><td>${up}${kr(mo)}</td></tr>
+    <tr><th scope="row">${T.rYr}</th><td>${up}${nk(day*365)}</td><td>${up}${kr(yr)}</td></tr></tbody></table></div>
+   <p class="note">${T.tblNote(I.cont?'':T.usage(S.n,S.per),ore(mon.avg),T.span(dm(mon.from),dm(mon.to-1),mon.prev))}</p>
+   <h3 style="margin-top:18px">${T.incH(I.cont)}</h3>${line(T.incE,(up+nk(I.E))+' kWh')+line(T.incSpot(ore(u.avg)),kr(u.spot))+line(T.incFee(n1(fee()*100)),kr(u.fee))+line(T.incNet(n1(net()*100)),kr(u.net))+line(T.incTax(n1(tax()*100)),kr(u.tax))+line(T.incVat,kr(u.vat))+line('<b>'+T.incTot+'</b>','<b>'+up+kr(u.tot)+'</b>')}
+   <p class="note" style="margin:10px 0 4px">${T.fixed}</p></div></div>`;
+  h+=`<div class="info"><b>${T.perH}</b> ${at?T.perAt(I.cont?T.wholeDay(dm(W.s)):`${when(W.s)}–${hm(W.e)}`,ore(at.avg)):T.perAvg(T.span(dm(mon.from),dm(mon.to-1),mon.prev),ore(mon.avg),mon.prev)}</div>`;
+  h+=`<div class="box2"><h3>${T.assH}</h3><ul>${T.ass(I,S.mode).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+ h+=`<details class="more" id="aedit"${S.edit?' open':''}><summary>${T.editH}</summary><p class="hint">${T.editP(n1(CFG.fee),n1(CFG.net))}</p>
+   <div class="fgrid"><div><label for="afee">${T.feeL}</label><input type="number" id="afee" data-k="fee" min="0" step="0.1" inputmode="decimal" value="${S.fee}"></div>
+   <div><label for="anet">${T.netL}</label><input type="number" id="anet" data-k="net" min="0" step="0.1" inputmode="decimal" value="${S.net}"></div>
+   <div><label for="atax">${T.taxL}</label><select id="atax" data-k="tax"><option value="normal"${S.tax!=='north'?' selected':''}>${T.taxN}: ${n1(taxPair()[0]*100)} öre/kWh</option><option value="north"${S.tax==='north'?' selected':''}>${T.taxR}: ${n1(taxPair()[1]*100)} öre/kWh</option></select></div></div>
+   <p class="hint">${T.editSave}</p></details>`;
+ if(PR.at)h+=`<p class="note">${T.src(hm(PR.at))}</p>`;
+ box.innerHTML=h}
+function load(){const I=inp();ensure(S.area,monDates());if(S.pm==='at'&&I.ok){const W=win(I);if(W&&!W.err&&W.e-W.s<=864e5)ensure(S.area,winDates(W))}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('#acalc button');if(!b)return;const k=b.dataset.k;if(!k)return;const v=b.dataset.v;
+ if(k==='area'){S.area=v;store.set('ek_area',v)}else S[k]=v;
+ if(k==='mode'||k==='v'){reset();setHash()}
+ load();const n=document.querySelector(`#acalc button[data-k="${k}"][data-v="${v}"]`);if(n)n.focus()});
+document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('#acalc')||!el.dataset.k)return;const k=el.dataset.k;S[k]=el.value;
+ if(k==='app'){S.v=app().v[0].id;reset();setHash()}
+ if(k==='fee'||k==='net'){const c=store.get('ek_calc',{})||{};c[k]=el.value;store.set('ek_calc',c)}if(k==='tax')store.set('ek_tax',el.value);
+ load();const n=$(el.id);if(n)n.focus()});
+addEventListener('toggle',e=>{if(e.target.id==='aedit')S.edit=e.target.open},true);
+load();
+}
+</script>
+<script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Your visits are no longer counted in the statistics on this device.':'Your visits are counted in the statistics again.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>
+<script defer src="/_vercel/insights/script.js"></script></body>
+</html>
