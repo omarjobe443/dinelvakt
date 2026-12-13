@@ -147,7 +147,7 @@ input[type=time]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding
 #wcalc .ro .v2{font-size:clamp(20px,3vw,26px)}
 #wcalc .sv{margin-top:18px}
 @media(max-width:560px){.wt th,.wt td{padding:8px 8px;font-size:14px}}
-</style>
+.dt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}.lab{display:block;font-weight:600;margin:14px 0 6px}input[type=date]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.info{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--cold) 10%,var(--panel));font-size:15px}.exb{margin-top:14px;padding:12px 16px;border-radius:12px;border:2px dashed #e0a100;background:color-mix(in srgb,#e0a100 10%,var(--panel));font-size:15px}</style>
 </head>
 <body>
 <nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var n=this.parentNode;n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="menu" id="menu"><a href="/en/today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><b>Today's price</b><small>When is power cheapest today?</small></a><a href="/en/contract-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/></svg><b>Check your contract</b><small>Are you paying too much?</small></a><a href="/en/calculators" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>Calculators</b><small>Work out your electricity costs</small></a><a href="/en/news"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><b>Price news</b><small>Tomorrow's price and the week's trend</small></a><a href="/en/guide"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>Energy guide</b><small>Your electricity bill explained</small></a></div><style>nav.top .langsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-left:auto;order:5}nav.top .langsw a{display:inline-flex!important;align-items:center;gap:6px;padding:5px 9px!important;min-height:0!important;border-radius:999px!important;border:0!important;background:none!important;color:rgba(255,255,255,.75)!important;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1}nav.top .langsw a[aria-current]{background:#fff!important;color:#06231a!important}nav.top .langsw svg{width:20px;height:13px;border-radius:2px;flex:none;display:block}@media(max-width:760px){nav.top .langsw{order:1;margin:0 8px 0 auto}nav.top .burger{order:2}nav.top .menu{order:3}nav.top .brand{margin-right:0!important}}nav.top .langsw a[aria-current]{box-shadow:inset 0 0 0 2px #2fd38a}@media(max-width:900px) and (min-width:761px){nav.top .menu{gap:6px 12px!important}nav.top{gap:6px 12px!important}nav.top .menu a{font-size:14.5px}}@media(max-width:640px){nav.top .langsw a.home span{display:none}}@media(max-width:1100px) and (min-width:761px){nav.top .langsw span{display:none}nav.top .langsw a{padding:6px 8px!important}}@media(max-width:470px){nav.top .langsw a{padding:6px 8px!important}nav.top .langsw span{display:none}}@media(max-width:360px){nav.top .langsw{margin-right:6px}nav.top .burger{padding:0 11px!important}nav.top .burger span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style><div class="langsw"><a href="/vad-kostar-det-att-ladda-en-elbil" hreflang="sv" lang="sv" aria-label="Svenska" title="Svenska"><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg><span>SV</span></a><a href="/en/ev-charging-cost" hreflang="en" lang="en" aria-current="true" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbclip"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbclip)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span></a></div></nav>
@@ -155,7 +155,7 @@ input[type=time]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding
 <main>
 <section class="band"><div class="wrap">
   <h1>How much does it cost to charge an electric car?</h1>
-  <p class="intro">Here you can see what it costs to charge your electric car at home at today’s electricity price in your price area (elområde), what it comes to per Swedish mile (10 km) and how much you save by charging during the cheapest hours of the night.</p>
+  <p class="intro">Here you can see what it costs to charge your electric car at home at today’s electricity price in your price area (elområde), what it comes to per Swedish mile (10 km) and how much you save by charging at the cheapest times while the car is plugged in.</p>
   <p class="note">Swedish terms are shown in parentheses to help you recognise them on your electricity bill.</p>
   <div id="ecalc" aria-live="polite"><noscript><p class="warn3">The calculator needs JavaScript to fetch the electricity prices. The table below shows how much electricity is used.</p></noscript></div>
   <h2 class="h3x">How much electricity is used?</h2>
@@ -165,11 +165,11 @@ input[type=time]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding
   <details class="more"><summary>How we calculate</summary>
    <p>Cost per kWh = (spot price + mark-up + variable transmission fee + energy tax) × 1.25 for VAT. The spot price applies to each 15-minute period.</p>
    <p>Electricity from the grid = electricity into the battery ÷ 0.9. Charging time = electricity from the grid ÷ charging power. We assume the car charges at a steady power the whole time.</p>
-   <p><b>Straight away:</b> charging starts when the car is plugged in. <b>Cheapest start:</b> the continuous charge that costs the least and is ready on time. <b>Smart charging:</b> the cheapest 15-minute periods between plugging in and the ready time, even if they are not consecutive. This requires a car or wallbox that can be controlled by the electricity price.</p>
-   <p>Unless you enter your own figures, we use a mark-up of 6 öre/kWh and a variable transmission fee of 30 öre/kWh, excluding VAT, a charging power of 7 kW and a ready time of 07:00. Energy tax follows <a href="/en/guide-energy-tax">the rate for the year</a>. These are the same typical values as in <a href="/en/my-day">Calculate your day</a>.</p></details>
+   <p><b>Straight away:</b> charging starts when the car is plugged in. <b>Cheapest start:</b> the continuous charge that costs the least and is ready on time. <b>Smart charging:</b> the cheapest 15-minute periods between plugging in and the ready time, even if they are not consecutive. This requires a car or wallbox that can be controlled by the electricity price. The comparison between different times applies if you have a quarter-hourly or hourly price. The Swedish Energy Markets Inspectorate (Energimarknadsinspektionen) points out that control by the spot price requires a quarter-hourly price contract (kvartsprisavtal), and that a lower electricity supply cost can be outweighed by a higher capacity charge.</p>
+   <p>Unless you enter your own figures, we use a mark-up of 6 öre/kWh and a variable transmission fee of 30 öre/kWh, excluding VAT, a charging power of 7 kW and that the car is plugged in at 22:00 and needs to be ready at 07:00 the next day. You can choose other dates and times. Energy tax follows <a href="/en/guide-energy-tax">the rate for the year</a>. These are the same typical values as in <a href="/en/my-day">Calculate your day</a>.</p></details>
   <div class="box2"><h3>Want to calculate your whole day?</h3><p>With <a href="/en/my-day">Calculate your day</a> you can add EV charging together with heating, showers, laundry and cooking and see what the whole day is estimated to cost. More calculators are available under <a href="/en/calculators">Calculators</a>.</p></div>
   <h2 class="h3x">Sources</h2>
-  <ul class="src"><li><a href="https://www.elprisetjustnu.se/" rel="noopener" target="_blank">elprisetjustnu.se – Spot prices by price area (data from ENTSO-E)</a> <small class="sv-src">(source in Swedish)</small></li><li><a href="/en/guide-capacity-charges">Din Elvakt – Capacity charges</a></li><li><a href="/en/guide-energy-tax">Din Elvakt – Energy tax on electricity</a></li></ul>
+  <ul class="src"><li><a href="https://www.elprisetjustnu.se/" rel="noopener" target="_blank">elprisetjustnu.se – Spot prices by price area (data from ENTSO-E)</a> <small class="sv-src">(source in Swedish)</small></li><li><a href="https://ei.se/konsument/anvand-el-smartare/styr-din-elanvandning/styr-laddningen-av-din-elbil" rel="noopener" target="_blank">Swedish Energy Markets Inspectorate (Energimarknadsinspektionen) – Control the charging of your electric car</a> <small class="sv-src">(source in Swedish)</small></li><li><a href="https://elsakerhetsverket.se/privatpersoner/din-elanlaggning/bygga-och-renovera/installation-av-elbilsladdare" rel="noopener" target="_blank">Swedish National Electrical Safety Board (Elsäkerhetsverket) – Installing an EV charger</a> <small class="sv-src">(source in Swedish)</small></li><li><a href="/en/guide-capacity-charges">Din Elvakt – Capacity charges</a></li><li><a href="/en/guide-energy-tax">Din Elvakt – Energy tax on electricity</a></li></ul>
 </div></section>
 </main>
 <footer class="ft"><span>© 2026 Din Elvakt</span><a href="/en/about">About</a><a href="/en/privacy">Privacy</a><a href="/en/guide">Energy guide</a><span>Spot prices via elprisetjustnu.se (data from ENTSO-E)</span><span>Estimates – not financial advice</span></footer>
@@ -222,114 +222,132 @@ async function fetchDay(a,y,m,d){const r=await fetch(`https://www.elprisetjustnu
 const DEF={golv:{room:'bad',start:'06:00',end:'23:00',fm2:'',fw:''},tvatt:{start:'18:00',end:'20:00',n:'1',prog:''},tork:{start:'20:00',end:'21:30',n:'1'},disk:{start:'19:00',end:'21:00',n:'1'},ugn:{start:'17:00',end:'18:00'},mikro:{start:'12:00',min:'5'},
  dusch:{start:'07:00',pers:'1',min:'8'},tv:{start:'19:00',end:'22:00'},dator:{start:'19:00',end:'22:00'},laptop:{start:'09:00',end:'17:00'},damm:{start:'10:00',min:'20'},
  elbil:{start:'22:00',end:'06:00',kwh:'20',kw:''},varm:{start:'18:00',end:'23:00',kw:'1'},ljus:{room:'vard',start:'16:00',end:'23:00',lamps:'',w:''}};
-const DLOC='en-GB',T={hm:(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'),
+const DLOC='en-GB',T={hm:(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'),when:(d,t)=>`${d} ${t}`,
  area:'Price area',amount:'How much do you want to charge?',milU:'Swedish miles',kwhL:'kWh into the battery',kwhH:m=>`Often shown in the car’s app. In the calculation, 20 kWh is enough for about ${m} Swedish miles (${m*10} km).`,
  milL:'Swedish miles (1 mil = 10 km)',milH:k=>`We assume ${k} kWh into the battery per Swedish mile (10 km). In winter and on motorways, more is often used.`,
- kwL:'Charging power, kW',kwH:'An ordinary socket gives about 2.3 kW. A wallbox often gives 7–11 kW.',plugL:'Car plugged in',readyL:'Ready by',nightL:'Which night?',tonight:'Tonight',lastNight:'Last night',
- errTime:'Enter a valid time.',errRange:(a,b)=>`Enter a value between ${a} and ${b}.`,
- load:'Fetching electricity prices…',none:'The electricity prices could not be fetched right now. Please try again shortly.',fix:'Check the details above.',
- noTomorrow:'The charge continues after midnight, and tomorrow’s electricity prices are usually published after 13:00. Choose Last night to use the latest known prices, or come back after 13:00.',
+ kwL:'Charging power, kW',kwH:'A wallbox often gives 7 to 11 kW. The Swedish National Electrical Safety Board (Elsäkerhetsverket) recommends not charging electric cars regularly from ordinary wall sockets, as they are not designed for prolonged high loads.',
+ plugL:'When is the car plugged in?',readyL:'When does the car need to be ready?',date:'date',time:'time',
+ errTime:'Enter valid dates and times.',errOrder:'The ready time must be after the time the car is plugged in.',errLong:h=>`Choose a period of at most ${h} hours.`,errRange:(a,b)=>`Enter a value between ${a} and ${b}.`,
+ load:'Fetching electricity prices…',fix:'Check the details above.',
+ missing:'Electricity prices are missing for part of the chosen period. Tomorrow’s prices are usually published after 13:00. The calculation is shown when prices are available for the whole period.',
+ exBtn:'Show the latest complete period as an example',exH:'Historical example.',exP:(s,e,k)=>`The calculation below covers the same times ${k===1?'one day':k+' days'} earlier, ${s} to ${e}, using prices that have already passed. It is not advice for an upcoming charge.`,
+ exNone:'There is no complete period with prices in the past week.',
  short:k=>`The charge cannot be completed in the chosen time. About ${k} kWh can be charged, and the calculation applies to that amount.`,
- resL:(k,m,w,t)=>`Charging ${k} kWh (about ${m} Swedish miles) at ${w} kW from ${t} costs about`,perMil:v=>`That is about ${v} per Swedish mile (10 km).`,
- autoN:'Tomorrow’s electricity prices have not been published yet, so the calculator shows last night. Prices for tonight usually come after 13:00.',
- bestL:e=>`Cheapest continuous charge that is ready by ${e}`,at:'start at',
+ resL:(k,m,w)=>`Charging ${k} kWh (about ${m} Swedish miles) at ${w} kW straight away when the car is plugged in costs about`,perMil:v=>`That is about ${v} per Swedish mile (10 km).`,
+ bestL:e=>`Cheapest continuous charge that is ready by ${e}`,at:'start',
  smartL:e=>`Smart charging in the cheapest 15-minute periods before ${e}`,
- dateL:(s,e,n)=>`Electricity price for ${n}, ${s}–${e}.`,
+ period:(s,e)=>`The calculation covers ${s} to ${e}.`,
  incH:'What is included in the cost?',incGrid:(g,b)=>`Electricity from the grid (${b} kWh into the battery plus charging losses)`,incSpot:o=>`Consumption-weighted spot price during charging, ${o}/kWh`,
  incFee:v=>`Supplier mark-up (påslag), ${v} öre/kWh`,incNet:v=>`Variable transmission fee (överföringsavgift), ${v} öre/kWh`,incTax:v=>`Energy tax (energiskatt), ${v} öre/kWh`,incVat:'VAT 25%',incTot:'Total if you charge straight away',
  fixed:'Fixed fees, such as the supplier’s monthly fee and the fixed grid fee, are not included. The cost applies to charging at home on your own electricity contract.',
+ contract:'The comparison between different charging times applies if you have a quarter-hourly or hourly price (kvartspris or timpris). With a variable monthly price (rörligt månadspris), the time of day you charge does not affect your electricity supply cost.',
  save:(t,b,s,p,hb)=>`${hb?`If you start charging at ${t} instead, you save about <b>${b}</b>. `:''}With smart charging you save about <b>${s}</b> compared with charging straight away (about ${p}%). Smart charging requires a car or wallbox that can be controlled by the electricity price.`,
- saveNo:'Charging straight away is already as cheap as the cheapest times in the chosen window.',
- effH:'Keep the capacity charge in mind',effP:'If your grid company has a capacity charge (effektavgift), charging at high power while other things in the house are running can create a higher peak. Your grid fee may then go up. Charge at lower power or when other appliances are off. <a href="/en/guide-capacity-charges">Read more about capacity charges</a>.',
+ saveNo:'Charging straight away is already as cheap as the cheapest times in the chosen period.',
+ saveNote:'The saving applies to the variable electricity cost. Any change in the capacity charge (effektavgift) is not included.',
+ effH:'Keep the capacity charge in mind',effP:'If your grid company has a capacity charge (effektavgift), charging at high power while other things in the house are running can create a higher peak. Your grid fee may then go up and eat into the saving. <a href="/en/guide-capacity-charges">Read more about capacity charges</a>.',
  editH:'Change mark-up, transmission fee and energy tax',editP:(f,n)=>`Unless you change anything, we use a mark-up of ${f} öre/kWh and a variable transmission fee of ${n} öre/kWh, both excluding VAT. You can find your own figures on your electricity bill.`,
  feeL:'Supplier mark-up, öre/kWh excl. VAT',netL:'Variable transmission fee, öre/kWh excl. VAT',taxL:'Energy tax',taxN:'Standard',taxR:'Reduced',
  editSave:'The values are only saved in your browser and are also used in Calculate your day and the other calculators.',
  areaH:k=>`The same charge in every price area (${k} kWh)`,colDirect:t=>`Straight away from ${t}`,colBest:'Cheapest start',colSmart:'Smart charging',
  areaN:e=>`Cheapest start and smart charging apply to charging that is ready by ${e}. Smart charging uses the cheapest 15-minute periods, even if they are not consecutive.`,
  src:t=>`Spot prices from elprisetjustnu.se (data from ENTSO-E), fetched at ${t}. The price is set for each 15-minute period the day before.`};
-const $=id=>document.getElementById(id),AREAS=['SE1','SE2','SE3','SE4'],Q=9e5,M=6e4;
+const $=id=>document.getElementById(id),AREAS=['SE1','SE2','SE3','SE4'],Q=9e5,M=6e4,MAXH=72,EXBACK=7;
 const n2=v=>v.toLocaleString(DLOC,{minimumFractionDigits:2,maximumFractionDigits:2});
 const n1=v=>v.toLocaleString(DLOC,{minimumFractionDigits:1,maximumFractionDigits:1});
 const n0=v=>v.toLocaleString(DLOC,{maximumFractionDigits:1});
 const kr=v=>(v>=100?Math.round(v).toLocaleString(DLOC):n2(v))+' kr',ore=v=>n1(v*100)+' öre';
 const hm=t=>{const p=parts(t);return T.hm(+p.hour%24,+p.minute)};
+const dm=t=>{const p=parts(t);return new Date(Date.UTC(+p.year,p.month-1,+p.day,12)).toLocaleDateString(DLOC,{day:'numeric',month:'short',timeZone:'UTC'})};
+const when=t=>T.when(dm(t),hm(t));
 const parseT=s=>/^\d{2}:\d{2}$/.test(s||'')?[+s.slice(0,2),+s.slice(3)]:null;
+const parseD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?[+s.slice(0,4),+s.slice(5,7),+s.slice(8)]:null;
+const dstr=(y,m,d)=>{const u=new Date(Date.UTC(y,m-1,d));return u.toISOString().slice(0,10)};
+const shiftD=(s,k)=>{const d=parseD(s);return dstr(d[0],d[1],d[2]+k)};
+const today=()=>{const p=parts(Date.now());return dstr(+p.year,+p.month,+p.day)};
 const num=(v,lo,hi)=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>=lo&&x<=hi?x:null};
 const calc0=store.get('ek_calc',{})||{};
 const S={area:AREAS.includes(store.get('ek_area','SE3'))?store.get('ek_area','SE3'):'SE3',mode:'kwh',kwh:String(DEF.elbil.kwh),mil:String(+DEF.elbil.kwh/CFG.ev.mil),kw:String(CFG.ev.kw),
- plug:DEF.elbil.start,ready:String(CFG.evReady).padStart(2,'0')+':00',night:0,
+ plugD:today(),plug:DEF.elbil.start,readyD:shiftD(today(),1),ready:String(CFG.evReady).padStart(2,'0')+':00',ex:false,exK:0,
  fee:calc0.fee!=null&&calc0.fee!==''?String(calc0.fee):String(CFG.fee),net:calc0.net!=null&&calc0.net!==''?String(calc0.net):String(CFG.net),
  tax:(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})()};
 S.edit=S.fee!==String(CFG.fee)||S.net!==String(CFG.net)||S.tax!=='normal';
-let PR={state:'load',map:{},at:null},auto=true;
-function days(){const p=parts(Date.now()),y=+p.year,m=+p.month,d=+p.day,out=[];for(let k=-1;k<2;k++){const u=new Date(Date.UTC(y,m-1,d+k));out.push([u.getUTCFullYear(),u.getUTCMonth()+1,u.getUTCDate()])}return out}
-async function load(){const ds=days(),map={};
- await Promise.all(AREAS.map(async a=>{const m=new Map();for(const d of ds){try{for(const [t,v] of await fetchDay(a,...d))if(isFinite(v))m.set(t,v)}catch(e){}}map[a]=m}));
- PR={state:Object.values(map).some(m=>m.size)?'ok':'none',map,at:Date.now()};
- if(auto&&!win(S.area).priced)S.night=-1;render()}
-const spot=(a,t)=>{const m=PR.map[a];if(!m)return null;const v=m.get(t-((t%Q)+Q)%Q);return v==null?null:v};
+const PR={map:Object.fromEntries(AREAS.map(a=>[a,new Map()])),done:new Set(),busy:0,fail:0,at:null};
+async function ensure(dates){const todo=[];for(const d of dates)for(const a of AREAS){const k=a+'|'+d;if(!PR.done.has(k)){PR.done.add(k);todo.push([a,d])}}
+ if(!todo.length)return;PR.busy++;render();
+ await Promise.all(todo.map(async([a,d])=>{try{const p=parseD(d);for(const [t,v] of await fetchDay(a,p[0],p[1],p[2]))if(isFinite(v))PR.map[a].set(t,v)}catch(e){PR.fail++}}));
+ PR.busy--;PR.at=Date.now();render()}
+const spot=(a,t)=>{const v=PR.map[a].get(t-((t%Q)+Q)%Q);return v==null?null:v};
 const fee=()=>Math.max(0,parseFloat(String(S.fee).replace(',','.'))||0)/100,net=()=>Math.max(0,parseFloat(String(S.net).replace(',','.'))||0)/100;
 const tax=()=>S.tax==='north'?taxPair()[1]:taxPair()[0];
 function inp(){const kw=num(S.kw,1,22),bat=S.mode==='mil'?(num(S.mil,1,100)!=null?num(S.mil,1,100)*CFG.ev.mil:null):num(S.kwh,1,150);
  return {kw,bat,grid:bat!=null?bat/CFG.ev.eff:null,ok:kw!=null&&bat!=null}}
-function win(a){const ds=days(),d0=ds[1+S.night],d1=ds[2+S.night],p=parseT(S.plug),r=parseT(S.ready);if(!p||!r)return {bad:true};
- const s=local(d0[0],d0[1],d0[2],p[0],p[1]),e0=local(d0[0],d0[1],d0[2],r[0],r[1]),e=e0>s?e0:local(d1[0],d1[1],d1[2],r[0],r[1]);
- let priced=true;for(let t=s;t<e;t+=Q)if(spot(a||S.area,t)==null){priced=false;break}return {s,e,priced}}
+function win(k=0){const pd=parseD(S.plugD),rd=parseD(S.readyD),p=parseT(S.plug),r=parseT(S.ready);if(!pd||!rd||!p||!r)return {err:T.errTime};
+ const s=local(pd[0],pd[1],pd[2]-k,p[0],p[1]),e=local(rd[0],rd[1],rd[2]-k,r[0],r[1]);
+ if(e<=s)return {err:T.errOrder};if(e-s>MAXH*36e5)return {err:T.errLong(MAXH)};
+ const dates=[];for(let d=shiftD(S.plugD,-k);d<=shiftD(S.readyD,-k);d=shiftD(d,1))dates.push(d);return {s,e,dates,k}}
+const priced=(a,W)=>{for(let t=Math.floor(W.s/Q)*Q;t<W.e;t+=Q)if(spot(a,t)==null)return false;return true};
 function costOf(a,chunks){let sp=0,E=0;for(const [t,k] of chunks){const v=spot(a,t);if(v==null)return null;sp+=k*v;E+=k}
  const c={spot:sp,fee:E*fee(),net:E*net(),tax:E*tax(),E};const ex=c.spot+c.fee+c.net+c.tax;c.vat=ex*(VAT-1);c.tot=ex*VAT;c.avg=sp/E;return c}
 function flat(s,E,kw){const out=[],per=kw/60;let left=E,t=s;while(left>1e-9){const k=Math.min(per,left);out.push([t,k]);left-=k;t+=M}return out}
-function plan(a){const I=inp(),W=win(a);if(!I.ok||W.bad)return null;const dur=Math.ceil(I.grid/I.kw*60)*M,room=W.e-W.s;
+function plan(a,W){const I=inp();if(!I.ok||W.err||!priced(a,W))return null;const dur=Math.ceil(I.grid/I.kw*60)*M,room=W.e-W.s;
  const fits=dur<=room,E=fits?I.grid:I.kw*room/36e5;
  const direct=costOf(a,flat(W.s,E,I.kw));
  let best=null;if(fits)for(let s=Math.ceil(W.s/Q)*Q;s+dur<=W.e;s+=Q){const c=costOf(a,flat(s,E,I.kw));if(c&&(!best||c.tot<best.c.tot-1e-9))best={s,c}}
- let smart=null;{const qs=[];for(let t=Math.floor(W.s/Q)*Q;t<W.e;t+=Q){const from=Math.max(t,W.s),to=Math.min(t+Q,W.e);if(to>from)qs.push({t:from,m:(to-from)/M,v:spot(a,t)})}
-  if(qs.every(q=>q.v!=null)){qs.sort((x,y)=>x.v-y.v||x.t-y.t);let left=E;const ch=[];const used=[];for(const q of qs){if(left<=1e-9)break;const k=Math.min(left,I.kw*q.m/60);ch.push([q.t,k]);used.push(q.t);left-=k}
-   smart={c:costOf(a,ch),first:Math.min(...used),last:Math.max(...used),n:used.length}}}
- return {I,W,dur,fits,E,direct,best,smart}}
+ const qs=[];for(let t=Math.floor(W.s/Q)*Q;t<W.e;t+=Q){const from=Math.max(t,W.s),to=Math.min(t+Q,W.e);if(to>from)qs.push({t:from,m:(to-from)/M,v:spot(a,t)})}
+ qs.sort((x,y)=>x.v-y.v||x.t-y.t);let left=E;const ch=[];for(const q of qs){if(left<=1e-9)break;const k=Math.min(left,I.kw*q.m/60);ch.push([q.t,k]);left-=k}
+ return {I,W,fits,E,direct,best,smart:costOf(a,ch)}}
 const seg=(k,val,o,lab)=>`<div class="seg" role="group" aria-label="${lab}">${o.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join('')}</div>`;
 const line=(l,v)=>`<div class="line"><span>${l}</span><span>${v}</span></div>`;
-const tin=(id,k,lab)=>`<div><label for="${id}">${lab}</label><input type="time" id="${id}" data-k="${k}" step="900" value="${S[k]}"${parseT(S[k])?'':' class="bad"'}>${parseT(S[k])?'':`<p class="err">${T.errTime}</p>`}</div>`;
+const dt=(kd,kt,lab)=>`<div><span class="lab">${lab}</span><div class="dt"><input type="date" id="e${kd}" data-k="${kd}" value="${S[kd]}" aria-label="${lab} – ${T.date}"${parseD(S[kd])?'':' class="bad"'}><input type="time" id="e${kt}" data-k="${kt}" step="900" value="${S[kt]}" aria-label="${lab} – ${T.time}"${parseT(S[kt])?'':' class="bad"'}></div></div>`;
 const nin=(id,k,lab,lo,hi,st,hint)=>{const ok=num(S[k],lo,hi)!=null;return `<div><label for="${id}">${lab}</label><input type="number" id="${id}" data-k="${k}" min="${lo}" max="${hi}" step="${st}" inputmode="decimal" value="${S[k]}"${ok?'':' class="bad"'}>${ok?'':`<p class="err">${T.errRange(lo,hi)}</p>`}${hint?`<p class="hint">${hint}</p>`:''}</div>`};
-function render(){const box=$('ecalc');if(!box)return;const a=S.area,ok=PR.state==='ok',P=ok?plan(a):null,I=inp(),W=win(a);
+function exampleK(){const W0=win();if(W0.err)return 0;for(let k=1;k<=EXBACK;k++){const W=win(k);if(priced(S.area,W))return k}return 0}
+function render(){const box=$('ecalc');if(!box)return;const a=S.area,I=inp(),W0=win();
  let h=`<div class="fgrid">
   <div><label>${T.area}</label>${seg('area',a,AREAS.map(x=>[x,x]),T.area)}</div>
   <div><label>${T.amount}</label>${seg('mode',S.mode,[['kwh','kWh'],['mil',T.milU]],T.amount)}</div>
   ${S.mode==='kwh'?nin('ekwh','kwh',T.kwhL,1,150,1,T.kwhH(n0(20/CFG.ev.mil))):nin('emil','mil',T.milL,1,100,1,T.milH(n0(CFG.ev.mil)))}
   ${nin('ekw','kw',T.kwL,1,22,0.1,T.kwH)}
-  ${tin('eplug','plug',T.plugL)}${tin('eready','ready',T.readyL)}
-  <div><label>${T.nightL}</label>${seg('night',S.night,[[0,T.tonight],[-1,T.lastNight]],T.nightL)}</div></div>`;
- if(PR.state==='load')h+=`<p class="note" role="status">${T.load}</p>`;
- else if(!ok)h+=`<p class="warn3">${T.none}</p>`;
- else if(!P)h+=`<p class="warn3">${T.fix}</p>`;
- else if(!W.priced&&S.night===0)h+=`<p class="warn3">${T.noTomorrow}</p>`;
- else{const D=P.direct,Bc=P.best,Sm=P.smart&&P.smart.c,per=D?D.tot/(P.E*CFG.ev.eff/CFG.ev.mil):null;
-  h+=`${auto&&S.night===-1?`<p class="note">${T.autoN}</p>`:''}${P.fits?'':`<p class="warn3">${T.short(n0(P.E*CFG.ev.eff))}</p>`}
-  <div class="res" style="margin-top:18px"><div class="ro"><span class="lbl">${T.resL(n0(P.E*CFG.ev.eff),n0(P.E*CFG.ev.eff/CFG.ev.mil),n0(I.kw),hm(P.W.s))}</span><span class="v">${D?kr(D.tot):'–'}</span>
+  ${dt('plugD','plug',T.plugL)}${dt('readyD','ready',T.readyL)}</div>`;
+ let W=W0;const has=!W0.err&&priced(a,W0);
+ if(W0.err)h+=`<p class="warn3">${W0.err}</p>`;
+ else if(!I.ok)h+=`<p class="warn3">${T.fix}</p>`;
+ else if(PR.busy&&!has)h+=`<p class="note" role="status">${T.load}</p>`;
+ else if(!has){h+=`<p class="warn3">${T.missing}</p>`;
+  if(!S.ex)h+=`<div class="nav2" style="margin-top:8px"><button type="button" class="btn ghost" id="exBtn">${T.exBtn}</button></div>`;
+  else{const k=exampleK();if(k){W=win(k)}else{h+=`<p class="note">${PR.busy?T.load:T.exNone}</p>`;W=null}}}
+ const P=W&&!W.err&&I.ok&&(has||S.ex)?plan(a,W):null;
+ if(P){const D=P.direct,Bc=P.best,Sm=P.smart,per=D?D.tot/(P.E*CFG.ev.eff/CFG.ev.mil):null,hist=W.k>0;
+  h+=`${hist?`<div class="exb"><b>${T.exH}</b> ${T.exP(when(W.s),when(W.e),W.k)}</div>`:''}${P.fits?'':`<p class="warn3">${T.short(n0(P.E*CFG.ev.eff))}</p>`}
+  <div class="res" style="margin-top:18px"><div class="ro"><span class="lbl">${T.resL(n0(P.E*CFG.ev.eff),n0(P.E*CFG.ev.eff/CFG.ev.mil),n0(I.kw))}</span><span class="v">${D?kr(D.tot):'–'}</span>
    ${per!=null?`<span class="lbl" style="margin-top:6px">${T.perMil(kr(per))}</span>`:''}
-   ${Bc?`<span class="lbl" style="margin-top:10px">${T.bestL(hm(P.W.e))}</span><span class="v2">${T.at} ${hm(Bc.s)} · ${kr(Bc.c.tot)}</span>`:''}
-   ${Sm?`<span class="lbl" style="margin-top:10px">${T.smartL(hm(P.W.e))}</span><span class="v2">${kr(Sm.tot)}</span>`:''}
-   <p>${T.dateL(hm(P.W.s),hm(P.W.e),S.night===0?T.tonight.toLowerCase():T.lastNight.toLowerCase())}</p></div>
+   ${Bc?`<span class="lbl" style="margin-top:10px">${T.bestL(when(W.e))}</span><span class="v2">${T.at} ${when(Bc.s)} · ${kr(Bc.c.tot)}</span>`:''}
+   ${Sm?`<span class="lbl" style="margin-top:10px">${T.smartL(when(W.e))}</span><span class="v2">${kr(Sm.tot)}</span>`:''}
+   <p><b>${hist?T.exH+' ':''}${T.period(when(W.s),when(W.e))}</b></p></div>
    <div class="lines"><h3>${T.incH}</h3>${D?line(T.incGrid(n0(P.E),n0(P.E*CFG.ev.eff)),n1(P.E)+' kWh')+line(T.incSpot(ore(D.avg)),kr(D.spot))+line(T.incFee(n1(fee()*100)),kr(D.fee))+line(T.incNet(n1(net()*100)),kr(D.net))+line(T.incTax(n1(tax()*100)),kr(D.tax))+line(T.incVat,kr(D.vat))+line('<b>'+T.incTot+'</b>','<b>'+kr(D.tot)+'</b>'):''}
-   <p class="note" style="margin:10px 0 4px">${T.fixed}</p></div></div>`;
-  if(D&&(Bc||Sm)){const sb=Bc?D.tot-Bc.c.tot:0,ss=Sm?D.tot-Sm.tot:0;h+=`<div class="sv">${sb>=.005||ss>=.005?T.save(Bc?hm(Bc.s):'',kr(Math.max(0,sb)),kr(Math.max(0,ss)),Math.round(Math.max(sb,ss)/D.tot*100),!!Bc):T.saveNo}</div>`}
+   <p class="note" style="margin:10px 0 4px">${T.fixed}</p></div></div>
+  <div class="info">${T.contract}</div>`;
+  if(D){const sb=Bc?D.tot-Bc.c.tot:0,ss=Sm?D.tot-Sm.tot:0;h+=`<div class="sv">${sb>=.005||ss>=.005?T.save(Bc?when(Bc.s):'',kr(Math.max(0,sb)),kr(Math.max(0,ss)),Math.round(Math.max(sb,ss)/D.tot*100),!!Bc&&sb>=.005):T.saveNo}</div><p class="note" style="margin-top:6px">${T.saveNote}</p>`}
   h+=`<div class="box2"><h3>${T.effH}</h3><p>${T.effP}</p></div>`;
   h+=`<details class="more" id="eedit"${S.edit?' open':''}><summary>${T.editH}</summary><p class="hint">${T.editP(n1(CFG.fee),n1(CFG.net))}</p>
    <div class="fgrid"><div><label for="efee">${T.feeL}</label><input type="number" id="efee" data-k="fee" min="0" step="0.1" inputmode="decimal" value="${S.fee}"></div>
    <div><label for="enet">${T.netL}</label><input type="number" id="enet" data-k="net" min="0" step="0.1" inputmode="decimal" value="${S.net}"></div>
    <div><label for="etax">${T.taxL}</label><select id="etax" data-k="tax"><option value="normal"${S.tax!=='north'?' selected':''}>${T.taxN}: ${n1(taxPair()[0]*100)} öre/kWh</option><option value="north"${S.tax==='north'?' selected':''}>${T.taxR}: ${n1(taxPair()[1]*100)} öre/kWh</option></select></div></div>
    <p class="hint">${T.editSave}</p></details>`;
-  h+=`<h2 class="h3x">${T.areaH(n0(P.E*CFG.ev.eff))}</h2><div class="tblw"><table class="wt"><thead><tr><th>${T.area}</th><th>${T.colDirect(hm(P.W.s))}</th><th>${T.colBest}</th><th>${T.colSmart}</th></tr></thead><tbody>${AREAS.map(x=>{const q=plan(x);
-    return `<tr${x===a?' class="me"':''}><th scope="row">${x}</th><td>${q&&q.direct?kr(q.direct.tot):'–'}</td><td>${q&&q.best?`${kr(q.best.c.tot)} <small>${T.at} ${hm(q.best.s)}</small>`:'–'}</td><td>${q&&q.smart&&q.smart.c?kr(q.smart.c.tot):'–'}</td></tr>`}).join('')}</tbody></table></div>
-   <p class="note">${T.areaN(hm(P.W.e))}</p>`;
-  h+=`<p class="note">${T.src(hm(PR.at))}</p>`}
+  h+=`<h2 class="h3x">${T.areaH(n0(P.E*CFG.ev.eff))}</h2><div class="tblw"><table class="wt"><thead><tr><th>${T.area}</th><th>${T.colDirect(when(W.s))}</th><th>${T.colBest}</th><th>${T.colSmart}</th></tr></thead><tbody>${AREAS.map(x=>{const q=plan(x,W);
+    return `<tr${x===a?' class="me"':''}><th scope="row">${x}</th><td>${q&&q.direct?kr(q.direct.tot):'–'}</td><td>${q&&q.best?`${kr(q.best.c.tot)} <small>${T.at} ${when(q.best.s)}</small>`:'–'}</td><td>${q&&q.smart?kr(q.smart.tot):'–'}</td></tr>`}).join('')}</tbody></table></div>
+   <p class="note">${T.areaN(when(W.e))} ${T.period(when(W.s),when(W.e))}</p>`;
+  if(PR.at)h+=`<p class="note">${T.src(hm(PR.at))}</p>`}
  box.innerHTML=h}
-document.addEventListener('click',e=>{const b=e.target.closest('#ecalc button[data-k]');if(!b)return;const k=b.dataset.k;
- if(k==='area'){S.area=b.dataset.v;store.set('ek_area',S.area)}else if(k==='night'){S.night=+b.dataset.v;auto=false}else S[k]=b.dataset.v;render()});
+function refresh(){const W=win();if(!W.err)ensure(W.dates);render()}
+async function loadExample(){for(let k=1;k<=EXBACK;k++){const W=win(k);if(W.err)return;await ensure(W.dates);if(priced(S.area,W))break}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('#ecalc button');if(!b)return;
+ if(b.id==='exBtn'){S.ex=true;render();loadExample();return}
+ const k=b.dataset.k;if(!k)return;if(k==='area'){S.area=b.dataset.v;store.set('ek_area',S.area);if(S.ex)loadExample()}else S[k]=b.dataset.v;render()});
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('#ecalc')||!el.dataset.k)return;const k=el.dataset.k;S[k]=el.value;
  if(k==='fee'||k==='net'){const c=store.get('ek_calc',{})||{};c[k]=el.value;store.set('ek_calc',c)}if(k==='tax')store.set('ek_tax',el.value);
- render();const n=$(el.id);if(n)n.focus()});
+ if(['plugD','plug','readyD','ready'].includes(k)){S.ex=false;refresh()}else render();const n=$(el.id);if(n)n.focus()});
 addEventListener('toggle',e=>{if(e.target.id==='eedit')S.edit=e.target.open},true);
-render();load();
+refresh();
 }
 </script>
 <script>(function(){var h=location.hash,k='va-disable';try{if(h==='#ingen-statistik'){localStorage.setItem(k,'1');history.replaceState(null,'',location.pathname+location.search)}else if(h==='#med-statistik'){localStorage.removeItem(k);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(ev){try{if(localStorage.getItem(k))return null}catch(e){}return ev});if(h==='#ingen-statistik'||h==='#med-statistik')addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=h==='#ingen-statistik'?'Your visits are no longer counted in the statistics on this device.':'Your visits are counted in the statistics again.';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f7a55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px system-ui;z-index:99;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})})();</script>
