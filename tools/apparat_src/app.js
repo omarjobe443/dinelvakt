@@ -26,12 +26,14 @@ const S={area:AREAS.includes(store.get('ek_area','SE3'))?store.get('ek_area','SE
  fee:calc0.fee!=null&&calc0.fee!==''?String(calc0.fee):String(CFG.fee),net:calc0.net!=null&&calc0.net!==''?String(calc0.net):String(CFG.net),
  tax:(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})()};
 S.edit=S.fee!==String(CFG.fee)||S.net!==String(CFG.net)||S.tax!=='normal';
-const OWN={id:'own',m:'w',w:null,t:1,u:'h',cnt:1,per:'d'};
+const OWN={id:'own',m:'w',w:null,t:1,u:'h',cnt:1,per:'d',ex:true};
 const app=()=>APPS.find(a=>a.id===S.app)||APPS[0];
 const vr=()=>S.mode==='own'?OWN:(app().v.find(x=>x.id===S.v)||app().v[0]);
 // Fyll fälten med apparatens normalvärden (tomma fält där det saknas ett tillförlitligt värde)
 function reset(){const V=vr();S.w=V.w!=null?String(V.w):'';S.kwh=V.kwh!=null?String(V.kwh):'';S.yr=V.yr!=null?String(V.yr):'';
- S.L=V.L!=null?String(V.L):'';S.t=V.t!=null?String(V.t):'';S.n=String(V.cnt||1);S.per=V.per||'d';S.share=''}
+ S.L=V.L!=null?String(V.L):'';S.per=V.per||'d';S.share='';
+ // Apparater utan tillförlitligt normalvärde: tid och antal visas bara som exempel i fälten tills användaren fyller i dem
+ S.t=V.ex||V.t==null?'':String(V.t);S.n=V.ex?'':String(V.cnt||1);if(V.m==='yr')S.pm='avg'}
 (function(){const h=decodeURIComponent(location.hash.slice(1));if(h==='egna'||h==='own')S.mode='own';else{const a=APPS.find(x=>x.id===h||x.v.some(v=>v.id===h));if(a){S.app=a.id;const v=a.v.find(v=>v.id===h);S.v=v?v.id:a.v[0].id}}})();
 reset();
 function setHash(){try{history.replaceState(null,'','#'+(S.mode==='own'?T.ownHash:(app().v.length>1?S.v:S.app)))}catch(e){}}
@@ -65,20 +67,20 @@ function inp(){const V=vr(),e={},g=(k,L)=>{const x=num(S[k],L[0],L[1]);if(x==nul
  else if(V.m==='kettle'){const L=g('L',LIM.L);if(L!=null&&h!=null){E=L*KETTLE;dur=h*36e5}}
  else if(V.m==='yr'){const y=g('yr',LIM.yr);if(y!=null){E=y/365;dur=864e5;perDay=1}}
  const ok=!Object.keys(e).length&&E!=null;return {ok,e,E,dur,perDay,upper,full,V,cont:V.m==='yr'}}
-function win(I){if(S.pm!=='at')return null;const d=parseD(S.d);if(!d)return {err:T.errTime};
+function win(I){if(S.pm!=='at'||I.cont)return null;const d=parseD(S.d);if(!d)return {err:T.errTime};
  if(I.cont)return {s:local(d[0],d[1],d[2],0,0),e:local(d[0],d[1],d[2]+1,0,0)};
  const t=parseT(S.tm);if(!t)return {err:T.errTime};const s=local(d[0],d[1],d[2],t[0],t[1]);return {s,e:s+I.dur}}
 function winDates(W){const out=[];for(let d=ymd(W.s);d<=ymd(W.e-1);d=shiftD(d,1))out.push(d);return out}
 const seg=(k,val,o,lab)=>`<div class="seg" role="group" aria-label="${lab}">${o.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join('')}</div>`;
 const line=(l,v)=>`<div class="line"><span>${l}</span><span>${v}</span></div>`;
-const nin=(k,lab,step,hint,err)=>{const bad=err&&err!==T.errNeed;return `<div><label for="a_${k}">${lab}</label><input type="number" id="a_${k}" data-k="${k}" min="0" step="${step}" inputmode="decimal" value="${S[k]}"${bad?' class="bad" aria-invalid="true"':''}>${bad?`<p class="err">${err}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}</div>`};
+const nin=(k,lab,step,hint,err,ph)=>{const bad=err&&err!==T.errNeed;return `<div><label for="a_${k}">${lab}</label><input type="number" id="a_${k}" data-k="${k}" min="0" step="${step}" inputmode="decimal" value="${S[k]}"${ph!=null?` placeholder="${T.ex(ph)}"`:''}${bad?' class="bad" aria-invalid="true"':''}>${bad?`<p class="err">${err}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}</div>`};
 function fields(I){const V=I.V,e=I.e,h=[];
  if(V.m==='w'||V.m==='thermo')h.push(nin('w',T.wL,1,S.mode==='own'?T.wOwnH:(V.w!=null?T.defH(V):T.wNeedH(V)),e.w));
  if(V.m==='run')h.push(nin('kwh',T.kwhL,0.01,V.kwh!=null?T.defH(V):T.kwhNeedH(V),e.kwh));
  if(V.m==='yr')h.push(nin('yr',T.yrL,1,T.defH(V),e.yr));
  if(V.m==='kettle')h.push(nin('L',T.LL,0.1,T.LH(n2(KETTLE)),e.L));
- if(V.m!=='yr'){h.push(nin('t',V.u==='min'?T.tMin(V.m):T.tH(V.m),V.u==='min'?1:0.25,V.m==='run'?T.runTH:'',e.t));
-  h.push(`<div><label for="a_n">${T.nL}</label><div class="dt nper"><input type="number" id="a_n" data-k="n" min="1" step="1" inputmode="numeric" value="${S.n}"${e.n&&e.n!==T.errNeed?' class="bad"':''}><select id="a_per" data-k="per" aria-label="${T.perL}">${[['d',T.perD],['w',T.perW],['m',T.perM]].map(([v,l])=>`<option value="${v}"${S.per===v?' selected':''}>${l}</option>`).join('')}</select></div>${e.n&&e.n!==T.errNeed?`<p class="err">${e.n}</p>`:''}</div>`)}
+ if(V.m!=='yr'){h.push(nin('t',V.u==='min'?T.tMin(V.m):T.tH(V.m),V.u==='min'?1:0.25,V.m==='run'?T.runTH:'',e.t,V.ex&&V.t!=null?String(V.t).replace('.',DLOC==='sv-SE'?',':'.'):null));
+  h.push(`<div><label for="a_n">${T.nL}</label><div class="dt nper"><input type="number" id="a_n" data-k="n" min="1" step="1" inputmode="numeric" value="${S.n}"${V.ex?` placeholder="${T.ex(V.cnt||1)}"`:''}${e.n&&e.n!==T.errNeed?' class="bad"':''}><select id="a_per" data-k="per" aria-label="${T.perL}">${[['d',T.perD(S.n)],['w',T.perW(S.n)],['m',T.perM(S.n)]].map(([v,l])=>`<option value="${v}"${S.per===v?' selected':''}>${l}</option>`).join('')}</select></div>${e.n&&e.n!==T.errNeed?`<p class="err">${e.n}</p>`:''}</div>`)}
  if(V.m==='thermo'||S.mode==='own')h.push(nin('share',T.shL,1,S.mode==='own'?T.shOwnH:T.shH,e.share));
  return h.join('')}
 function render(){const box=$('acalc');if(!box)return;const a=S.area,I=inp(),A=app(),V=I.V;
@@ -87,12 +89,12 @@ function render(){const box=$('acalc');if(!box)return;const a=S.area,I=inp(),A=a
   if(A.v.length>1)h+=`<div class="full"><label>${T.varL}</label>${seg('v',V.id,A.v.map(x=>[x.id,x.n]),T.varL)}</div>`}
  h+=fields(I);
  h+=`<div class="full"><label>${T.area}</label>${seg('area',a,AREAS.map(x=>[x,x]),T.area)}</div>
-  <div class="full"><label>${T.pmL}</label>${seg('pm',S.pm,[['avg',T.pmAvg],['at',I.cont?T.pmDay:T.pmAt]],T.pmL)}</div>`;
- if(S.pm==='at')h+=`<div class="full"><span class="lab">${I.cont?T.dayL:T.startL}</span><div class="dt"><input type="date" id="a_d" data-k="d" value="${S.d}" aria-label="${T.date}"${parseD(S.d)?'':' class="bad"'}>${I.cont?'':`<input type="time" id="a_tm" data-k="tm" step="900" value="${S.tm}" aria-label="${T.time}"${parseT(S.tm)?'':' class="bad"'}>`}</div></div>`;
+  ${I.cont?'':`<div class="full"><label>${T.pmL}</label>${seg('pm',S.pm,[['avg',monSpan().prev?T.pmPrev:T.pmAvg],['at',T.pmAt]],T.pmL)}</div>`}`;
+ if(S.pm==='at'&&!I.cont)h+=`<div class="full"><span class="lab">${T.startL}</span><div class="dt"><input type="date" id="a_d" data-k="d" value="${S.d}" aria-label="${T.date}"${parseD(S.d)?'':' class="bad"'}><input type="time" id="a_tm" data-k="tm" step="900" value="${S.tm}" aria-label="${T.time}"${parseT(S.tm)?'':' class="bad"'}></div></div>`;
  h+=`</div>`;
  if(V.note)h+=`<p class="info">${V.note}</p>`;
  const mon=monAvg(a);let W=null,at=null,wmiss=false;
- if(I.ok&&S.pm==='at'){W=win(I);if(!W.err){if(W.e-W.s>864e5)W={err:T.errLong};else{at=costOf(a,W.s,W.e-W.s,I.E);wmiss=!at}}}
+ if(I.ok&&S.pm==='at'&&!I.cont){W=win(I);if(!W.err){if(W.e-W.s>864e5)W={err:T.errLong};else{at=costOf(a,W.s,W.e-W.s,I.E);wmiss=!at}}}
  if(!I.ok)h+=`<p class="warn3">${T.fix}</p>`;
  else if(W&&W.err)h+=`<p class="warn3">${W.err}</p>`;
  else if(!mon&&PR.busy)h+=`<p class="note" role="status">${T.load}</p>`;
@@ -100,18 +102,18 @@ function render(){const box=$('acalc');if(!box)return;const a=S.area,I=inp(),A=a
  else{const u=at||atAvg(I.E,mon.avg),day=I.E*I.perDay,ca=atAvg(day,mon.avg),yr=ca.tot*365,mo=yr/12,up=I.upper?T.upTo+' ':'';
   const perL=I.cont?T.perDayL:T.perUseL;
   if(wmiss)h+=`<p class="warn3">${PR.busy?T.load:T.missing}</p>`;
-  h+=`<div class="res" style="margin-top:18px"><div class="ro"><span class="lbl">${perL(at?(I.cont?T.onDay(dm(W.s)):T.atTime(when(W.s),hm(W.e))):T.atAvgL)}</span><span class="v">${up}${kr(u.tot)}</span>
+  h+=`<div class="res" style="margin-top:18px"><div class="ro"><span class="lbl">${perL(at?T.atTime(when(W.s),hm(W.e)):T.atAvgL(mon.prev))}</span><span class="v">${up}${kr(u.tot)}</span>
    <span class="lbl" style="margin-top:6px">${up}${nk(I.E)} kWh</span>
    ${I.upper||I.full?`<p class="note" style="margin-top:8px">${I.full?T.upOwn:T.upNote}</p>`:''}</div>
-   <div class="lines"><h3>${T.sumH}</h3><div class="tblw"><table class="wt"><thead><tr><th></th><th>kWh</th><th>${T.cost}</th></tr></thead><tbody>
+   <div class="lines"><h3>${T.sumH(I.cont)}</h3><div class="tblw"><table class="wt"><thead><tr><th></th><th>kWh</th><th>${T.cost}</th></tr></thead><tbody>
     ${I.cont?'':`<tr><th scope="row">${T.rUse}</th><td>${up}${nk(I.E)}</td><td>${up}${kr(atAvg(I.E,mon.avg).tot)}</td></tr>`}
     <tr><th scope="row">${T.rDay}</th><td>${up}${nk(day)}</td><td>${up}${kr(ca.tot)}</td></tr>
     <tr><th scope="row">${T.rMon}</th><td>${up}${nk(day*365/12)}</td><td>${up}${kr(mo)}</td></tr>
     <tr><th scope="row">${T.rYr}</th><td>${up}${nk(day*365)}</td><td>${up}${kr(yr)}</td></tr></tbody></table></div>
-   <p class="note">${T.tblNote(I.cont?'':T.usage(S.n,S.per),ore(mon.avg),T.span(dm(mon.from),dm(mon.to-1),mon.prev))}</p>
+   <p class="note">${T.tblNote(I.cont?'':T.usage(S.n,S.per),ore(mon.avg),T.span(dm(mon.from),dm(mon.to-1),mon.prev),mon.prev)}</p>
    <h3 style="margin-top:18px">${T.incH(I.cont)}</h3>${line(T.incE,(up+nk(I.E))+' kWh')+line(T.incSpot(ore(u.avg)),kr(u.spot))+line(T.incFee(n1(fee()*100)),kr(u.fee))+line(T.incNet(n1(net()*100)),kr(u.net))+line(T.incTax(n1(tax()*100)),kr(u.tax))+line(T.incVat,kr(u.vat))+line('<b>'+T.incTot+'</b>','<b>'+up+kr(u.tot)+'</b>')}
    <p class="note" style="margin:10px 0 4px">${T.fixed}</p></div></div>`;
-  h+=`<div class="info"><b>${T.perH}</b> ${at?T.perAt(I.cont?T.wholeDay(dm(W.s)):`${when(W.s)}–${hm(W.e)}`,ore(at.avg)):T.perAvg(T.span(dm(mon.from),dm(mon.to-1),mon.prev),ore(mon.avg),mon.prev)}</div>`;
+  h+=`<div class="info"><b>${T.perH}</b> ${at?T.perAt(`${when(W.s)}–${hm(W.e)}`,ore(at.avg),mon.prev):T.perAvg(T.span(dm(mon.from),dm(mon.to-1),mon.prev),ore(mon.avg),mon.prev)}</div>`;
   h+=`<div class="box2"><h3>${T.assH}</h3><ul>${T.ass(I,S.mode).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
  h+=`<details class="more" id="aedit"${S.edit?' open':''}><summary>${T.editH}</summary><p class="hint">${T.editP(n1(CFG.fee),n1(CFG.net))}</p>
    <div class="fgrid"><div><label for="afee">${T.feeL}</label><input type="number" id="afee" data-k="fee" min="0" step="0.1" inputmode="decimal" value="${S.fee}"></div>
