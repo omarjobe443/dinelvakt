@@ -247,5 +247,6 @@ t('''Överföringsavgift, 30 öre/kWh''', '''Transfer fee, 30 öre/kWh''')
 
 from tm_en2 import P2
 from tm_en3 import P3
-P += P2 + P3
+from tm_en4 import P4
+P += P2 + P3 + P4
 TM = dict(P)

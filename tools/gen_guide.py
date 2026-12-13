@@ -278,6 +278,17 @@ pages['guide-effektavgift'] = page('guide-effektavgift', 'Effektavgift – vad g
   ('SVT – Ebba Busch om effektavgifterna', 'https://www.svt.se/nyheter/inrikes/ebba-busch-om-effektavgifterna-ta-bort-dem')]))
 
 # ---------- 4. Högkostnadsskydd (med live-mätare) ----------
+# Januariläge: från 1 januari 2027 (svensk tid) heter sidan Högkostnadsskyddet 2026, mätaren för innevarande månad döljs
+# och kalkylatorn räknar bara på oktober–december 2026. Byggs sidan före nyår ligger båda lägena i sidan och skriptet
+# byter läge automatiskt vid midnatt. Byggs den efter nyår finns bara januariläget kvar.
+import datetime as _dt0, zoneinfo as _zi0
+HK_LATE = _dt0.datetime.now(_zi0.ZoneInfo('Europe/Stockholm')).date() >= _dt0.date(2027, 1, 1)
+if os.environ.get('HK_TEST_LATE') == '1': HK_LATE = True  # bara för test av bygget efter nyår
+def hk(nu, sen, tag='span'):
+    if HK_LATE: return sen
+    return f'<{tag} data-hk="nu">{nu}</{tag}><{tag} data-hk="sen" hidden>{sen}</{tag}>' if nu else f'<{tag} data-hk="sen" hidden>{sen}</{tag}>'
+def hk_only_now(html, tag='div'):
+    return '' if HK_LATE else f'<{tag} data-hk="nu">{html}</{tag}>'
 HK_SCRIPT = r"""
 const TZ='Europe/Stockholm',Q=9e5,$=i=>document.getElementById(i);
 const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
@@ -297,21 +308,68 @@ async function run(){
  const mon=now.toLocaleDateString('sv-SE',{month:'long',timeZone:TZ});
  $('hkStatus').innerHTML=`Snittspotpris i ${area} för ${mon} hittills (${ok.length} av ${new Date(+y,+m,0).getDate()} dagar). `+(avg>1.5?`<b style="color:var(--hot)">Över gränsen just nu.</b> Om det håller hela månaden kan högkostnadsskyddet aktiveras.`:`Under gränsen med ${Math.round((1.5-avg)*100)} öre just nu.`)+' Preliminärt – månaden är inte slut och det officiella snittet räknas av myndigheterna.';
 }
-document.getElementById('hkA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run()});
-run();
+if($('hkA'))document.getElementById('hkA').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;area=b.dataset.a;st.set('ek_area',area);run();calc()});
+// Januariläget: från 1 januari 2027 kl. 00.00 svensk tid (= 31 december 2026 kl. 23.00 UTC). Räknas utan tidszonsfunktioner.
+const LATE_AT=Date.UTC(2026,11,31,23),late=()=>Date.now()>=LATE_AT;
+const EN=document.documentElement.lang==='en';
+let mode=null;
+function applyMode(){const L=late();if(L===mode)return false;mode=L;
+ document.querySelectorAll('[data-hk]').forEach(e=>{e.hidden=(e.dataset.hk==='nu')===L});
+ if(L)document.title=EN?'Sweden’s 2026 electricity price support (Högkostnadsskyddet 2026) – Din Elvakt':'Högkostnadsskyddet 2026 – Din Elvakt';return true}
+// Kalkylator: oktober, november och december 2026. Januari 2027 är aldrig en stödmånad.
+// Oktober och november är fastställda: snittet av alla kvartspriser för hela månaden (elprisetjustnu.se, ENTSO-E).
+const FIX={'2026-10':{SE1:.3043,SE2:.3652,SE3:.8205,SE4:1.5672},'2026-11':{SE1:.5421,SE2:.536,SE3:1.8516,SE4:2.6407}};
+const MONTHS=['2026-10','2026-11','2026-12'],GR=1.5,SHARE=.9;
+const TX=EN?{area:'Price area',month:'Month',mn:{'2026-10':'October 2026','2026-11':'November 2026','2026-12':'December 2026'},kwhL:m=>`Your electricity use in ${m}, kWh`,kwhH:'Shown on your electricity bill or in your grid company’s app.',
+ avg:(m,a)=>`Average spot price in ${a}, ${m}`,fixed:'Confirmed month: prices for the whole month are available.',prel:(n,t)=>`Preliminary: prices for ${n} of ${t} days. The average can change until the whole month’s prices are available.`,fin:'Final average: prices for all days of the month are available.',
+ load:'Fetching prices…',err:'Could not fetch the prices right now. Please try again shortly.',over:o=>`Above the threshold by ${o} öre/kWh.`,under:(m,a)=>`Below the 1.50 kr/kWh threshold. No compensation for ${m} in ${a}.`,
+ need:'Enter your electricity use for the month to see an estimate.',bad:'Enter a number of kWh between 1 and 100,000.',res:'Estimated compensation',calc:(k,o,r)=>`0.9 × ${k} kWh × ${o} = ${r}`,
+ note:'This is an estimate. Försäkringskassan (the Swedish Social Insurance Agency) determines the actual amount. VAT is not included.',kr:v=>v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr',kr0:v=>Math.round(v).toLocaleString('en-GB')+' kr',n:v=>v.toLocaleString('en-GB',{maximumFractionDigits:1})}
+:{area:'Elområde',month:'Månad',mn:{'2026-10':'oktober 2026','2026-11':'november 2026','2026-12':'december 2026'},kwhL:m=>`Din elförbrukning i ${m}, kWh`,kwhH:'Står på elräkningen eller i elnätsbolagets app.',
+ avg:(m,a)=>`Snittspotpris i ${a}, ${m}`,fixed:'Fastställd månad: priserna för hela månaden finns.',prel:(n,t)=>`Preliminärt: priser för ${n} av ${t} dagar. Snittet kan ändras tills hela månadens priser finns.`,fin:'Slutligt snitt: priserna för alla dagar i månaden finns.',
+ load:'Hämtar priser…',err:'Kunde inte hämta priserna just nu. Försök igen om en stund.',over:o=>`Över gränsen med ${o} öre/kWh.`,under:(m,a)=>`Under gränsen på 1,50 kr/kWh. Ingen ersättning för ${m} i ${a}.`,
+ need:'Fyll i din förbrukning för månaden för att se en uppskattning.',bad:'Ange ett antal kWh mellan 1 och 100 000.',res:'Uppskattad ersättning',calc:(k,o,r)=>`0,9 × ${k} kWh × ${o} = ${r}`,
+ note:'Beräkningen är en uppskattning. Försäkringskassan fastställer det verkliga beloppet. Moms ingår inte.',kr:v=>v.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr',kr0:v=>Math.round(v).toLocaleString('sv-SE')+' kr',n:v=>v.toLocaleString('sv-SE',{maximumFractionDigits:1})};
+const C={m:'2026-12',kwh:''};const DEC={};
+async function decAvg(a){if(DEC[a]&&DEC[a].done)return DEC[a];
+ // Dagar i december som kan ha priser: till och med i morgon (svensk tid), högst 31
+ const out=[],tm=Date.now()+864e5;for(let d=1;d<=31;d++){if(Date.UTC(2026,11,d)-36e5>tm)break;out.push('2026-12-'+String(d).padStart(2,'0'))}
+ const res=await Promise.all(out.map(d=>day(a,d)));const ok=res.filter(r=>r&&r.length),all=ok.flat().filter(isFinite);
+ const r={avg:all.length?all.reduce((x,y)=>x+y,0)/all.length:null,n:ok.length,done:ok.length===31};DEC[a]=r;return r}
+const seg2=(k,val,o,lab)=>`<div class="seg" role="group" aria-label="${lab}">${o.map(([v,l])=>`<button type="button" data-c="${k}" data-v="${v}" aria-pressed="${v===val}">${l}</button>`).join('')}</div>`;
+async function calc(){const box=$('hkc');if(!box)return;const a=area,m=C.m,mn=TX.mn[m];
+ let h=`<p class="lab2">${TX.area}</p>${seg2('a',a,['SE1','SE2','SE3','SE4'].map(x=>[x,x]),TX.area)}<p class="lab2">${TX.month}</p>${seg2('m',m,MONTHS.map(x=>[x,TX.mn[x].replace(' 2026','')]),TX.month)}
+ <label class="lab2" for="hkKwh">${TX.kwhL(mn)}</label><input id="hkKwh" type="number" inputmode="decimal" min="1" step="1" value="${C.kwh}"><p class="meta" style="margin:4px 0 0">${TX.kwhH}</p><div id="hkcOut" aria-live="polite"></div>`;
+ box.innerHTML=h;const out=$('hkcOut');
+ let avg,stat;if(FIX[m]){avg=FIX[m][a];stat=TX.fixed}else{out.innerHTML=`<p class="meta">${TX.load}</p>`;const r=await decAvg(a);if(C.m!==m||area!==a)return;if(r.avg==null){out.innerHTML=`<p class="meta">${TX.err}</p>`;return}avg=r.avg;stat=r.done?TX.fin:TX.prel(r.n,31)}
+ const k=parseFloat(String(C.kwh).replace(',','.')),okK=isFinite(k)&&k>=1&&k<=1e5,over=avg>GR;
+ let o=`<div class="bignum">${TX.kr(avg)}<span style="font-size:.4em">/kWh</span></div><p class="meta" style="margin:0">${TX.avg(mn,a)} · ${stat}</p>`;
+ o+=over?`<p><b>${TX.over(Math.round((avg-GR)*100))}</b></p>`:`<p>${TX.under(mn,a)}</p>`;
+ if(over){if(String(C.kwh).trim()==='')o+=`<p class="meta">${TX.need}</p>`;else if(!okK)o+=`<p class="meta" style="color:var(--hot)">${TX.bad}</p>`;
+  else{const r=SHARE*k*(avg-GR);o+=`<p>${TX.res}: <b style="font-size:1.3em">${TX.kr0(r)}</b></p><p class="meta" style="margin:0">${TX.calc(TX.n(k),TX.kr(avg-GR),TX.kr(r))}</p>`}}
+ o+=`<p class="meta">${TX.note}</p>`;out.innerHTML=o}
+document.addEventListener('click',e=>{const b=e.target.closest('#hkc button[data-c]');if(!b)return;if(b.dataset.c==='a'){area=b.dataset.v;st.set('ek_area',area);if(!late()&&$('hkA'))run()}else C.m=b.dataset.v;calc()});
+document.addEventListener('change',e=>{if(e.target.id==='hkKwh'){C.kwh=e.target.value;calc();const n=$('hkKwh');if(n)n.focus()}});
+applyMode();if(!late()&&$('hkA'))run();calc();
+setInterval(()=>{if(applyMode()){calc()}},3e4);
 """
-pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
- 'guide-hogkostnadsskydd', 'Högkostnadsskyddet för el 2026', '', 'Högkostnadsskydd',
- 'Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.',
- '<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>Regeringen har bekräftat att skyddet aktiveras för november i SE3 (snitt cirka 1,85 kr) och SE4 (cirka 2,64 kr). SE1 och SE2 låg långt under.</li><li>December är inte avgjord – den omfattas bara om snittet även då överstiger 1,50 kr.</li><li>Skyddet gäller 2026. Det finns ännu inget beslut om ett motsvarande skydd för 2027.</li></ul>',
+pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet 2026' if HK_LATE else 'Högkostnadsskyddet för el 2026', 'Högkostnadsskyddet gällde oktober, november och december 2026. Uppskatta ersättningen i ditt elområde: 90 % av förbrukningen × den del av månadsmedelpriset som överstiger 1,50 kr/kWh.' if HK_LATE else 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
+ 'guide-hogkostnadsskydd', hk('Högkostnadsskyddet för el 2026', 'Högkostnadsskyddet 2026'), '', 'Högkostnadsskydd',
+ hk('Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.', 'Högkostnadsskyddet gällde oktober, november och december 2026. Här kan du uppskatta ersättningen för de månaderna i ditt elområde.'),
+ hk('<ul><li>Skyddet gäller hela 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>Regeringen har bekräftat att skyddet aktiveras för november i SE3 (snitt cirka 1,85 kr) och SE4 (cirka 2,64 kr). SE1 och SE2 låg långt under.</li><li>December är inte avgjord – den omfattas bara om snittet även då överstiger 1,50 kr.</li><li>Skyddet gäller 2026. Det finns ännu inget beslut om ett motsvarande skydd för 2027.</li></ul>', '<ul><li>Högkostnadsskyddet gällde oktober, november och december 2026. För 2027 finns inget beslutat högkostnadsskydd.</li><li>Stöd ges för månader då <b>snittspotpriset i elområdet översteg 1,50 kr/kWh</b>. Regeringen har bekräftat stöd för oktober i SE4 och för november i SE3 och SE4.</li><li>Försäkringskassan planerar en samlad utbetalning under vårvintern 2027 och fastställer det verkliga beloppet.</li></ul>', 'div'),
  """
-<h2>Så ligger din månad till just nu</h2>
+"""+hk_only_now("""<h2>Så ligger din månad till just nu</h2>
 <div class="card">
 <div class="seg" id="hkA" role="group" aria-label="Elområde"><button data-a="SE1">SE1</button><button data-a="SE2">SE2</button><button data-a="SE3">SE3</button><button data-a="SE4">SE4</button></div>
 <div class="bignum" id="hkAvg">–</div>
 <div class="meter" aria-hidden="true"><i id="hkBar" style="width:0"></i><s style="left:75%"></s></div>
 <p id="hkStatus" class="meta" style="margin:0" aria-live="polite">Hämtar priser…</p>
 </div>
+""")+"""
+<style>.lab2{display:block;font-weight:600;margin:14px 0 6px}#hkc input{font:16px Archivo,sans-serif;width:100%;max-width:260px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel,#fff);color:inherit}#hkc .seg{margin-bottom:4px}</style>
+<h2>Räkna på oktober, november och december 2026</h2>
+<div class="card" id="hkc"><p class="meta">Kalkylatorn behöver JavaScript för att hämta elpriserna.</p></div>
+<p class="meta">Formel: 90 % av månadens förbrukning × den del av månadsmedelpriset som överstiger 1,50 kr/kWh. Oktober och november är fastställda månader. December är preliminär tills priserna för hela månaden finns. Januari 2027 och senare månader ingår inte.</p>
 
 <h2>Läget för november 2026</h2>
 <p>November blev en mycket dyr elmånad i södra halvan av landet. Så här blev snittpriset på elbörsen för hela månaden:</p>
@@ -326,8 +384,8 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <p>Ersättningen beräknas på 90 % av den el du använt, för den del av månadssnittet som ligger över 1,50 kr. Stödet inkluderar inte moms.</p>
 <p>Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten. Utbetalningen kommer ändå, men kan ta längre tid utan registrerat konto.</p>
 
-<h2>Gäller skyddet efter nyår?</h2>
-<p>Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027. Budgetöverenskommelsen mellan SD, M, KD och L avsätter cirka två miljarder kronor till elstöd 2027, men hur stödet ska utformas är ännu inte bestämt. <a href="/nyhet-elstod-2027-budget">Läs mer i vår nyhet.</a></p>
+<h2>"""+hk('Gäller skyddet efter nyår?','Gäller skyddet 2027?')+"""</h2>
+<p>"""+hk('Inte som det ser ut i dag. Högkostnadsskyddet gäller kalenderåret 2026, och det finns ännu inget beslut om ett motsvarande skydd för 2027.','Nej. Högkostnadsskyddet gällde oktober, november och december 2026. För 2027 finns inget beslutat högkostnadsskydd.')+""" Budgetöverenskommelsen mellan SD, M, KD och L avsätter cirka två miljarder kronor till elstöd 2027, men hur stödet ska utformas är ännu inte bestämt. <a href="/nyhet-elstod-2027-budget">Läs mer i vår nyhet.</a></p>
 
 <h2>Hur fungerar skyddet?</h2>
 <p>Regeringen har beslutat om ett högkostnadsskydd under 2026. Det utgår om månadsmedelpriset på elbörsen i ett elprisområde blir högre än 1,50 kr per kWh under en kalendermånad. Det är alltså <b>snittet för hela månaden</b> som räknas, inte enskilda dyra timmar.</p>
