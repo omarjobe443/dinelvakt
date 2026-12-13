@@ -131,9 +131,5 @@ CSS = ('.dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8
        '#tcalc .fgrid .full{grid-column:1/-1}'
        '.info{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--cold) 10%,var(--panel));font-size:15px}'
        '.res .ro p{color:#dbe7e0}.u{position:relative}.u input{padding-right:84px}.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px;pointer-events:none}')
-NOINDEX = '<meta name="robots" content="noindex">'  # förhandsvisning: tas bort när sidan godkänns
 write(SV_PATH, EN_PATH, (TITLE_SV, DESC_SV, MAIN_SV, APP, T_SV, CSS), (TITLE_EN, DESC_EN, MAIN_EN, APP, T_EN, CSS))
-for p in (SV_PATH, EN_PATH):
-    f = R + p.strip('/') + '.html'; s = open(f, encoding='utf-8').read()
-    if NOINDEX not in s: open(f, 'w', encoding='utf-8').write(s.replace('</head>', NOINDEX + '\n</head>', 1))
 print('Klart:', SV_PATH, EN_PATH, '| fönster', W0, '–', W1)

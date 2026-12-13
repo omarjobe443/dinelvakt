@@ -18,7 +18,7 @@ const CFG={
           // varmvatten utöver dusch, kWh per person och dygn (disk för hand, handtvätt m.m.)
  showerMin:.28,       // kWh per duschminut med elvärmt varmvatten. Energimyndigheten: 1,25–1,50 kWh för 5 minuter vid 10 liter/minut
  wash:{eco:.75,'30':.5,'40':.7,'60':1.2,'90':1.9,'':.8},     // kWh per tvätt beroende på program
- dry:2.5,dish:.75,    // kWh per körning: torktumlare, diskmaskin (eco)
+ dry:2.25,dish:.75,    // kWh per körning: torktumlare, diskmaskin (eco)
  kw:{ugn:1.1,mikro:.9,tv:.1,dator:.2,laptop:.05,damm:1.0}, // genomsnittlig effekt under användning
  heater:{duty:.7,kw:1},          // portabel värmare: termostaten är på ungefär 70 % av tiden
  ev:{kw:7,eff:.9,mil:2},       // elbil: standardeffekt laddbox, 90 % av elen hamnar i batteriet, kWh i batteriet per mil
@@ -102,7 +102,7 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
   ['Övrigt varmvatten',`${c.hw.pp} kWh per person och dygn`],
   ['Dusch',`${c.showerMin} kWh per minut med elvärmt varmvatten. Energimyndigheten anger 1,25–1,50 kWh för en dusch på 5 minuter med ett flöde på 10 liter per minut. Flöde och vattentemperatur påverkar`],
   ['Tvättmaskin',`0,5–1,0 kWh för Eco-program (${c.wash.eco} kWh i beräkningen). Äldre maskiner och program med hög temperatur kan använda mer, upp till cirka ${c.wash['90']} kWh vid 90 grader. ${c.wash['']} kWh om programmet är okänt`],
-  ['Torktumlare',`${c.dry} kWh per körning. Energimyndigheten anger 1,5–3 kWh beroende på maskinens ålder och energiklass`],['Diskmaskin',`${c.dish} kWh per körning, mittpunkten i Energimyndighetens intervall 0,5–1,0 kWh för Eco-programmet. Det är inte ett uppmätt genomsnitt. Elen fördelas jämnt över körningen, eftersom uppvärmningsfaserna inträffar vid olika tider i olika maskiner och program`],
+  ['Torktumlare',`Beräkningsvärde ${c.dry} kWh per torkning, mittpunkten i Energimyndighetens intervall 1,5–3 kWh. Den verkliga förbrukningen beror på torktumlarens teknik, ålder, program och mängden tvätt. Med <a href="/vad-kostar-det-att-kora-en-torktumlare">torktumlarsidan</a> kan du räkna med värdet från din egen energimärkning`],['Diskmaskin',`${c.dish} kWh per körning, mittpunkten i Energimyndighetens intervall 0,5–1,0 kWh för Eco-programmet. Det är inte ett uppmätt genomsnitt. Elen fördelas jämnt över körningen, eftersom uppvärmningsfaserna inträffar vid olika tider i olika maskiner och program`],
   ['Ugn och spis',`${c.kw.ugn} kW i snitt, mer i början`],['Mikrovågsugn',`${c.kw.mikro} kW`],['Tv',`${c.kw.tv} kW`],['Stationär dator eller spelkonsol',`${c.kw.dator} kW`],['Bärbar dator',`${c.kw.laptop} kW`],['Dammsugare',`${c.kw.damm} kW`],
   ['Portabel värmare','Vald effekt, påslagen ungefär 70 % av tiden'],['Elbil',`${c.ev.kw} kW om inget annat anges. Cirka ${Math.round(c.ev.eff*100)} % av elen hamnar i batteriet, så 20 kWh laddning kräver cirka ${(20/c.ev.eff).toFixed(1)} kWh`],
   ['Belysning','LED-lampor, 2–5 lampor per rum och 5–7 W per lampa om inget annat anges'],

@@ -95,9 +95,9 @@ A = [
       f'Calculation value {en(DISH)} kWh per load, which you can change. The Swedish Energy Agency gives 0.5–1.0 kWh for the Eco programme depending on age and energy class. {en(DISH)} kWh is the midpoint of the range, not a measured average.'),
    val=(f'{sv(DISH)} kWh per disk, mittpunkten i intervallet 0,5–1,0 kWh (Eco)', f'{en(DISH)} kWh per load, the midpoint of the range 0.5–1.0 kWh (Eco)'))]),
  ('torktumlare', 'Torktumlare', 'Tumble dryer', [dict(id='torktumlare', m='run', kwh=DRY, t=2, u='h', n=3, per='w', src=['tips'],
-   d=(f'Normalvärde {sv(DRY)} kWh per körning. Energimyndigheten anger 1,5–3 kWh per torkprogram beroende på ålder och energiklass. En tumlare med värmepump drar ofta mindre – energimärkningen visar din tumlares förbrukning.',
-      f'Typical value {en(DRY)} kWh per run. The Swedish Energy Agency gives 1.5–3 kWh per drying programme depending on age and energy class. A heat pump dryer often uses less – the energy label shows your dryer’s consumption.'),
-   val=(f'{sv(DRY)} kWh per körning (1,5–3 kWh)', f'{en(DRY)} kWh per run (1.5–3 kWh)'))]),
+   d=(f'Beräkningsvärde: {sv(DRY)} kWh per torkning, mittpunkten i Energimyndighetens intervall 1,5–3 kWh. Den verkliga förbrukningen beror på torktumlarens teknik, ålder, program och mängden tvätt. Vill du använda din energimärkning? Räkna på <a href="/vad-kostar-det-att-kora-en-torktumlare">torktumlarsidan</a>.',
+      f'Calculation value: {en(DRY)} kWh per drying cycle, the midpoint of the Swedish Energy Agency’s range of 1.5–3 kWh. Actual consumption depends on the dryer’s technology, age, programme and load size. Want to use your energy label? Use the <a href="/en/tumble-dryer-cost">tumble dryer page</a>.'),
+   val=(f'{sv(DRY)} kWh per torkning, mittpunkten i intervallet 1,5–3 kWh', f'{en(DRY)} kWh per drying cycle, the midpoint of the range 1.5–3 kWh'))]),
  ('ugn', 'Ugn och spis', 'Oven and hob', [
    dict(id='ugn', n_sv='Ugn', n_en='Oven', m='run', kwh=None, ex=True, t=1, u='h', n=3, per='w', src=['ugn'],
      need=('Fyll i energiförbrukningen per omgång från ugnens energimärkning (kWh/omgång). Märkningen gäller en standardiserad provning – hur länge och hur varmt du lagar mat påverkar.',
