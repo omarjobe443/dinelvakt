@@ -31,7 +31,7 @@ T_SV = r"""const DLOC='sv-SE',T={hm:(h,m)=>String(h).padStart(2,'0')+'.'+String(
  bestL:(a,b)=>`Billigaste start från kl. ${a} som gör att disken är klar senast kl. ${b}`,winGone:b=>`Det finns ingen starttid kvar i dag som gör att disken är klar senast kl. ${b}.`,
  dateL:d=>`Elpris för ${d}.`,
  incH:'Vad ingår i kostnaden?',incSpot:(o,e)=>`Spotpris under hela programmet, i snitt ${o}/kWh × ${e} kWh`,incFee:v=>`Elhandlarens påslag, ${v} öre/kWh`,incNet:v=>`Rörlig överföringsavgift, ${v} öre/kWh`,incTax:v=>`Energiskatt, ${v} öre/kWh`,incVat:'Moms 25 %',incTot:'Summa för en disk',
- fixed:'Fasta avgifter, som elhandlarens månadsavgift och den fasta nätavgiften, ingår inte. Vi fördelar elen jämnt över programtiden. I verkligheten går mest el åt när vattnet värms.',
+ fixed:'Fasta avgifter, som elhandlarens månadsavgift och den fasta nätavgiften, ingår inte. Elen fördelas jämnt över programtiden, eftersom uppvärmningsfaserna inträffar vid olika tider i olika maskiner och program.',
  save:(b,s,v,p)=>`Om du startar disken kl. ${b} i stället för kl. ${s} sparar du ungefär <b>${v}</b> (${p} %).`,saveNo:b=>`Den valda starttiden är redan minst lika billig som den billigaste starttiden som gör att disken är klar senast kl. ${b}.`,
  contract:'Jämförelsen mellan olika starttider gäller dig med kvartspris eller timpris. Med rörligt månadspris betalar du månadens medelpris oavsett när du diskar.',
  areaH:(p,d)=>`En disk i alla elområden (${p}, ${d})`,colAt:t=>`Start kl. ${t}`,colBest:'Billigast',colWorst:'Dyrast',
@@ -60,7 +60,7 @@ T_EN = r"""const DLOC='en-GB',T={hm:(h,m)=>String(h).padStart(2,'0')+':'+String(
  bestL:(a,b)=>`Cheapest start from ${a} that finishes by ${b}`,winGone:b=>`There is no start time left today that finishes by ${b}.`,
  dateL:d=>`Electricity price for ${d}.`,
  incH:'What is included in the cost?',incSpot:(o,e)=>`Spot price during the whole programme, average ${o}/kWh × ${e} kWh`,incFee:v=>`Supplier mark-up (påslag), ${v} öre/kWh`,incNet:v=>`Variable transmission fee (överföringsavgift), ${v} öre/kWh`,incTax:v=>`Energy tax (energiskatt), ${v} öre/kWh`,incVat:'VAT 25%',incTot:'Total for one load',
- fixed:'Fixed fees, such as the supplier’s monthly fee and the fixed grid fee, are not included. We spread the electricity evenly over the programme time. In reality most electricity is used while the water is heated.',
+ fixed:'Fixed fees, such as the supplier’s monthly fee and the fixed grid fee, are not included. The electricity is spread evenly over the programme time, because the heating phases occur at different times in different machines and programmes.',
  save:(b,s,v,p)=>`If you start the dishwasher at ${b} instead of ${s}, you save about <b>${v}</b> (${p}%).`,saveNo:b=>`The chosen start time is already at least as cheap as the cheapest start time that finishes by ${b}.`,
  contract:'The comparison between start times applies if you have a quarter-hourly or hourly price (kvartspris or timpris). With a variable monthly price (rörligt månadspris), you pay the month’s average price whenever you run the dishwasher.',
  areaH:(p,d)=>`One load in every price area (${p}, ${d})`,colAt:t=>`Start at ${t}`,colBest:'Cheapest',colWorst:'Most expensive',
@@ -84,7 +84,7 @@ MAIN_SV = f"""<section class="band"><div class="wrap">
   <p class="note">Som jämförelse använde en nysåld diskmaskin i EU i genomsnitt cirka 0,8 kWh per disk år 2020 enligt Europeiska kommissionen. Den verkliga förbrukningen beror på maskinens modell, program, mängden disk och hur smutsig den är.</p>
   <details class="more"><summary>Så har vi räknat</summary>
    <p>Kostnad per kWh = (spotpris + påslag + rörlig överföringsavgift + energiskatt) × 1,25 i moms. Spotpriset gäller för varje kvart.</p>
-   <p>Programtiden fyller du i själv, eftersom den skiljer sig mycket mellan maskiner och program. Vi fördelar elen jämnt över hela programtiden och räknar varje minut med kvartspriset just då. Kostnaden gäller alltså hela diskprogrammet, inte bara priset när du trycker på start.</p>
+   <p>Programtiden fyller du i själv, eftersom den skiljer sig mycket mellan maskiner och program. Vi fördelar elen jämnt över hela programtiden och räknar varje minut med kvartspriset just då. Diskmaskinen använder mest el i uppvärmningsfaserna, men när de inträffar skiljer sig mellan maskiner och program, så en fast fördelning skulle ge en falsk precision. Samma fördelning används i Räkna på din dag och apparatkalkylatorn. Kostnaden gäller alltså hela diskprogrammet, inte bara priset när du trycker på start.</p>
    <p>Billigaste starttid gäller diskar som startar tidigast kl. {W0:02d}.00 och är klara senast kl. {W1:02d}.00. Om du inte fyller i egna värden räknar vi med {sv(V['fee'])} öre/kWh i påslag och {sv(V['net'])} öre/kWh i rörlig överföringsavgift, exklusive moms. Energiskatten följer <a href="/guide-energiskatt">skattesatsen för året</a>.</p>
    <p>Eco-värdet {sv(DISH)} kWh är detsamma som i <a href="/dag">Räkna på din dag</a> och <a href="/apparatkalkylator">apparatkalkylatorn</a>.</p></details>
   <div class="box2"><h3>Fler sätt att räkna</h3><p>Med <a href="/apparatkalkylator">apparatkalkylatorn</a> räknar du på andra elapparater per gång, dag, månad och år. Med <a href="/dag">Räkna på din dag</a> lägger du till disk, tvätt, dusch, matlagning, uppvärmning och elbil och ser vad hela dygnet beräknas kosta.</p></div>
@@ -106,7 +106,7 @@ MAIN_EN = f"""<section class="band"><div class="wrap">
   <p class="note">For comparison, a newly sold dishwasher in the EU used about 0.8 kWh per load on average in 2020, according to the European Commission. Actual consumption depends on the machine’s model, programme, load size and how dirty the dishes are.</p>
   <details class="more"><summary>How we calculate</summary>
    <p>Cost per kWh = (spot price + mark-up + variable transmission fee + energy tax) × 1.25 for VAT. The spot price applies to each 15-minute period.</p>
-   <p>You enter the programme time yourself, because it varies a lot between machines and programmes. We spread the electricity evenly over the whole programme time and price each minute at the 15-minute price for that moment. The cost therefore covers the whole programme, not just the price when you press start.</p>
+   <p>You enter the programme time yourself, because it varies a lot between machines and programmes. We spread the electricity evenly over the whole programme time and price each minute at the 15-minute price for that moment. A dishwasher uses the most electricity during its heating phases, but when they occur differs between machines and programmes, so a fixed profile would give false precision. The same spread is used in Calculate your day and the appliance cost calculator. The cost therefore covers the whole programme, not just the price when you press start.</p>
    <p>The cheapest start time applies to loads that start at {W0:02d}:00 at the earliest and finish by {W1:02d}:00. Unless you enter your own figures, we use a mark-up of {en(V['fee'])} öre/kWh and a variable transmission fee of {en(V['net'])} öre/kWh, excluding VAT. Energy tax follows <a href="/en/guide-energy-tax">the rate for the year</a>.</p>
    <p>The Eco value of {en(DISH)} kWh is the same as in <a href="/en/my-day">Calculate your day</a> and the <a href="/en/appliance-cost-calculator">appliance cost calculator</a>.</p></details>
   <div class="box2"><h3>More ways to calculate</h3><p>With the <a href="/en/appliance-cost-calculator">appliance cost calculator</a> you can work out what other appliances cost per use, day, month and year. With <a href="/en/my-day">Calculate your day</a> you can add dishwashing, laundry, showers, cooking, heating and EV charging and see what the whole day is estimated to cost.</p></div>
@@ -123,9 +123,5 @@ CSS = ('.dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8
        '#dcalc .fgrid .full{grid-column:1/-1}'
        '.info{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--cold) 10%,var(--panel));font-size:15px}'
        '.res .ro p{color:#dbe7e0}.u{position:relative}.u input{padding-right:84px}.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px;pointer-events:none}')
-NOINDEX = '<meta name="robots" content="noindex">'  # förhandsvisning: tas bort när sidan godkänns
 write(SV_PATH, EN_PATH, (TITLE_SV, DESC_SV, MAIN_SV, APP, T_SV, CSS), (TITLE_EN, DESC_EN, MAIN_EN, APP, T_EN, CSS))
-for p in (SV_PATH, EN_PATH):
-    f = R + p.strip('/') + '.html'; s = open(f, encoding='utf-8').read()
-    if NOINDEX not in s: open(f, 'w', encoding='utf-8').write(s.replace('</head>', NOINDEX + '\n</head>', 1))
 print('Klart:', SV_PATH, EN_PATH, '| Eco', DISH, 'kWh | fönster', W0, '–', W1)
