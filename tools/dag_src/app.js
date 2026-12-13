@@ -102,7 +102,7 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
   ['Övrigt varmvatten',`${c.hw.pp} kWh per person och dygn`],
   ['Dusch',`${c.showerMin} kWh per minut med elvärmt varmvatten. Energimyndigheten anger 1,25–1,50 kWh för en dusch på 5 minuter med ett flöde på 10 liter per minut. Flöde och vattentemperatur påverkar`],
   ['Tvättmaskin',`0,5–1,0 kWh för Eco-program (${c.wash.eco} kWh i beräkningen). Äldre maskiner och program med hög temperatur kan använda mer, upp till cirka ${c.wash['90']} kWh vid 90 grader. ${c.wash['']} kWh om programmet är okänt`],
-  ['Torktumlare',`${c.dry} kWh per körning. Energimyndigheten anger 1,5–3 kWh beroende på maskinens ålder och energiklass`],['Diskmaskin',`${c.dish} kWh per körning, mittpunkten i Energimyndighetens intervall 0,5–1,0 kWh för Eco-programmet. Det är inte ett uppmätt genomsnitt`],
+  ['Torktumlare',`${c.dry} kWh per körning. Energimyndigheten anger 1,5–3 kWh beroende på maskinens ålder och energiklass`],['Diskmaskin',`${c.dish} kWh per körning, mittpunkten i Energimyndighetens intervall 0,5–1,0 kWh för Eco-programmet. Det är inte ett uppmätt genomsnitt. Elen fördelas jämnt över körningen, eftersom uppvärmningsfaserna inträffar vid olika tider i olika maskiner och program`],
   ['Ugn och spis',`${c.kw.ugn} kW i snitt, mer i början`],['Mikrovågsugn',`${c.kw.mikro} kW`],['Tv',`${c.kw.tv} kW`],['Stationär dator eller spelkonsol',`${c.kw.dator} kW`],['Bärbar dator',`${c.kw.laptop} kW`],['Dammsugare',`${c.kw.damm} kW`],
   ['Portabel värmare','Vald effekt, påslagen ungefär 70 % av tiden'],['Elbil',`${c.ev.kw} kW om inget annat anges. Cirka ${Math.round(c.ev.eff*100)} % av elen hamnar i batteriet, så 20 kWh laddning kräver cirka ${(20/c.ev.eff).toFixed(1)} kWh`],
   ['Belysning','LED-lampor, 2–5 lampor per rum och 5–7 W per lampa om inget annat anges'],
@@ -169,7 +169,7 @@ function plan(a,D){const f=FIELDS[a.type],o={err:{},warn:''},st=parseT(a.start);
  switch(a.type){
   case 'tvatt':{const n=g('n');E=CFG.wash[a.prog||'']*(n||0);shape='heatFirst';unc='mach';break}
   case 'tork':{const n=g('n');E=CFG.dry*(n||0);unc='mach';break}
-  case 'disk':{const n=g('n');E=CFG.dish*(n||0);shape='twoPeaks';unc='mach';break}
+  case 'disk':{const n=g('n');E=CFG.dish*(n||0);shape='flat';unc='mach';break}
   case 'ugn':E=CFG.kw.ugn*hrs;shape='preheat';unc='cook';break;
   case 'mikro':{const m=g('min');if(s!=null&&m)e=s+m*6e4;E=CFG.kw.mikro*(m||0)/60;unc='cook';break}
   case 'damm':{const m=g('min');if(s!=null&&m)e=s+m*6e4;E=CFG.kw.damm*(m||0)/60;break}
