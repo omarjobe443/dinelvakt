@@ -46,7 +46,7 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
  s2h:'Vad används idag?',s2p:'Lägg till det som redan har använts och det du planerar senare idag. Samma sak kan läggas till flera gånger. Kyl, frys, router, standby och ventilation räknas in automatiskt.',
  addL:'Lägg till',addB:'Lägg till',empty:'Inget tillagt ännu. Resultatet visar då bara den beräknade grundförbrukningen.',
  remove:'Ta bort',done:'Gjord',now:'Pågår',plan:'Planerad',bad:'Kontrollera',
- start:'Starttid',end:'Ungefärlig sluttid',end2:'Sluttid',fix1:'Kontrollera uppgifterna i steg 1.',badActs:n=>n===1?'En aktivitet har felaktiga uppgifter och räknas inte in. Rätta den i steg 2.':`${n} aktiviteter har felaktiga uppgifter och räknas inte in. Rätta dem i steg 2.`,n:'Antal',nWash:'Antal tvättar',nRun:'Antal körningar',prog:'Program (frivilligt)',progOpt:{'':'Vet inte',eco:'Eco 40–60','30':'30 grader','40':'40 grader','60':'60 grader','90':'90 grader'},
+ start:'Starttid',end:'Ungefärlig sluttid',end2:'Sluttid',fix1:'Kontrollera uppgifterna i steg 1.',calcErr:'Beräkningen kunde inte göras i den här webbläsaren. Ladda om sidan. Hör gärna av dig om felet finns kvar.',badActs:n=>n===1?'En aktivitet har felaktiga uppgifter och räknas inte in. Rätta den i steg 2.':`${n} aktiviteter har felaktiga uppgifter och räknas inte in. Rätta dem i steg 2.`,n:'Antal',nWash:'Antal tvättar',nRun:'Antal körningar',prog:'Program (frivilligt)',progOpt:{'':'Vet inte',eco:'Eco 40–60','30':'30 grader','40':'40 grader','60':'60 grader','90':'90 grader'},
  min:'Minuter',sMin:'Ungefärlig duschtid per person, minuter',sPers:'Antal personer som duschar',
  kwh:'Antal kWh som ska laddas',kwhH:c=>`Står ofta i bilens app. 20 kWh räcker till ungefär ${20/c.ev.mil} mil.`,evkw:'Laddeffekt, kW (frivilligt)',evkwH:'Lämna tomt om du inte vet. Då räknar vi med 7 kW.',
  hkw:'Värmarens effekt',hkwO:{'0.5':'500 W','1':'1 000 W','2':'2 000 W'},
@@ -115,11 +115,15 @@ const DLOC='sv-SE',T={step:['Om bostaden','Vad används idag?','Resultat'],next:
 // ===== Hjälpfunktioner =====
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
-function parts(ms){const p={};for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value;return p}
+let dtf=null;try{dtf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'})}catch(e){}
+// Reserv om webbläsaren inte ger tidsdelar: svensk tid enligt EU:s regel för sommartid (sista söndagen i mars och oktober kl. 01 UTC)
+function ruleOff(ms){const y=new Date(ms).getUTCFullYear(),ls=m=>{const d=new Date(Date.UTC(y,m+1,0));return Date.UTC(y,m,d.getUTCDate()-d.getUTCDay(),1)};return ms>=ls(2)&&ms<ls(9)?72e5:36e5}
+const pad=v=>String(v).padStart(2,'0'),okP=p=>+p.year>1900&&+p.month>=1&&+p.month<=12&&+p.day>=1&&isFinite(+p.hour)&&isFinite(+p.minute)&&isFinite(+p.second)&&!!p.weekday;
+function parts(ms){let p={};try{if(dtf)for(const x of dtf.formatToParts(new Date(ms)))p[x.type]=x.value}catch(e){}if(okP(p)){p.hour=pad(+p.hour%24);return p}
+ const d=new Date(ms+ruleOff(ms));return {year:''+d.getUTCFullYear(),month:pad(d.getUTCMonth()+1),day:pad(d.getUTCDate()),hour:pad(d.getUTCHours()),minute:pad(d.getUTCMinutes()),second:pad(d.getUTCSeconds()),weekday:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]}}
 function tzOff(ms){const p=parts(ms);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute,+p.second)-ms}
 function local(y,mo,d,h,mi){const g=Date.UTC(y,mo-1,d,h,mi);let t=g-tzOff(g);const o2=tzOff(t);if(g-o2!==t)t=g-o2;return t}
-const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});
+const ymd=t=>{const p=parts(t);return p.year+'-'+p.month+'-'+p.day};
 const n1=v=>v.toLocaleString(DLOC,{minimumFractionDigits:1,maximumFractionDigits:1});
 const kwhT=v=>n1(v)+' '+T.kwhU;
 const krT=(v,ref=v)=>(ref>=10?Math.round(v).toLocaleString(DLOC):v.toLocaleString(DLOC,{minimumFractionDigits:2,maximumFractionDigits:2}))+' '+T.krU;
@@ -205,7 +209,7 @@ function compute(){const D=dayInfo(),C=[],home=S.home,P=num(S.pers,'hpers'),M2=n
  const pq=new Float64Array(D.N);for(let i=0;i<D.N;i++){const sp=spotAt(D.t0+i*6e4);pq[i]=sp==null?NaN:perKwh(sp)}R.pq=pq;
  for(const c of C){let kp=0,kf=0,cp=0,cf=0,miss=0;for(let i=0;i<D.N;i++){const v=c.arr[i];if(!v)continue;const p=pq[i];if(i<D.nowI){kp+=v;if(p===p)cp+=v*p;else miss+=v}else{kf+=v;if(p===p)cf+=v*p;else miss+=v}}
   c.kwh=kp+kf;c.cost=cp+cf;R.k.past[0]+=kp*c.lo;R.k.past[1]+=kp*c.hi;R.k.fut[0]+=kf*c.lo;R.k.fut[1]+=kf*c.hi;R.c.past[0]+=cp*c.lo;R.c.past[1]+=cp*c.hi;R.c.fut[0]+=cf*c.lo;R.c.fut[1]+=cf*c.hi;R.miss+=miss;R.tom+=c.tom||0;R.mid=(R.mid||0)+c.kwh;R.cost+=c.cost}
- R.tot=[R.k.past[0]+R.k.fut[0],R.k.past[1]+R.k.fut[1]];R.ctot=[R.c.past[0]+R.c.fut[0],R.c.past[1]+R.c.fut[1]];
+ R.tot=[R.k.past[0]+R.k.fut[0],R.k.past[1]+R.k.fut[1]];R.ctot=[R.c.past[0]+R.c.fut[0],R.c.past[1]+R.c.fut[1]];R.ok=isFinite(R.tot[0]+R.tot[1]+R.ctot[0]+R.ctot[1])&&C.every(c=>isFinite(c.kwh)&&isFinite(c.lo)&&isFinite(c.hi)&&!c.arr.some(v=>!isFinite(v)));if(!R.ok){const b=C.find(c=>!(isFinite(c.kwh)&&isFinite(c.lo)&&isFinite(c.hi)&&!c.arr.some(v=>!isFinite(v))));R.why=(!(D.N>1300&&D.N<1600)?'T':'')+(b?String(b.id).slice(0,6):'?')+'-'+(isFinite(D.m)?D.m:'x')}
  R.avgP=R.mid-R.miss>0?R.cost/(R.mid-R.miss):null;
  R.flex=flexAll(R,D);return R}
 function flexAll(R,D){const out=[];for(const it of R.items){const a=it.a;if(it.bad||!CFG.flex[a.type]||it.o.s==null||it.o.e==null||it.o.s<=D.now)continue;
@@ -248,7 +252,7 @@ function p2Render(open){const R=compute(),D=R.D;$('p2').innerHTML=`<h2>${T.s2h}<
   <div class="nav2" style="margin-top:10px"><button type="button" class="btn ghost" data-del="${a.id}">${T.remove}</button></div></details>`}).join('')}</div>`:`<p class="empty">${T.empty}</p>`}
  <div class="nav2"><button type="button" class="btn ghost" id="tplSave">${T.tplSave}</button>${store.get('ek_dag_tpl',null)?`<button type="button" class="btn ghost" id="tplUse">${T.tplUse}</button><button type="button" class="btn ghost" id="tplDel">${T.tplDel}</button>`:''}</div>${msg.tpl?`<p class="hint" role="status">${msg.tpl}</p>`:''}
  <div class="nav2"><button type="button" class="btn ghost" data-go="0">${T.back}</button><button type="button" class="btn main" data-go="2">${T.showRes}</button></div>`}
-function liveRender(R){if(Object.keys(R.errs).filter(k=>k!=='ht'||tried).length){$('live').hidden=false;$('live').innerHTML=`<span>${T.fix1}</span>`;return}const c=PR.state==='ok'?` · ${T.liveC} <b>${rng(R.ctot[0],R.ctot[1],krT)}</b>`:'';$('live').hidden=step===2;
+function liveRender(R){if(!R.ok){$('live').hidden=false;$('live').innerHTML=`<span>${T.calcErr} (${R.why||''})</span>`;return}if(Object.keys(R.errs).filter(k=>k!=='ht'||tried).length){$('live').hidden=false;$('live').innerHTML=`<span>${T.fix1}</span>`;return}const c=PR.state==='ok'?` · ${T.liveC} <b>${rng(R.ctot[0],R.ctot[1],krT)}</b>`:'';$('live').hidden=step===2;
  $('live').innerHTML=`<span>${T.liveL}: <b>${rng(R.tot[0],R.tot[1],kwhT)}</b>${c}</span>${step<2?`<button type="button" class="btn" data-go="2">${T.showRes}</button>`:''}`}
 function chart(R){const D=R.D,box=$('chart');if(!box)return;const W=Math.max(320,Math.min(1100,box.clientWidth||700)),mob=W<560,H=mob?250:290,L=mob?30:40,Rr=mob?34:46,top=16,bot=mob?74:70,cw=W-L-Rr,ch=H-top-bot;
  const nq=Math.ceil(D.N/15),q=new Float64Array(nq),qp=new Array(nq).fill(null);for(let i=0;i<D.N;i++){let s=0;for(const c of R.C)s+=c.arr[i];q[Math.floor(i/15)]+=s}
@@ -271,6 +275,7 @@ function p3Render(){const R=compute(),D=R.D,ok=PR.state==='ok',tl=rng(R.tot[0],R
  const top=R.C.map(c=>({l:c.label,k:c.kwh*(c.lo+c.hi)/2,lo:c.kwh*c.lo,hi:c.kwh*c.hi})).filter(x=>x.k>.01).sort((a,b)=>b.k-a.k),tsum=top.reduce((a,b)=>a+b.k,0)||1;
  const fx=R.flex.filter(f=>f.save>=CFG.minSave),fs=fx.reduce((a,b)=>a+b.save,0);
  const hist=store.get('ek_dag_hist',[]).filter(h=>h&&h.d&&isFinite(h.lo)&&isFinite(h.hi)),mo=month(R,D,hist),nb=R.items.filter(i=>i.bad).length;
+ if(!R.ok){$('p3').innerHTML=`<h2>${T.step[2]}</h2><p class="warn3">${T.calcErr} (${R.why||''})</p>`;return}
  if(Object.keys(R.errs).length){$('p3').innerHTML=`<h2>${T.step[2]}</h2><p class="warn3">${T.fix1}</p><div class="nav2"><button type="button" class="btn main" data-go="0">${T.step[0]}</button></div>`;return}
  $('p3').innerHTML=`<h2>${T.step[2]}</h2>
  ${nb?`<p class="warn3">${T.badActs(nb)}</p>`:''}${PR.state==='load'?`<p class="note">${T.pLoad}</p>`:PR.state==='none'?`<p class="warn3">${T.pNone}</p>`:R.miss>.005?`<p class="warn3">${T.pMiss(kwhT(R.miss))}</p>`:''}

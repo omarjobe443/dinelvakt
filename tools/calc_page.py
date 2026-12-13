@@ -13,12 +13,12 @@ def strip_comments(js):
 SHARED = strip_comments('\n'.join([
     _grab('const CFG={', "const VAT=1.25,TZ='Europe/Stockholm';"),
     _grab('const store={', '}};'),
-    _grab('const dtf=', "const ymd=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:TZ});"),
+    _grab('let dtf=null', "const ymd=t=>{const p=parts(t);return p.year+'-'+p.month+'-'+p.day};"),
     _grab('const taxPair=', 'TAXTAB[ks.length?Math.max(...ks):2026]};'),
     _grab('async function fetchDay(', 'return out}'),
     _grab('const DEF={', "lamps:'',w:''}};"),
 ]))
-for _k in ['const dtf=', 'function parts(', 'function tzOff(', 'function local(', 'const ymd=']:
+for _k in ['let dtf=', 'function parts(', 'function tzOff(', 'function local(', 'const ymd=']:
     assert _k in SHARED, _k
 
 def values(expr):
