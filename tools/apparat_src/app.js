@@ -34,9 +34,14 @@ function reset(){const V=vr();S.w=V.w!=null?String(V.w):'';S.kwh=V.kwh!=null?Str
  S.L=V.L!=null?String(V.L):'';S.per=V.per||'d';S.share='';
  // Apparater utan tillförlitligt normalvärde: tid och antal visas bara som exempel i fälten tills användaren fyller i dem
  S.t=V.ex||V.t==null?'':String(V.t);S.n=V.ex?'':String(V.cnt||1);if(V.m==='yr')S.pm='avg'}
-(function(){const h=decodeURIComponent(location.hash.slice(1));if(h==='egna'||h==='own')S.mode='own';else{const a=APPS.find(x=>x.id===h||x.v.some(v=>v.id===h));if(a){S.app=a.id;const v=a.v.find(v=>v.id===h);S.v=v?v.id:a.v[0].id}}})();
+// Läs apparat ur #-adressen (t.ex. #tv, #frys, #egna). Returnerar true om valet ändrades.
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const was=S.mode+'|'+S.app+'|'+S.v;
+ if(!h){S.mode='app';S.app=APPS[0].id;S.v=APPS[0].v[0].id}else if(h==='egna'||h==='own')S.mode='own';else{const a=APPS.find(x=>x.id===h||x.v.some(v=>v.id===h));if(!a)return false;S.mode='app';S.app=a.id;const v=a.v.find(v=>v.id===h);S.v=v?v.id:a.v[0].id}
+ return was!==S.mode+'|'+S.app+'|'+S.v}
+fromHash();
 reset();
-function setHash(){try{history.replaceState(null,'','#'+(S.mode==='own'?T.ownHash:(app().v.length>1?S.v:S.app)))}catch(e){}}
+// Nytt val ger en ny post i historiken, så att bakåt- och framåtknapparna fungerar
+function setHash(){const h='#'+(S.mode==='own'?T.ownHash:(app().v.length>1?S.v:S.app));if(location.hash===h)return;try{history.pushState(null,'',h)}catch(e){}}
 // Elpriser: kvartspriser per elområde och datum
 const PR={map:Object.fromEntries(AREAS.map(a=>[a,new Map()])),done:new Set(),busy:0,fail:new Set(),at:null};
 async function ensure(a,dates){const todo=dates.filter(d=>!PR.done.has(a+'|'+d));if(!todo.length)return;todo.forEach(d=>PR.done.add(a+'|'+d));PR.busy++;render();
@@ -105,7 +110,7 @@ function render(){const box=$('acalc');if(!box)return;const a=S.area,I=inp(),A=a
   h+=`<div class="res" style="margin-top:18px"><div class="ro"><span class="lbl">${perL(at?T.atTime(when(W.s),hm(W.e)):T.atAvgL(mon.prev))}</span><span class="v">${up}${kr(u.tot)}</span>
    <span class="lbl" style="margin-top:6px">${up}${nk(I.E)} kWh</span>
    ${I.upper||I.full?`<p class="note" style="margin-top:8px">${I.full?T.upOwn:T.upNote}</p>`:''}</div>
-   <div class="lines"><h3>${T.sumH(I.cont)}</h3><div class="tblw"><table class="wt"><thead><tr><th></th><th>kWh</th><th>${T.cost}</th></tr></thead><tbody>
+   <div class="lines"><h3>${at?T.sumAt(mon.prev):T.sumH(I.cont)}</h3><div class="tblw"><table class="wt"><thead><tr><th></th><th>kWh</th><th>${T.cost}</th></tr></thead><tbody>
     ${I.cont?'':`<tr><th scope="row">${T.rUse}</th><td>${up}${nk(I.E)}</td><td>${up}${kr(atAvg(I.E,mon.avg).tot)}</td></tr>`}
     <tr><th scope="row">${T.rDay}</th><td>${up}${nk(day)}</td><td>${up}${kr(ca.tot)}</td></tr>
     <tr><th scope="row">${T.rMon}</th><td>${up}${nk(day*365/12)}</td><td>${up}${kr(mo)}</td></tr>
@@ -131,6 +136,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.clo
  if(k==='app'){S.v=app().v[0].id;reset();setHash()}
  if(k==='fee'||k==='net'){const c=store.get('ek_calc',{})||{};c[k]=el.value;store.set('ek_calc',c)}if(k==='tax')store.set('ek_tax',el.value);
  load();const n=$(el.id);if(n)n.focus()});
+const onHash=()=>{if(fromHash()){reset();load()}};addEventListener('hashchange',onHash);addEventListener('popstate',onHash);
 addEventListener('toggle',e=>{if(e.target.id==='aedit')S.edit=e.target.open},true);
 load();
 }

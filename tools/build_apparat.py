@@ -194,7 +194,7 @@ T_SV = r"""const DLOC='sv-SE',T={hm:(h,m)=>String(h).padStart(2,'0')+'.'+String(
  perUseL:x=>`Kostnad per användning, ${x}`,perDayL:x=>`Kostnad per dygn, ${x}`,onDay:d=>d,atTime:(s,e)=>`${s}–${e}`,atAvgL:p=>p?'med förra månadens medelpris':'med månadens medelpris hittills',
  upTo:'högst',upNote:'Högsta värde: vi räknar som om apparaten går på full effekt hela tiden. Termostaten gör att den oftast drar mindre. Fyll i andel av tiden för en uppskattning.',
  upOwn:'Gäller om apparaten drar full effekt hela tiden. Har den termostat eller flera effektlägen blir förbrukningen ofta lägre.',
- cost:'Kostnad',sumH:c=>c?'Per dag, månad och år':'Per användning, dag, månad och år',rUse:'Per användning',rDay:'Per dag',rMon:'Per månad',rYr:'Årsexempel',
+ cost:'Kostnad',sumH:c=>c?'Per dag, månad och år':'Per användning, dag, månad och år',sumAt:p=>p?'Räkneexempel med förra månadens medelpris':'Räkneexempel med månadens medelpris',rUse:'Per användning',rDay:'Per dag',rMon:'Per månad',rYr:'Årsexempel',
  usage:(n,p)=>`${String(n).replace('.',',')} ${+n===1?'gång':'gånger'} per ${p==='d'?'dag':p==='w'?'vecka':'månad'}`,
  span:(a,b,p)=>p?`${a}–${b}, hela förra månaden`:`${a}–${b}`,
  tblNote:(u,o,sp,p)=>`Tabellen räknas med ${u?u+' och ':''}${p?'förra månadens medelspotpris':'månadens medelspotpris hittills'}, ${o}/kWh exkl. moms (${sp}). Månad och år är räkneexempel, inte en prognos.`,
@@ -236,7 +236,7 @@ T_EN = r"""const DLOC='en-GB',T={hm:(h,m)=>String(h).padStart(2,'0')+':'+String(
  perUseL:x=>`Cost per use, ${x}`,perDayL:x=>`Cost per day, ${x}`,onDay:d=>d,atTime:(s,e)=>`${s}–${e}`,atAvgL:p=>p?'at last month’s average price':'at this month’s average price so far',
  upTo:'at most',upNote:'Maximum: we calculate as if the appliance runs at full power the whole time. The thermostat means it usually uses less. Enter the share of time for an estimate.',
  upOwn:'Applies if the appliance draws full power the whole time. If it has a thermostat or several power settings, consumption is often lower.',
- cost:'Cost',sumH:c=>c?'Per day, month and year':'Per use, day, month and year',rUse:'Per use',rDay:'Per day',rMon:'Per month',rYr:'Example year',
+ cost:'Cost',sumH:c=>c?'Per day, month and year':'Per use, day, month and year',sumAt:p=>p?'Worked example at last month’s average price':'Worked example at this month’s average price',rUse:'Per use',rDay:'Per day',rMon:'Per month',rYr:'Example year',
  usage:(n,p)=>`${n} ${+n===1?'time':'times'} per ${p==='d'?'day':p==='w'?'week':'month'}`,
  span:(a,b,p)=>p?`${a}–${b}, the whole of last month`:`${a}–${b}`,
  tblNote:(u,o,sp,p)=>`The table uses ${u?u+' and ':''}${p?'last month’s average spot price':'this month’s average spot price so far'}, ${o}/kWh excl. VAT (${sp}). Month and year are worked examples, not a forecast.`,
@@ -313,11 +313,6 @@ CSS = ('.dt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap
        '.wt.at td,.wt.at th{vertical-align:top}'
        '@media(max-width:640px){.wt.at thead{display:none}.wt.at,.wt.at tbody,.wt.at tr,.wt.at th,.wt.at td{display:block;width:auto}.wt.at tr{padding:10px 0;border-bottom:1px solid var(--line)}'
        '.wt.at th,.wt.at td{border:0;padding:2px 12px;text-align:left}.wt.at td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}}')
-NOINDEX = '<meta name="robots" content="noindex">'  # förhandsvisning: tas bort när sidan godkänns
-def fix(html): return html.replace('</head>', NOINDEX + '\n</head>', 1)
 write(SV_PATH, EN_PATH, (TITLE_SV, DESC_SV, MAIN_SV, APP.replace('/*@@APPS@@*/', apps_js('sv')), T_SV, CSS),
       (TITLE_EN, DESC_EN, MAIN_EN, APP.replace('/*@@APPS@@*/', apps_js('en')), T_EN, CSS))
-for p in (SV_PATH, EN_PATH):
-    f = R + p.strip('/') + '.html'; s = open(f, encoding='utf-8').read()
-    if NOINDEX not in s: open(f, 'w', encoding='utf-8').write(fix(s))
 print('Klart:', SV_PATH, EN_PATH, '| apparater', len(A), '| typer', sum(len(v) for *_, v in A))
