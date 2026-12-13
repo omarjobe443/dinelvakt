@@ -5,7 +5,7 @@ SLUG_EN = {
     'guide-elrakningen': 'guide-electricity-bill', 'guide-elavtal': 'guide-contract-types',
     'guide-effektavgift': 'guide-capacity-charges', 'guide-hogkostnadsskydd': 'guide-price-support-2026',
     'guide-varfor-dyr-el': 'guide-why-electricity-is-expensive',
-    'vad-kostar-en-tvattmaskin': 'washing-machine-cost', 'vad-kostar-det-att-ladda-en-elbil': 'ev-charging-cost', 'kalkylatorer': 'calculators',
+    'vad-kostar-en-tvattmaskin': 'washing-machine-cost', 'vad-kostar-det-att-ladda-en-elbil': 'ev-charging-cost', 'apparatkalkylator': 'appliance-cost-calculator', 'kalkylatorer': 'calculators',
     'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
     'nyhet-ringhals-4-startar-tidigare': 'news-ringhals-4-restarts-early',
     'nyhet-budgeten-klubbad-elstod-2027': 'news-budget-passed-support-2027',
