@@ -835,8 +835,10 @@ import glob as _g, datetime as _dt
 _today = _dt.date.today().isoformat()
 _prio = {'index': '1.0', 'idag': '0.9', 'avtal': '0.9', 'nyheter': '0.8', 'guide': '0.8', 'vad-kostar-en-tvattmaskin': '0.6', 'washing-machine-cost': '0.6'}
 _x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+_ej = {'vad-kostar-det-att-kora-en-diskmaskin', 'dishwasher-cost'}  # förhandsvisning: inte i sajtkartan förrän sidan är godkänd
 for _f in sorted(_g.glob(OUT + '*.html')) + sorted(_g.glob(OUT + 'en/*.html')):
     _sl = _f.rsplit('/', 1)[-1][:-5]
+    if _sl in _ej: continue
     _en = '/en/' in _f
     _u = 'https://www.dinelvakt.se/' + ('en/' if _en else '') + ('' if _sl == 'index' else _sl)
     _pr = _prio.get(_sl, '0.7' if _sl.startswith('nyhet') else '0.6' if _sl.startswith('guide') else '0.4')
