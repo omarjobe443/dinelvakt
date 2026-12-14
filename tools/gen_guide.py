@@ -696,10 +696,36 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elpriset-14-december', date='2026-12-14', datestr='14 december 2026',
+  title='Dyr el i hela landet i dag – även i norr – medan Ringhals 4 dröjer till lunch',
+  lead='Måndagens elpris är över 2 kr/kWh i snitt i alla fyra elområden. I SE1 och SE2 är det decembers dyraste dag hittills. Ringhals 4 väntas nu starta vid lunchtid i dag, två dygn senare än vad Vattenfall angav i lördags.',
+  body="""
+<p>Snittpriset på elbörsen i dag, måndag 14 december, ser ut så här. Priserna gäller elbörsen, utan moms, energiskatt, påslag och nätavgift.</p>
+<table><thead><tr><th>Elområde</th><th>Snitt måndag 14 december</th><th>Snitt söndag 13 december</th></tr></thead><tbody>
+<tr><td>SE1 Norra Norrland</td><td>2,25 kr/kWh</td><td>1,08 kr/kWh</td></tr>
+<tr><td>SE2 Södra Norrland</td><td>2,37 kr/kWh</td><td>1,22 kr/kWh</td></tr>
+<tr><td>SE3 Mellersta Sverige</td><td>2,60 kr/kWh</td><td>1,64 kr/kWh</td></tr>
+<tr><td>SE4 Södra Sverige</td><td>2,78 kr/kWh</td><td>1,96 kr/kWh</td></tr>
+</tbody></table>
+<p>Det ovanliga i dag är att priset i norr är nästan lika högt som i söder. Dyrast är det på eftermiddagen. Mellan 16 och 17 kostar elen omkring 4,50 kr i SE4. Billigast är det sent på kvällen och på natten, kring 1,50–1,75 kr i södra Sverige.</p>
+<h2>Ringhals 4 försenad igen</h2>
+<p>I lördags räknade Vattenfall med att Ringhals 4 skulle starta samma kväll. Starten har sedan skjutits upp två gånger. Nu planerar Vattenfall att reaktorn ska börja leverera el vid lunchtid i dag och nå normal produktion under måndagen. Ringhals 3 är planerad att starta den 28 december. Datumen är preliminära.</p>
+<h2>Högkostnadsskyddet i december</h2>
+<p>Hittills i december är snittpriset cirka 1,84 kr/kWh i SE3 och 2,66 kr/kWh i SE4, enligt Elprisradar. I SE1 och SE2 ligger det kring 0,57 kr/kWh. Om december omfattas av högkostnadsskyddet avgörs av hela månadens snittpris, som måste vara över 1,50 kr/kWh.</p>
+<h2>Vad kan du göra?</h2>
+<p>Har du timpris eller kvartspris: undvik tvätt, disk och elbilsladdning på eftermiddagen och vänta till sent i kväll. Med fast pris påverkas du inte direkt av dagens pris.</p>
+""",
+  cta=('Se timpriserna för ditt elområde', 'Kolla när elen är billigast i dag och i morgon.', '/idag', 'Till dagens priser'),
+  sources=[('Oskarshamns-Nytt – Elpriset rusar i hela landet', 'https://www.oskarshamns-nytt.se/elpriset-rusar-i-hela-landet-har-ar-timmarna-att-undvika/'),
+   ('NU – Prischock i morgon i hela Sverige', 'https://nu.se/prischock-i-morgon-i-hela-sverige-alla-elpriser-14-december/'),
+   ('Vattenfall – Ringhals 4 återstartar 14 december', 'https://group.vattenfall.com/se/nyheter-och-press/nyheter/2026/lackage-i-reaktorkylpump--ringhals-4-tas-ur-drift'),
+   ('Bulletin – Ringhals 4 försenas igen', 'https://bulletin.nu/ringhals-4-forsenas-igen-ska-starta-pa-mandag'),
+   ('Elprisradar – Elpriser december 2026', 'https://elprisradar.se/elpris/historik/2026/12')]),
  dict(slug='nyhet-ringhals-4-startar-tidigare', date='2026-12-12', datestr='12 december 2026',
   title='Ringhals 4 startar i kväll – två dagar tidigare än planerat',
   lead='Ringhals 4 väntas starta igen i kväll, lördag 12 december, och nå full produktion på måndag morgon. Ringhals 3 står fortsatt still till den 28 december.',
   body="""
+<p><b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a></p>
 <p>Reparationen av en tätning på en av reaktorkylvattenpumparna i Ringhals 4 har gått bra. Därför kan reaktorn starta två dagar tidigare än Vattenfall hade planerat. Enligt SVT, med uppgifter från Ringhals, är den nya tidplanen lördag kväll den 12 december, med normal produktion från måndag morgon den 14 december.</p>
 <p>Ringhals 4 stoppades den 1 december på grund av ett läckage, bara omkring en vecka efter att reaktorn startat efter sin årliga revision.</p>
 <p>Ringhals 3 är fortfarande avställd. Enligt Vattenfall är återstarten planerad till den 28 december, efter att en tätning i en kylvattenpump har kontrollerats. Datumen är preliminära och kan ändras.</p>

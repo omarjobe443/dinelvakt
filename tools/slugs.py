@@ -8,6 +8,7 @@ SLUG_EN = {
     'vad-kostar-en-tvattmaskin': 'washing-machine-cost', 'vad-kostar-det-att-ladda-en-elbil': 'ev-charging-cost', 'apparatkalkylator': 'appliance-cost-calculator', 'vad-kostar-det-att-kora-en-diskmaskin': 'dishwasher-cost', 'vad-kostar-det-att-kora-en-torktumlare': 'tumble-dryer-cost', 'kalkylatorer': 'calculators',
     'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
     'nyhet-ringhals-4-startar-tidigare': 'news-ringhals-4-restarts-early',
+    'nyhet-elpriset-14-december': 'news-electricity-price-14-december',
     'nyhet-budgeten-klubbad-elstod-2027': 'news-budget-passed-support-2027',
     'nyhet-ringhals-3-star-over-jul': 'news-ringhals-3-offline-over-christmas',
     'nyhet-elstod-2027-budget': 'news-support-2027-budget',

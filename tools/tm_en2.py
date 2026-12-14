@@ -388,6 +388,41 @@ t('''<a href="https://borsvarlden.com/artiklar/ringhals-4-vantas-aterstarta-pa-l
   '''<a href="https://borsvarlden.com/artiklar/ringhals-4-vantas-aterstarta-pa-lordag-tidigare-an-planerat-svt" rel="noopener" target="_blank">Börsvärlden/SVT – Ringhals 4 expected to restart on Saturday, earlier than planned</a>''')
 t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target="_blank">Elprisradar – Snittpris el 2026</a>''',
   '''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target="_blank">Elprisradar – Average electricity prices 2026</a>''')
+t('''<b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a>''',
+  '''<b>Update 14 December:</b> The restart was delayed. Ringhals 4 is now expected back around midday on Monday 14 December. <a href="/nyhet-elpriset-14-december">Read today's news story.</a>''')
+
+# ---------- Nyhet 14 december: dyr el i hela landet, Ringhals 4 försenad ----------
+t('''Dyr el i hela landet i dag – även i norr – medan Ringhals 4 dröjer till lunch – Din Elvakt''', '''Expensive power across Sweden today – even in the north – as Ringhals 4 slips to midday – Din Elvakt''')
+t('''Dyr el i hela landet i dag – även i norr – medan Ringhals 4 dröjer till lunch''', '''Expensive power across Sweden today – even in the north – as Ringhals 4 slips to midday''')
+t('''Måndagens elpris är över 2 kr/kWh i snitt i alla fyra elområden. I SE1 och SE2 är det decembers dyraste dag hittills. Ringhals 4 väntas nu starta vid lunchtid i dag, två dygn senare än vad Vattenfall angav i lördags.''',
+  '''Monday's power price averages over 2 kr/kWh in all four price areas (elområden). In SE1 and SE2 it is the most expensive day of December so far. Ringhals 4 is now expected to restart around lunchtime today, two days later than Vattenfall said on Saturday.''')
+t('''Snittpriset på elbörsen i dag, måndag 14 december, ser ut så här. Priserna gäller elbörsen, utan moms, energiskatt, påslag och nätavgift.''',
+  '''Here are today's average power exchange prices for Monday 14 December. The prices are exchange prices, excluding VAT, energy tax (energiskatt), supplier mark-up and grid fee.''')
+t('''Snitt måndag 14 december''', '''Average Monday 14 December''')
+t('''Snitt söndag 13 december''', '''Average Sunday 13 December''')
+t('''2,25 kr/kWh''', '''2.25 kr/kWh'''); t('''1,08 kr/kWh''', '''1.08 kr/kWh''')
+t('''2,37 kr/kWh''', '''2.37 kr/kWh'''); t('''1,22 kr/kWh''', '''1.22 kr/kWh''')
+t('''2,60 kr/kWh''', '''2.60 kr/kWh'''); t('''1,64 kr/kWh''', '''1.64 kr/kWh''')
+t('''2,78 kr/kWh''', '''2.78 kr/kWh'''); t('''1,96 kr/kWh''', '''1.96 kr/kWh''')
+t('''Det ovanliga i dag är att priset i norr är nästan lika högt som i söder. Dyrast är det på eftermiddagen. Mellan 16 och 17 kostar elen omkring 4,50 kr i SE4. Billigast är det sent på kvällen och på natten, kring 1,50–1,75 kr i södra Sverige.''',
+  '''What is unusual today is that prices in the north are almost as high as in the south. Power is most expensive in the afternoon: between 16 and 17 it costs around 4.50 kr in SE4. It is cheapest late in the evening and at night, at around 1.50–1.75 kr in southern Sweden.''')
+t('''Ringhals 4 försenad igen''', '''Ringhals 4 delayed again''')
+t('''I lördags räknade Vattenfall med att Ringhals 4 skulle starta samma kväll. Starten har sedan skjutits upp två gånger. Nu planerar Vattenfall att reaktorn ska börja leverera el vid lunchtid i dag och nå normal produktion under måndagen. Ringhals 3 är planerad att starta den 28 december. Datumen är preliminära.''',
+  '''On Saturday, Vattenfall expected Ringhals 4 to restart that same evening. The restart has since been pushed back twice. Vattenfall now plans for the reactor to start delivering power around lunchtime today and to reach normal output during Monday. Ringhals 3 is scheduled to restart on 28 December. The dates are preliminary.''')
+t('''Hittills i december är snittpriset cirka 1,84 kr/kWh i SE3 och 2,66 kr/kWh i SE4, enligt Elprisradar. I SE1 och SE2 ligger det kring 0,57 kr/kWh. Om december omfattas av högkostnadsskyddet avgörs av hela månadens snittpris, som måste vara över 1,50 kr/kWh.''',
+  '''So far in December, the average price is about 1.84 kr/kWh in SE3 and 2.66 kr/kWh in SE4, according to Elprisradar. In SE1 and SE2 it is around 0.57 kr/kWh. Whether December qualifies for price support (högkostnadsskydd) depends on the average price for the whole month, which must be above 1.50 kr/kWh.''')
+t('''Har du timpris eller kvartspris: undvik tvätt, disk och elbilsladdning på eftermiddagen och vänta till sent i kväll. Med fast pris påverkas du inte direkt av dagens pris.''',
+  '''If you have an hourly or quarter-hourly price, avoid laundry, dishwashing and EV charging in the afternoon and wait until late this evening. With a fixed price, today's price does not affect you directly.''')
+t('''<a href="https://www.oskarshamns-nytt.se/elpriset-rusar-i-hela-landet-har-ar-timmarna-att-undvika/" rel="noopener" target="_blank">Oskarshamns-Nytt – Elpriset rusar i hela landet</a>''',
+  '''<a href="https://www.oskarshamns-nytt.se/elpriset-rusar-i-hela-landet-har-ar-timmarna-att-undvika/" rel="noopener" target="_blank">Oskarshamns-Nytt – Electricity prices soar across the country</a>''')
+t('''<a href="https://nu.se/prischock-i-morgon-i-hela-sverige-alla-elpriser-14-december/" rel="noopener" target="_blank">NU – Prischock i morgon i hela Sverige</a>''',
+  '''<a href="https://nu.se/prischock-i-morgon-i-hela-sverige-alla-elpriser-14-december/" rel="noopener" target="_blank">NU – Price shock across Sweden tomorrow</a>''')
+t('''<a href="https://group.vattenfall.com/se/nyheter-och-press/nyheter/2026/lackage-i-reaktorkylpump--ringhals-4-tas-ur-drift" rel="noopener" target="_blank">Vattenfall – Ringhals 4 återstartar 14 december</a>''',
+  '''<a href="https://group.vattenfall.com/se/nyheter-och-press/nyheter/2026/lackage-i-reaktorkylpump--ringhals-4-tas-ur-drift" rel="noopener" target="_blank">Vattenfall – Ringhals 4 restarts on 14 December</a>''')
+t('''<a href="https://bulletin.nu/ringhals-4-forsenas-igen-ska-starta-pa-mandag" rel="noopener" target="_blank">Bulletin – Ringhals 4 försenas igen</a>''',
+  '''<a href="https://bulletin.nu/ringhals-4-forsenas-igen-ska-starta-pa-mandag" rel="noopener" target="_blank">Bulletin – Ringhals 4 delayed again</a>''')
+t('''<a href="https://elprisradar.se/elpris/historik/2026/12" rel="noopener" target="_blank">Elprisradar – Elpriser december 2026</a>''',
+  '''<a href="https://elprisradar.se/elpris/historik/2026/12" rel="noopener" target="_blank">Elprisradar – Electricity prices December 2026</a>''')
 
 # ---------- Energiguide: snabbt svar om tvättmaskinen ----------
 t('''Vad kostar det att köra en tvättmaskin?''', '''How much does it cost to run a washing machine?''')
