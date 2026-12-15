@@ -568,7 +568,7 @@ pages['guide-elomraden'] = page('guide-elomraden', 'Elområden SE1–SE4 – vad
 pages['guide-energiskatt'] = page('guide-energiskatt', 'Energiskatt på el – och nedsatt skatt i norr', 'Energiskatten på el 2026 och 2027, vem som tar ut den och vilka kommuner i norra Sverige som har nedsatt energiskatt.', article(
  'guide-energiskatt', 'Energiskatt på el – och nedsatt skatt i norr', '', 'Energiskatt',
  'Energiskatten är densamma oavsett elavtal och tas ut via elnätsfakturan. I vissa kommuner i norra Sverige är den lägre.',
- '<ul><li>2026 är energiskatten <b>36,0 öre/kWh</b>, eller 45 öre med moms. Den sänktes från 43,9 öre den 1 januari 2026.</li><li>2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms.</li><li>I vissa kommuner i norra Sverige är skatten <b>9,6 öre lägre</b> för hushåll och företag i tjänstesektorn.</li></ul>',
+ '<ul><li>2026 är energiskatten <b>36,0 öre/kWh</b>, eller 45 öre med moms. Den sänktes från 43,9 öre den 1 januari 2026.</li><li>2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms. Regeringen har sagt att den vill slopa indexeringen. Om det beslutas kan skatten bli kvar på 36,0 öre.</li><li>I vissa kommuner i norra Sverige är skatten <b>9,6 öre lägre</b> för hushåll och företag i tjänstesektorn.</li></ul>',
  """
 <h2>Vad är energiskatt?</h2>
 <p>Energiskatt är en skatt till staten för varje kilowattimme el du använder. Den är densamma oavsett vilket elhandelsföretag eller avtal du har. Elnätsföretaget redovisar skatten och tar ut den via elnätsfakturan. Moms på 25 % läggs även på energiskatten.</p>
@@ -696,6 +696,20 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elskatten-indexering-2027', date='2026-12-15', datestr='15 december 2026',
+  title='Regeringen vill stoppa höjningen av elskatten – men än är inget beslutat',
+  lead='Energiminister Carl-Oskar Bohlin (M) säger att regeringen så snart som möjligt vill slopa den årliga indexeringen av energiskatten på el. I dag är höjningen vid nyår redan bestämd, och ett stopp kräver ett nytt beslut.',
+  body="""
+<p>Energiskatten på el är i dag 36,0 öre/kWh utan moms i större delen av landet. Den 1 januari 2027 höjs den till 36,2 öre/kWh, eller 45,25 öre med moms. Höjningen följer av att skatten räknas upp automatiskt varje år efter prisutvecklingen. Det kallas indexering.</p>
+<p>I SVT:s Agenda söndag 13 december sa energiminister Carl-Oskar Bohlin (M) att regeringen vill ta bort indexeringen. ”Vi kommer så snabbt som möjligt ta initiativ till att slopa den här indexeringen”, sa han enligt NU. Regeringen ska återkomma med ett förslag.</p>
+<h2>Beslut eller förslag?</h2>
+<p>Det är ett besked om vad regeringen vill göra, inte ett beslut. Höjningen till 36,2 öre är redan fastställd. För att stoppa den krävs ett nytt beslut, och det är ännu inte klart när det kan ske. Ingen sänkning av skatten har aviserats. Branschorganisationen Energiföretagen välkomnar beskedet och vill dessutom se en tillfällig sänkning av elskatt och moms. Det är ett önskemål från branschen, inte regeringens förslag.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Skillnaden är liten. För en villa som använder 20 000 kWh per år handlar det om cirka 50 kronor per år inklusive moms, om höjningen stoppas för hela 2027. Elpriset, nätavgiften och ditt elavtal påverkar räkningen betydligt mer. Du behöver inte göra något.</p>
+""",
+  cta=('Så består din elräkning', 'Se vad energiskatten, nätavgiften och elpriset betyder på fakturan.', '/guide-elrakningen', 'Till guiden'),
+  sources=[('NU – Regeringens besked: Stoppar höjningen av elskatten', 'https://nu.se/regeringens-besked-i-kvall-stoppar-hojningen-av-elskatten/'),
+   ('Energiföretagen – Genomför tillfällig sänkning av elskatt och moms – utöver slopad indexering', 'https://www.energiforetagen.se/pressrum/nyheter/2026/december/genomfor-tillfallig-sankning-av-elskatt-och-moms--utover-slopad-indexering/')]),
  dict(slug='nyhet-elpriset-14-december', date='2026-12-14', datestr='14 december 2026',
   title='Dyr el i hela landet i dag – även i norr – medan Ringhals 4 dröjer till lunch',
   lead='Måndagens elpris är över 2 kr/kWh i snitt i alla fyra elområden. I SE1 och SE2 är det decembers dyraste dag hittills. Ringhals 4 väntas nu starta vid lunchtid i dag, två dygn senare än vad Vattenfall angav i lördags.',

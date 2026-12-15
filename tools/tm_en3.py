@@ -73,7 +73,7 @@ t('''Energiskatten är densamma oavsett elavtal och tas ut via elnätsfakturan. 
   '''The energy tax (energiskatt) is the same regardless of your electricity contract and is charged on your grid bill. In some municipalities in northern Sweden it is lower.''')
 t('''2026 är energiskatten <b>36,0 öre/kWh</b>, eller 45 öre med moms. Den sänktes från 43,9 öre den 1 januari 2026.''',
   '''In 2026 the energy tax is <b>36.0 öre/kWh</b>, or 45 öre including VAT. It was lowered from 43.9 öre on 1 January 2026.''')
-t('''2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms.''', '''In 2027 it will be 36.2 öre/kWh, or 45.25 öre including VAT.''')
+t('''2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms. Regeringen har sagt att den vill slopa indexeringen. Om det beslutas kan skatten bli kvar på 36,0 öre.''', '''In 2027 it will be 36.2 öre/kWh, or 45.25 öre including VAT. The government has said it wants to scrap indexation. If that is decided, the tax could stay at 36.0 öre.''')
 t('''I vissa kommuner i norra Sverige är skatten <b>9,6 öre lägre</b> för hushåll och företag i tjänstesektorn.''',
   '''In some municipalities in northern Sweden the tax is <b>9.6 öre lower</b> for households and service-sector businesses.''')
 t('''Vad är energiskatt?''', '''What is energy tax?''')
