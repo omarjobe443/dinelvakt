@@ -696,6 +696,24 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-flaskhalsintakter-foretag-elstod', date='2026-12-16', datestr='16 december 2026',
+  title='Regeringen vill använda flaskhalsintäkter till elkunder – även företag kan komma i fråga',
+  lead='Energiminister Carl-Oskar Bohlin (M) säger att regeringen ska försöka använda Svenska kraftnäts flaskhalsintäkter för att kompensera elkunder i södra Sverige, även företag. Inget är beslutat, och det finns varken belopp eller datum.',
+  body="""
+<p>Dagens elstöd, högkostnadsskyddet, gäller bara hushåll. Regeringen har avsatt 2 miljarder kronor för det i budgeten. Småföretag som drabbats av höga elpriser får i dag inget stöd.</p>
+<p>I TV4 Nyhetsmorgon tisdag 15 december sa Bohlin att regeringen ska försöka använda flaskhalsintäkterna för att kompensera elkunder, inklusive företag, i södra Sverige. Till Dagens industri sa han att regeringen öppnar för att titta på om elstödet kan breddas till företag.</p>
+<h2>Vad är flaskhalsintäkter?</h2>
+<p>När el inte kan föras fritt mellan elområdena blir priset olika i olika delar av landet. Prisskillnaden ger Svenska kraftnät intäkter, så kallade flaskhalsintäkter. Enligt Svenska kraftnät kan höstens höga priser i söder ge minst 5 miljarder kronor extra under fjärde kvartalet 2026 jämfört med ett normalt år. Hur pengarna får användas styrs av EU-regler.</p>
+<h2>Beslut eller förslag?</h2>
+<p>Det är en avsikt, inte ett beslut. Svenska kraftnät ska senast 14 januari 2027 redovisa för regeringen hur stora överskotten är och föreslå hur de kan användas. Bohlin har inte sagt hur mycket pengar det kan bli eller när de i så fall betalas ut.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Du behöver inte göra något nu. Har du ett företag i södra Sverige kan det vara värt att följa frågan efter 14 januari. För hushåll gäller högkostnadsskyddet som tidigare.</p>
+""",
+  cta=('Så fungerar högkostnadsskyddet', 'Guiden visar hur skyddet fungerar och hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('NU – Regeringen ger löfte till hårt pressade elkunder', 'https://nu.se/regeringen-ger-lofte-till-hart-pressade-elkunder/'),
+   ('Börskollen (TT) – Företag kan få del av elstödet – regeringen öppnar för breddning', 'https://www.borskollen.se/nyheter/27/foretag-kan-fa-del-av-elstodet-regeringen-oppnar-for-breddning'),
+   ('Regeringen – Uppdrag till Svenska kraftnät att redovisa överskott av flaskhalsinkomster', 'https://www.regeringen.se/regeringsuppdrag/2026/09/uppdrag-till-affarsverket-svenska-kraftnat-att-redovisa-arliga-overskott-av-flaskhalsinkomster-samt-foresla-anvandningsomraden-for-dessa/'),
+   ('Företagarna – Rekordstora flaskhalsinkomster kan bli pengar tillbaka till företagen', 'https://www.foretagarna.se/nyheter/riks/2026/november/rekordstora-flaskhalsinkomster-kan-bli-pengar-tillbaka-till-foretagen/')]),
  dict(slug='nyhet-elskatten-indexering-2027', date='2026-12-15', datestr='15 december 2026',
   title='Regeringen vill stoppa höjningen av elskatten – men än är inget beslutat',
   lead='Energiminister Carl-Oskar Bohlin (M) säger att regeringen så snart som möjligt vill slopa den årliga indexeringen av energiskatten på el. I dag är höjningen vid nyår redan bestämd, och ett stopp kräver ett nytt beslut.',

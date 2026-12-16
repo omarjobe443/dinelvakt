@@ -391,6 +391,34 @@ t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target
 t('''<b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a>''',
   '''<b>Update 14 December:</b> The restart was delayed. Ringhals 4 is now expected back around midday on Monday 14 December. <a href="/nyhet-elpriset-14-december">Read today's news story.</a>''')
 
+# ---------- Nyhet 16 december: flaskhalsintäkter till elkunder, även företag ----------
+t('''Regeringen vill använda flaskhalsintäkter till elkunder – även företag kan komma i fråga – Din Elvakt''',
+  '''The government wants to use congestion revenue for electricity customers – businesses may be included – Din Elvakt''')
+t('''Regeringen vill använda flaskhalsintäkter till elkunder – även företag kan komma i fråga''',
+  '''The government wants to use congestion revenue for electricity customers – businesses may be included''')
+t('''Energiminister Carl-Oskar Bohlin (M) säger att regeringen ska försöka använda Svenska kraftnäts flaskhalsintäkter för att kompensera elkunder i södra Sverige, även företag. Inget är beslutat, och det finns varken belopp eller datum.''',
+  '''Energy minister Carl-Oskar Bohlin (M) says the government will try to use Svenska kraftnät's congestion revenue (flaskhalsintäkter) to compensate electricity customers in southern Sweden, including businesses. Nothing has been decided, and there are no amounts or dates.''')
+t('''Dagens elstöd, högkostnadsskyddet, gäller bara hushåll. Regeringen har avsatt 2 miljarder kronor för det i budgeten. Småföretag som drabbats av höga elpriser får i dag inget stöd.''',
+  '''The current electricity support, the price support (högkostnadsskydd), only covers households. The government has set aside 2 billion kronor for it in the budget. Small businesses hit by high electricity prices currently get no support.''')
+t('''I TV4 Nyhetsmorgon tisdag 15 december sa Bohlin att regeringen ska försöka använda flaskhalsintäkterna för att kompensera elkunder, inklusive företag, i södra Sverige. Till Dagens industri sa han att regeringen öppnar för att titta på om elstödet kan breddas till företag.''',
+  '''On TV4's Nyhetsmorgon on Tuesday 15 December, Bohlin said the government will try to use the congestion revenue to compensate electricity customers, including businesses, in southern Sweden. He told Dagens industri that the government is open to looking at whether the support can be extended to businesses.''')
+t('''Vad är flaskhalsintäkter?''',
+  '''What is congestion revenue?''')
+t('''När el inte kan föras fritt mellan elområdena blir priset olika i olika delar av landet. Prisskillnaden ger Svenska kraftnät intäkter, så kallade flaskhalsintäkter. Enligt Svenska kraftnät kan höstens höga priser i söder ge minst 5 miljarder kronor extra under fjärde kvartalet 2026 jämfört med ett normalt år. Hur pengarna får användas styrs av EU-regler.''',
+  '''When power cannot flow freely between the price areas (elområden), prices differ across the country. The price difference gives the grid operator Svenska kraftnät income known as congestion revenue (flaskhalsintäkter). According to Svenska kraftnät, this autumn's high prices in the south could bring in at least 5 billion kronor extra in the fourth quarter of 2026 compared with a normal year. EU rules govern how the money may be used.''')
+t('''Det är en avsikt, inte ett beslut. Svenska kraftnät ska senast 14 januari 2027 redovisa för regeringen hur stora överskotten är och föreslå hur de kan användas. Bohlin har inte sagt hur mycket pengar det kan bli eller när de i så fall betalas ut.''',
+  '''This is an intention, not a decision. By 14 January 2027, Svenska kraftnät is to report to the government how large the surpluses are and propose how they could be used. Bohlin has not said how much money it could amount to or when it would be paid out, if at all.''')
+t('''Du behöver inte göra något nu. Har du ett företag i södra Sverige kan det vara värt att följa frågan efter 14 januari. För hushåll gäller högkostnadsskyddet som tidigare.''',
+  '''You do not need to do anything now. If you run a business in southern Sweden, it may be worth following the issue after 14 January. For households, the price support works as before.''')
+t('''<a href="https://nu.se/regeringen-ger-lofte-till-hart-pressade-elkunder/" rel="noopener" target="_blank">NU – Regeringen ger löfte till hårt pressade elkunder</a>''',
+  '''<a href="https://nu.se/regeringen-ger-lofte-till-hart-pressade-elkunder/" rel="noopener" target="_blank">NU – The government makes a promise to hard-pressed electricity customers</a>''')
+t('''<a href="https://www.borskollen.se/nyheter/27/foretag-kan-fa-del-av-elstodet-regeringen-oppnar-for-breddning" rel="noopener" target="_blank">Börskollen (TT) – Företag kan få del av elstödet – regeringen öppnar för breddning</a>''',
+  '''<a href="https://www.borskollen.se/nyheter/27/foretag-kan-fa-del-av-elstodet-regeringen-oppnar-for-breddning" rel="noopener" target="_blank">Börskollen (TT) – Businesses may get a share of the electricity support – government open to widening it</a>''')
+t('''<a href="https://www.regeringen.se/regeringsuppdrag/2026/09/uppdrag-till-affarsverket-svenska-kraftnat-att-redovisa-arliga-overskott-av-flaskhalsinkomster-samt-foresla-anvandningsomraden-for-dessa/" rel="noopener" target="_blank">Regeringen – Uppdrag till Svenska kraftnät att redovisa överskott av flaskhalsinkomster</a>''',
+  '''<a href="https://www.regeringen.se/regeringsuppdrag/2026/09/uppdrag-till-affarsverket-svenska-kraftnat-att-redovisa-arliga-overskott-av-flaskhalsinkomster-samt-foresla-anvandningsomraden-for-dessa/" rel="noopener" target="_blank">Government Offices – Assignment to Svenska kraftnät to report surplus congestion revenue</a>''')
+t('''<a href="https://www.foretagarna.se/nyheter/riks/2026/november/rekordstora-flaskhalsinkomster-kan-bli-pengar-tillbaka-till-foretagen/" rel="noopener" target="_blank">Företagarna – Rekordstora flaskhalsinkomster kan bli pengar tillbaka till företagen</a>''',
+  '''<a href="https://www.foretagarna.se/nyheter/riks/2026/november/rekordstora-flaskhalsinkomster-kan-bli-pengar-tillbaka-till-foretagen/" rel="noopener" target="_blank">Företagarna – Record congestion revenue could mean money back for businesses</a>''')
+
 # ---------- Nyhet 15 december: regeringen vill slopa indexeringen av elskatten ----------
 t('''Regeringen vill stoppa höjningen av elskatten – men än är inget beslutat – Din Elvakt''', '''The government wants to stop the electricity tax increase – but nothing has been decided yet – Din Elvakt''')
 t('''Regeringen vill stoppa höjningen av elskatten – men än är inget beslutat''', '''The government wants to stop the electricity tax increase – but nothing has been decided yet''')
