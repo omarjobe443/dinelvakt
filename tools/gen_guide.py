@@ -696,6 +696,24 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-avbetalning-elrakning', date='2026-12-17', datestr='17 december 2026',
+  title='Elbolag erbjuder avbetalning utan avgift – så kan du dela upp en dyr elräkning',
+  lead='Vattenfall tar bort avgifterna för att dela upp elräkningen i vinter. Även Eon och Fortum erbjuder avbetalning utan ränta eller avgifter. Kontakta ditt bolag innan räkningen förfaller.',
+  body="""
+<p>Efter höstens höga elpriser i södra Sverige har många fått ovanligt stora räkningar för november. Flera elbolag gör det nu enklare att betala dem i omgångar.</p>
+<h2>Vattenfall</h2>
+<p>Vattenfall slopar uppläggningsavgiften på 170 kronor och aviseringsavgiften på 45 kronor för avbetalningsplaner. Det gäller både elhandels- och elnätskunder, från december 2026 till och med mars 2027. Har du redan en avbetalningsplan kan du lägga till ytterligare en faktura i den. Enligt Vattenfall är en avbetalningsplan främst tänkt för räkningar på cirka 2 000 kronor eller mer. Vid mindre belopp kan du i stället få en månads anstånd.</p>
+<h2>Eon och Fortum</h2>
+<p>Eon låter kunder dela upp betalningen utan ränta eller avgifter. Fortum erbjuder sedan tidigare avbetalning utan avgift. Ellevio tar enligt Dagens PS ut en avgift och ränta för avbetalning.</p>
+<h2>Bra att veta</h2>
+<p>Du har ingen lagstadgad rätt att få avbetalning eller anstånd, enligt Konsumentverket som citeras av Dagens PS. Det är bolagets beslut. En avbetalningsplan sänker inte kostnaden, den sprider bara ut den.</p>
+<h2>Vad kan du göra?</h2>
+<p>Är räkningen svår att betala: kontakta elbolaget eller nätbolaget före förfallodagen, så slipper du påminnelseavgift. Har du elhandel och elnät från olika bolag behöver du kontakta båda. Om du har rörligt pris kan det också vara värt att se över ditt elavtal inför januari.</p>
+""",
+  cta=('Se över ditt elavtal', 'Jämför avtalstyper och se vad som passar dig.', '/guide-elavtal', 'Till guiden'),
+  sources=[('Affärsvärlden (Finwire) – Vattenfall slopar avgifter för avbetalning i vinter', 'https://www.affarsvarlden.se/artikel/vattenfall-slopar-avgifter-for-avbetalning-i-vinter'),
+   ('NU (TT) – Efter elprischocken: bolagen erbjuder räntefri avbetalning', 'https://nu.se/efter-elprischocken-bolagen-erbjuder-rantefri-avbetalning/'),
+   ('Dagens PS – Vattenfall slopar två avgifter', 'https://dagensps.se/privatekonomi/nu-ska-du-fa-hjalp-med-elrakningen-vattenfall-slopar-tva-avgifter')]),
  dict(slug='nyhet-flaskhalsintakter-foretag-elstod', date='2026-12-16', datestr='16 december 2026',
   title='Regeringen vill använda flaskhalsintäkter till elkunder – även företag kan komma i fråga',
   lead='Energiminister Carl-Oskar Bohlin (M) säger att regeringen ska försöka använda Svenska kraftnäts flaskhalsintäkter för att kompensera elkunder i södra Sverige, även företag. Inget är beslutat, och det finns varken belopp eller datum.',

@@ -391,6 +391,42 @@ t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target
 t('''<b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a>''',
   '''<b>Update 14 December:</b> The restart was delayed. Ringhals 4 is now expected back around midday on Monday 14 December. <a href="/nyhet-elpriset-14-december">Read today's news story.</a>''')
 
+# ---------- Nyhet 17 december: avbetalning av elräkningen ----------
+t('''Elbolag erbjuder avbetalning utan avgift – så kan du dela upp en dyr elräkning – Din Elvakt''',
+  '''Power companies offer fee-free payment plans – how to split a large electricity bill – Din Elvakt''')
+t('''Elbolag erbjuder avbetalning utan avgift – så kan du dela upp en dyr elräkning''',
+  '''Power companies offer fee-free payment plans – how to split a large electricity bill''')
+t('''Vattenfall tar bort avgifterna för att dela upp elräkningen i vinter. Även Eon och Fortum erbjuder avbetalning utan ränta eller avgifter. Kontakta ditt bolag innan räkningen förfaller.''',
+  '''Vattenfall is dropping its fees for splitting electricity bills this winter. Eon and Fortum also offer payment plans (avbetalningsplan) without interest or fees. Contact your company before the bill is due.''')
+t('''Efter höstens höga elpriser i södra Sverige har många fått ovanligt stora räkningar för november. Flera elbolag gör det nu enklare att betala dem i omgångar.''',
+  '''After this autumn's high electricity prices in southern Sweden, many people have received unusually large bills for November. Several power companies are now making it easier to pay them in instalments.''')
+t('''Vattenfall''',
+  '''Vattenfall''')
+t('''Vattenfall slopar uppläggningsavgiften på 170 kronor och aviseringsavgiften på 45 kronor för avbetalningsplaner. Det gäller både elhandels- och elnätskunder, från december 2026 till och med mars 2027. Har du redan en avbetalningsplan kan du lägga till ytterligare en faktura i den. Enligt Vattenfall är en avbetalningsplan främst tänkt för räkningar på cirka 2 000 kronor eller mer. Vid mindre belopp kan du i stället få en månads anstånd.''',
+  '''Vattenfall is removing its 170 kronor set-up fee and its 45 kronor notification fee for payment plans. This applies to both its electricity supply and grid customers, from December 2026 to the end of March 2027. If you already have a payment plan, you can add another bill to it. According to Vattenfall, a payment plan is mainly intended for bills of around 2,000 kronor or more. For smaller amounts, you can instead get one month's deferral (anstånd).''')
+t('''Eon och Fortum''',
+  '''Eon and Fortum''')
+t('''Eon låter kunder dela upp betalningen utan ränta eller avgifter. Fortum erbjuder sedan tidigare avbetalning utan avgift. Ellevio tar enligt Dagens PS ut en avgift och ränta för avbetalning.''',
+  '''Eon lets customers split the payment without interest or fees. Fortum already offered fee-free payment plans. According to Dagens PS, Ellevio charges a fee and interest for payment plans.''')
+t('''Bra att veta''',
+  '''Good to know''')
+t('''Du har ingen lagstadgad rätt att få avbetalning eller anstånd, enligt Konsumentverket som citeras av Dagens PS. Det är bolagets beslut. En avbetalningsplan sänker inte kostnaden, den sprider bara ut den.''',
+  '''You have no legal right to a payment plan or deferral, according to the Swedish Consumer Agency (Konsumentverket), as quoted by Dagens PS. It is the company's decision. A payment plan does not lower the cost; it only spreads it out.''')
+t('''Vad kan du göra?''',
+  '''What can you do?''')
+t('''Är räkningen svår att betala: kontakta elbolaget eller nätbolaget före förfallodagen, så slipper du påminnelseavgift. Har du elhandel och elnät från olika bolag behöver du kontakta båda. Om du har rörligt pris kan det också vara värt att se över ditt elavtal inför januari.''',
+  '''If the bill is hard to pay, contact your electricity supplier or grid company before the due date to avoid a reminder fee. If your electricity supply and grid come from different companies, you need to contact both. If you have a variable price, it may also be worth reviewing your contract ahead of January.''')
+t('''<b>Se över ditt elavtal</b><span style="opacity:.85">Jämför avtalstyper och se vad som passar dig.</span>''',
+  '''<b>Review your electricity contract</b><span style="opacity:.85">Compare contract types and see what suits you.</span>''')
+t('''<a class="btn" href="/guide-elavtal">Till guiden</a>''',
+  '''<a class="btn" href="/guide-elavtal">Go to the guide</a>''')
+t('''<a href="https://www.affarsvarlden.se/artikel/vattenfall-slopar-avgifter-for-avbetalning-i-vinter" rel="noopener" target="_blank">Affärsvärlden (Finwire) – Vattenfall slopar avgifter för avbetalning i vinter</a>''',
+  '''<a href="https://www.affarsvarlden.se/artikel/vattenfall-slopar-avgifter-for-avbetalning-i-vinter" rel="noopener" target="_blank">Affärsvärlden (Finwire) – Vattenfall drops payment plan fees this winter</a>''')
+t('''<a href="https://nu.se/efter-elprischocken-bolagen-erbjuder-rantefri-avbetalning/" rel="noopener" target="_blank">NU (TT) – Efter elprischocken: bolagen erbjuder räntefri avbetalning</a>''',
+  '''<a href="https://nu.se/efter-elprischocken-bolagen-erbjuder-rantefri-avbetalning/" rel="noopener" target="_blank">NU (TT) – After the price shock: companies offer interest-free payment plans</a>''')
+t('''<a href="https://dagensps.se/privatekonomi/nu-ska-du-fa-hjalp-med-elrakningen-vattenfall-slopar-tva-avgifter" rel="noopener" target="_blank">Dagens PS – Vattenfall slopar två avgifter</a>''',
+  '''<a href="https://dagensps.se/privatekonomi/nu-ska-du-fa-hjalp-med-elrakningen-vattenfall-slopar-tva-avgifter" rel="noopener" target="_blank">Dagens PS – Vattenfall drops two fees</a>''')
+
 # ---------- Nyhet 16 december: flaskhalsintäkter till elkunder, även företag ----------
 t('''Regeringen vill använda flaskhalsintäkter till elkunder – även företag kan komma i fråga – Din Elvakt''',
   '''The government wants to use congestion revenue for electricity customers – businesses may be included – Din Elvakt''')

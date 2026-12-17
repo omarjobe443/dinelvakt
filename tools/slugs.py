@@ -7,6 +7,7 @@ SLUG_EN = {
     'guide-varfor-dyr-el': 'guide-why-electricity-is-expensive',
     'vad-kostar-en-tvattmaskin': 'washing-machine-cost', 'vad-kostar-det-att-ladda-en-elbil': 'ev-charging-cost', 'apparatkalkylator': 'appliance-cost-calculator', 'vad-kostar-det-att-kora-en-diskmaskin': 'dishwasher-cost', 'vad-kostar-det-att-kora-en-torktumlare': 'tumble-dryer-cost', 'kalkylatorer': 'calculators',
     'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
+    'nyhet-avbetalning-elrakning': 'news-electricity-bill-payment-plans',
     'nyhet-flaskhalsintakter-foretag-elstod': 'news-congestion-revenue-business-support',
     'nyhet-elskatten-indexering-2027': 'news-energy-tax-indexation-2027',
     'nyhet-ringhals-4-startar-tidigare': 'news-ringhals-4-restarts-early',
