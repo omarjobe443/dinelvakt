@@ -17,8 +17,9 @@ const post = async (email, lang) => { const r = await fetch(BASE + '/api/intress
 const dec = (id, s) => { const [, iv, t, ct] = s.split('.'); const d = createDecipheriv('aes-256-gcm', c.enc, Buffer.from(iv, 'base64')); d.setAAD(Buffer.from(id)); d.setAuthTag(Buffer.from(t, 'base64')); return Buffer.concat([d.update(Buffer.from(ct, 'base64')), d.final()]).toString(); };
 const scan = async m => { const ks = []; let cur = '0'; do { const [r] = await redis(c, [['SCAN', cur, 'MATCH', m, 'COUNT', 200]]); cur = r.result[0]; ks.push(...r.result[1]); } while (cur !== '0'); return ks; };
 
-let r = await post(SV, 'sv'); ok(r.s === 200 && r.j.ok, `svensk anmälan (${r.s} ${r.j.error || ''})`);
-r = await post(EN, 'en'); ok(r.s === 200 && r.j.ok, `engelsk anmälan (${r.s} ${r.j.error || ''})`);
+const why = x => x.s + (x.j && typeof x.j.error === 'string' ? ' ' + x.j.error : '');
+let r = await post(SV, 'sv'); ok(r.s === 200 && r.j.ok, `svensk anmälan (${why(r)})`);
+r = await post(EN, 'en'); ok(r.s === 200 && r.j.ok, `engelsk anmälan (${why(r)})`);
 r = await post('fel@', 'sv'); ok(r.s === 400 && r.j.error === 'bad', 'felaktig e-post avvisas');
 const codes = []; for (let i = 0; i < 5; i++) codes.push((await post(`test-rl${i}-${tag}@example.com`, 'sv')).s);
 ok(codes.slice(0, 3).every(s => s === 200) && codes.slice(3).every(s => s === 429), `spärren slår till efter fem försök från samma IP (${codes.join(', ')})`);
@@ -38,10 +39,12 @@ ok(ttls.length > 0 && ttls.every(t => t > 0 && t <= 183 * 86400), 'alla anmälni
 const rlt = rl.length ? (await redis(c, rl.map(k => ['TTL', k]))).map(x => x.result) : [];
 ok(rlt.length > 0 && rlt.every(t => t > 0 && t <= 3600), 'IP-spärren raderas automatiskt inom en timme');
 
-const mine = keys.filter((k, i) => { try { return dec(k.slice(PREFIX.length), JSON.parse(vals[i]).e).endsWith(`-${tag}@example.com`); } catch { return false; } });
+let undecryptable = 0;
+const mine = keys.filter((k, i) => { try { return dec(k.slice(PREFIX.length), JSON.parse(vals[i]).e).endsWith(`-${tag}@example.com`); } catch { undecryptable++; return false; } });
+if (undecryptable) console.log(`     ${undecryptable} poster gick inte att dekryptera med INTRESSE_ENC_KEY i din fil. Förhandsversionen kör troligen med en annan nyckel: gör Redeploy och kör testet igen.`);
 ok(mine.length === 5 + created, `hittade och dekrypterade testanmälningarna (${mine.length})`);
 const recs = mine.map(k => JSON.parse(vals[keys.indexOf(k)]));
-ok(recs.every(x => Object.keys(x).sort().join() === 'd,e,l,v' && x.v === CONSENT_VERSION), 'varje post har bara krypterad e-post, datum, språk och samtyckesversion');
+ok(recs.length > 0 && recs.every(x => Object.keys(x).sort().join() === 'd,e,l,v' && x.v === CONSENT_VERSION), 'varje post har bara krypterad e-post, datum, språk och samtyckesversion');
 if (mine.length) await redis(c, [['DEL', ...mine]]);
 if (rl.length) await redis(c, [['DEL', ...rl]]);
 ok((await scan(PREFIX + '*')).filter(k => mine.includes(k)).length === 0, 'testadresserna är raderade');
