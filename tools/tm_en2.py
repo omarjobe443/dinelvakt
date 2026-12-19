@@ -54,6 +54,8 @@ t('''Stöd betalas för oktober i SE4 och för november i SE3 och SE4, och för 
   '''Support is paid for October in SE4 and for November in SE3 and SE4, and for December if December's monthly average price also exceeds 1.50 kr/kWh. The Swedish Social Insurance Agency (Försäkringskassan) plans a combined payment in late winter/early spring 2027. You do not need to apply for the support. If you have not previously registered a bank account with Försäkringskassan, you may need to provide account details when they open that option.''')
 t('''De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning.''',
   '''The exact terms – for example which date decides who is entitled to compensation – are set in a separate regulation.''')
+t('''De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning. Regeringen beslutade förordningen den 17 december 2026.''',
+  '''The exact terms – for example which date decides who is entitled to compensation – are set in a separate regulation. The government adopted the regulation on 17 December 2026.''')
 t('''<b>Följ priset varje dag</b><span style="opacity:.85">Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.</span>''',
   '''<b>Follow the price every day</b><span style="opacity:.85">Today's electricity price shows the 15-minute prices in your price area – today and tomorrow.</span>''')
 t('''<a href="https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/" rel="noopener" target="_blank">Regeringen – Frågor och svar om högkostnadsskyddet för el</a>''',
@@ -390,6 +392,38 @@ t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target
   '''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target="_blank">Elprisradar – Average electricity prices 2026</a>''')
 t('''<b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a>''',
   '''<b>Update 14 December:</b> The restart was delayed. Ringhals 4 is now expected back around midday on Monday 14 December. <a href="/nyhet-elpriset-14-december">Read today's news story.</a>''')
+
+# ---------- Nyhet 19 december: förordningen om elstödet beslutad ----------
+t('''Klart: regeringen har beslutat om elstödet för oktober–december – Din Elvakt''',
+  '''Confirmed: government formally decides electricity support for October–December – Din Elvakt''')
+t('''Klart: regeringen har beslutat om elstödet för oktober–december''',
+  '''Confirmed: government formally decides electricity support for October–December''')
+t('''Regeringen beslutade den 17 december förordningen för elstödet. Stöd betalas för oktober och november, och för december om priset i ditt elområde blir högt nog. Försäkringskassan betalar ut under vårvintern 2027.''',
+  '''On 17 December the government adopted the regulation for the electricity price support (högkostnadsskyddet). Support is paid for October and November, and for December if prices in your price area end up high enough. The Swedish Social Insurance Agency (Försäkringskassan) pays out in late winter/early spring 2027.''')
+t('''Regeringen har tidigare bekräftat att högkostnadsskyddet aktiveras, men de formella reglerna saknades. Torsdag 17 december beslutade regeringen förordningen om elstöd till hushåll för oktober–december 2026. Det gör att Försäkringskassan kan börja förbereda utbetalningen.''',
+  '''The government had already confirmed that the price support (högkostnadsskyddet) would be activated, but the formal rules were still missing. On Thursday 17 December, the government adopted the regulation (förordning) on electricity support for households for October–December 2026. This means Försäkringskassan can start preparing the payments.''')
+t('''Vilka månader gäller det?''',
+  '''Which months are covered?''')
+t('''Stödet utgår när månadsmedelpriset i ett elområde överstiger 1,50 kr/kWh. Det hände i SE4 i oktober och i SE3 och SE4 i november. Om snittet för december också hamnar över gränsen i något elområde betalas stöd för december. Det avgörs först när månaden är slut. I SE1 och SE2 har priset legat långt under gränsen.''',
+  '''Support is paid when the monthly average price in a price area exceeds 1.50 kr/kWh. That happened in SE4 in October and in SE3 and SE4 in November. If December's average also ends up above the threshold in any price area, support will be paid for December too. That will only be settled once the month is over. In SE1 and SE2, prices have been well below the threshold.''')
+t('''När kommer pengarna?''',
+  '''When will the money arrive?''')
+t('''Försäkringskassan betalar ut stödet under vårvintern 2027. Något exakt datum finns inte än. Regeringen skriver att den inom kort ska ge Energimyndigheten i uppdrag att vidta de åtgärder som behövs för utbetalningen.''',
+  '''Försäkringskassan will pay the support in late winter/early spring 2027. No exact date has been set yet. The government says it will shortly instruct the Swedish Energy Agency (Energimyndigheten) to take the steps needed for the payments.''')
+t('''Behöver du göra något?''',
+  '''Do you need to do anything?''')
+t('''Du behöver inte ansöka. Stödet är kopplat till den som har elnätsavtalet. Det kan vara bra att kontrollera att du har ett bankkonto registrerat, så att pengarna kommer snabbare.''',
+  '''You do not need to apply. The support goes to the person who holds the grid contract (elnätsavtal). It may be worth checking that you have a bank account registered, so the money arrives sooner.''')
+t('''Gemensam el står utanför''',
+  '''Shared electricity is left out''')
+t('''Bor du i ett flerbostadshus där elen ingår i hyran eller avgiften har du inget eget nätavtal och får därför inget stöd. Riksbyggen, HSB och flera andra organisationer kräver att det ändras inför stödet 2027. Det är ett krav, inget beslut.''',
+  '''If you live in an apartment building where electricity is included in your rent or monthly fee, you have no grid contract of your own and therefore get no support. Riksbyggen, HSB and several other organisations are calling for this to change for the 2027 support. That is a demand, not a decision.''')
+t('''<a href="https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-har-beslutat-om-utbetalningarna-av-elstodet/" rel="noopener" target="_blank">Regeringen – Regeringen har beslutat om utbetalningarna av elstödet</a>''',
+  '''<a href="https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-har-beslutat-om-utbetalningarna-av-elstodet/" rel="noopener" target="_blank">Government of Sweden – The government has decided on the electricity support payments</a>''')
+t('''<a href="https://www.energinyheter.se/20261218/35921/nytt-elstod-beslutat-riksbyggen-varnar-att-boende-i-flerbostadshus-lamnas-utanfor" rel="noopener" target="_blank">Energinyheter – Nytt elstöd beslutat – Riksbyggen varnar för att boende i flerbostadshus lämnas utanför</a>''',
+  '''<a href="https://www.energinyheter.se/20261218/35921/nytt-elstod-beslutat-riksbyggen-varnar-att-boende-i-flerbostadshus-lamnas-utanfor" rel="noopener" target="_blank">Energinyheter – New electricity support decided – Riksbyggen warns apartment residents are left out</a>''')
+t('''<a href="https://finanstid.se/elstod-beslut-regeringen-utbetalning-varvinter" rel="noopener" target="_blank">Finanstid – Klart: regeringen har beslutat om elstödet</a>''',
+  '''<a href="https://finanstid.se/elstod-beslut-regeringen-utbetalning-varvinter" rel="noopener" target="_blank">Finanstid – Confirmed: the government has decided on the electricity support</a>''')
 
 # ---------- Nyhet 17 december: avbetalning av elräkningen ----------
 t('''Elbolag erbjuder avbetalning utan avgift – så kan du dela upp en dyr elräkning – Din Elvakt''',

@@ -400,7 +400,7 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 
 <h2>Vem får pengarna och när?</h2>
 <p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4, och för december om även decembers månadsmedelpris överstiger 1,50 kr/kWh. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027. Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten.</p>
-<p>De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning.</p>
+<p>De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning. Regeringen beslutade förordningen den 17 december 2026.</p>
 """,
  ('Följ priset varje dag', 'Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.', '/idag', 'Dagens elpris'),
  [('Regeringen – Frågor och svar om högkostnadsskyddet för el', 'https://www.regeringen.se/regeringens-politik/energi/fragor-och-svar-om-hogkostnadsskyddet-for-el/'),
@@ -696,6 +696,24 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elstod-forordning-beslutad', date='2026-12-19', datestr='19 december 2026',
+  title='Klart: regeringen har beslutat om elstödet för oktober–december',
+  lead='Regeringen beslutade den 17 december förordningen för elstödet. Stöd betalas för oktober och november, och för december om priset i ditt elområde blir högt nog. Försäkringskassan betalar ut under vårvintern 2027.',
+  body="""
+<p>Regeringen har tidigare bekräftat att högkostnadsskyddet aktiveras, men de formella reglerna saknades. Torsdag 17 december beslutade regeringen förordningen om elstöd till hushåll för oktober–december 2026. Det gör att Försäkringskassan kan börja förbereda utbetalningen.</p>
+<h2>Vilka månader gäller det?</h2>
+<p>Stödet utgår när månadsmedelpriset i ett elområde överstiger 1,50 kr/kWh. Det hände i SE4 i oktober och i SE3 och SE4 i november. Om snittet för december också hamnar över gränsen i något elområde betalas stöd för december. Det avgörs först när månaden är slut. I SE1 och SE2 har priset legat långt under gränsen.</p>
+<h2>När kommer pengarna?</h2>
+<p>Försäkringskassan betalar ut stödet under vårvintern 2027. Något exakt datum finns inte än. Regeringen skriver att den inom kort ska ge Energimyndigheten i uppdrag att vidta de åtgärder som behövs för utbetalningen.</p>
+<h2>Behöver du göra något?</h2>
+<p>Du behöver inte ansöka. Stödet är kopplat till den som har elnätsavtalet. Det kan vara bra att kontrollera att du har ett bankkonto registrerat, så att pengarna kommer snabbare.</p>
+<h2>Gemensam el står utanför</h2>
+<p>Bor du i ett flerbostadshus där elen ingår i hyran eller avgiften har du inget eget nätavtal och får därför inget stöd. Riksbyggen, HSB och flera andra organisationer kräver att det ändras inför stödet 2027. Det är ett krav, inget beslut.</p>
+""",
+  cta=('Så fungerar högkostnadsskyddet', 'Guiden visar hur skyddet fungerar och hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('Regeringen – Regeringen har beslutat om utbetalningarna av elstödet', 'https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-har-beslutat-om-utbetalningarna-av-elstodet/'),
+   ('Energinyheter – Nytt elstöd beslutat – Riksbyggen varnar för att boende i flerbostadshus lämnas utanför', 'https://www.energinyheter.se/20261218/35921/nytt-elstod-beslutat-riksbyggen-varnar-att-boende-i-flerbostadshus-lamnas-utanfor'),
+   ('Finanstid – Klart: regeringen har beslutat om elstödet', 'https://finanstid.se/elstod-beslut-regeringen-utbetalning-varvinter')]),
  dict(slug='nyhet-avbetalning-elrakning', date='2026-12-17', datestr='17 december 2026',
   title='Elbolag erbjuder avbetalning utan avgift – så kan du dela upp en dyr elräkning',
   lead='Vattenfall tar bort avgifterna för att dela upp elräkningen i vinter. Även Eon och Fortum erbjuder avbetalning utan ränta eller avgifter. Kontakta ditt bolag innan räkningen förfaller.',
