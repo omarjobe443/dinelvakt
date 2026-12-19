@@ -991,6 +991,7 @@ _today = _dt.date.today().isoformat()
 _prio = {'index': '1.0', 'idag': '0.9', 'avtal': '0.9', 'nyheter': '0.8', 'guide': '0.8', 'vad-kostar-en-tvattmaskin': '0.6', 'washing-machine-cost': '0.6'}
 _x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for _f in sorted(_g.glob(OUT + '*.html')) + sorted(_g.glob(OUT + 'en/*.html')):
+    if 'name="robots" content="noindex"' in open(_f, encoding='utf-8').read(): continue  # t.ex. intressesidor under utveckling
     _sl = _f.rsplit('/', 1)[-1][:-5]
     _en = '/en/' in _f
     _u = 'https://www.dinelvakt.se/' + ('en/' if _en else '') + ('' if _sl == 'index' else _sl)
