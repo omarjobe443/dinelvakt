@@ -75,7 +75,10 @@ export default async function handler(req, res) {
   if (!c) return done(503, 'closed');
 
   try {
-    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    // IP-adressen som Vercel sätter. Vercel skriver över X-Forwarded-For för att förhindra förfalskning;
+    // x-vercel-forwarded-for och x-real-ip är enligt Vercel identiska med den. tools/intresse_test.mjs kontrollerar
+    // att spärren inte går att kringgå med egna headers.
+    const h = req.headers, ip = String(h['x-vercel-forwarded-for'] || h['x-real-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
     const key = 'intresse:rl:' + createHmac('sha256', c.mac).update(ip).digest('hex').slice(0, 32);
     const n = (await redis(c, [['INCR', key], ['EXPIRE', key, 3600, 'NX']]))[0].result;
     if (n > MAX_PER_HOUR) return done(429, 'many');
