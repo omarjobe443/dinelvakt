@@ -78,7 +78,7 @@ PRIV_MAIN = '''<main>
 <h2>Sign-up for the solar and battery check</h2>
 <p>If you sign up, we store your email address, the date, the language of the page and the version of the consent text. The data is used only to let you know when the solar and battery check can be tested. We do not sell your address and do not use it for newsletters or other marketing.</p>
 <p>The data is processed on our behalf by Vercel and stored encrypted with Upstash in Frankfurt, Germany. It is deleted once that message has been sent, or no later than six months after you signed up.</p>
-<p>To stop automated submissions, we count the number of attempts from the same IP address over one hour. The IP address is not stored. We only store an encrypted code that cannot be traced back to the address without our key, and it is deleted automatically after one hour.</p>
+<p>To stop automated submissions, we count the number of attempts from the same IP address over one hour. We temporarily store a pseudonymised code created from the IP address. The code is used only to count attempts and is deleted automatically after one hour.</p>
 <p>Legal basis: your consent. You can withdraw your consent and ask us to delete your data at any time via <a href="mailto:dinelvakt@gmail.com">dinelvakt@gmail.com</a>.</p>
 
 <h2>Electricity prices: elprisetjustnu.se</h2>
