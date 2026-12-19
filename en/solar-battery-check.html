@@ -100,20 +100,20 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
 <p class="lead">Thinking about solar panels or a battery but want to understand the investment before you talk to a salesperson? We are building an independent calculator for homeowners that compares three options: no solar, solar panels, and solar panels with a battery.</p>
 <div class="note"><p><b>The calculator is not available yet.</b> Leave your email address below if you want to know when you can try it.</p></div>
 <h2>What the calculator will show</h2>
-<ul class="check"><li>roughly how much of your roof can be used and how many panels fit</li><li>a reasonable system size</li><li>how much electricity the panels could produce in a year</li><li>possible savings and payback time</li><li>a comparison between solar panels and solar panels with a battery</li><li>questions to ask the salesperson</li></ul>
+<ul class="check"><li>roughly how much of your roof can be used and how many panels fit</li><li>a reasonable system size</li><li>how much electricity the panels could produce in a year</li><li>possible savings and payback time</li><li>a comparison between solar panels and solar panels with a battery</li><li>questions to ask the installer</li></ul>
 <h2>How it is meant to work</h2>
 <p>You enter your postcode, price area (elområde) and how much electricity your household uses per year. Then you describe the roof: direction, pitch, approximate usable area and whether it is shaded. If you have a quote, you can add the price. You do not need to give your address.</p><p>Production is planned to be calculated with PVGIS, the European Commission’s open tool for solar power estimates, based on where the house is and which way the roof faces. Results are shown as ranges, since weather, electricity prices and consumption vary from year to year.</p>
 <h2>No sales calls</h2>
-<p>The calculator is not linked to any installer. You will not get sales calls, and your details are not passed on. Omar Jobe, who runs Din Elvakt, works on solar and battery projects. <a href="/en/about">Read more about Din Elvakt.</a></p>
+<p>The calculator is not linked to any installer, and you will not get sales calls. Your details are not sold and not passed on to installers.</p><p>Din Elvakt was created by energy engineer Omar Jobe, who has training and experience in solar panels and battery storage. Din Elvakt does not sell solar panels or batteries and receives no commission from installers. <a href="/en/about">Read more about Din Elvakt.</a></p>
 <section class="signup" aria-labelledby="signup-h">
 <h2 id="signup-h">Want to try the calculator when it is ready?</h2>
 <form id="signup" action="/api/intresse" method="post" data-thanks="/en/solar-battery-check-thanks">
-<input type="hidden" name="lang" value="en"><input type="hidden" name="t" value="">
+<input type="hidden" name="lang" value="en"><input type="hidden" name="v" value="2026-12-19"><input type="hidden" name="t" value="">
 <div class="hp" aria-hidden="true"><label for="webbplats">Leave this field empty</label><input id="webbplats" name="webbplats" type="text" tabindex="-1" autocomplete="off"></div>
 <label for="email">Email address</label>
 <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="signup-msg signup-small"><button type="submit">I want to try the calculator</button></div>
 <p id="signup-msg" class="msg" role="status" aria-live="polite"></p>
-<p id="signup-small" class="small">We only use your address to let you know when the calculator can be tested – no newsletter and no sales, and the address is not passed on. It is deleted once we have sent that message, and no later than 12 months after you signed up. You can ask us to delete it at any time. <a href="/en/privacy">Read more in our privacy notice.</a></p>
+<p id="signup-small" class="small">We only use your address to let you know when the calculator can be tested. No newsletters or sales calls. The address is deleted after that message, or after six months at the latest. <a href="/en/privacy">Read more in our privacy notice.</a></p>
 </form>
 </section>
 </main>
@@ -127,7 +127,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var v=i.value.trim(
  if(!v){i.setAttribute('aria-invalid','true');show(E.empty);i.focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.length>254){i.setAttribute('aria-invalid','true');show(E.bad);i.focus();return}
  b.disabled=true;var old=b.textContent;b.textContent=E.sending;m.className='msg';m.textContent='';
- fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v,lang:f.elements['lang'].value,t:t.value,webbplats:f.elements['webbplats'].value})})
+ fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v,lang:f.elements['lang'].value,v:f.elements['v'].value,t:t.value,webbplats:f.elements['webbplats'].value})})
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
  .then(function(x){if(x.ok&&x.j.ok){location.assign(f.dataset.thanks);return}var k=x.j.error||'net';if(k==='bad'||k==='empty'){i.setAttribute('aria-invalid','true');i.focus()}show(E[k]||E.net);b.disabled=false;b.textContent=old})
  .catch(function(){show(E.net);b.disabled=false;b.textContent=old})})})();</script>

@@ -11,6 +11,8 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 B = 'https://www.dinelvakt.se'
 SV, EN = '/sol-och-batterikollen', '/en/solar-battery-check'
 SV_T, EN_T = '/sol-och-batterikollen-tack', '/en/solar-battery-check-thanks'
+# Samma version av samtyckestexten som funktionen kräver (en enda källa: api/intresse.js)
+CONSENT = re.search(r"CONSENT_VERSION = '([^']+)'", open(R + 'api/intresse.js', encoding='utf-8').read()).group(1)
 
 CSS = """
 .kicker{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--brand) 14%,transparent);color:light-dark(#075c3d,#2fd38a)}
@@ -48,16 +50,16 @@ TXT = {
        'hur mycket el panelerna kan producera under ett år',
        'möjlig besparing och återbetalningstid',
        'en jämförelse mellan solceller och solceller med batteri',
-       'frågor att ta med till säljaren'],
+       'frågor att ställa till installatören'],
   h_how='Så är det tänkt att fungera',
   how=['<p>Du fyller i postnummer, elområde och hur mycket el hushållet använder per år. Sedan beskriver du taket: riktning, lutning, ungefärlig användbar yta och om det skuggas. Har du fått en offert kan du lägga in priset. Du behöver inte ange din adress.</p>',
        '<p>Produktionen planeras att beräknas med PVGIS, EU-kommissionens öppna verktyg för solelsberäkningar, utifrån var huset ligger och hur taket är vänt. Resultatet visas som intervall, eftersom väder, elpriser och förbrukning varierar från år till år.</p>'],
   h_ind='Utan säljsamtal',
-  ind='<p>Kalkylen är inte kopplad till någon installatör. Du får inga säljsamtal, och dina uppgifter lämnas inte vidare. Omar Jobe, som driver Din Elvakt, arbetar med sol- och batteriprojekt. <a href="/om">Läs mer om Din Elvakt.</a></p>',
+  ind='<p>Kalkylen är inte kopplad till någon installatör, och du får inga säljsamtal. Dina uppgifter säljs inte och lämnas inte till installatörer.</p><p>Din Elvakt är skapad av energiingenjör Omar Jobe, med utbildning och erfarenhet inom solceller och batterilagring. Din Elvakt säljer inte solceller eller batterier och får ingen provision från installatörer. <a href="/om">Läs mer om Din Elvakt.</a></p>',
   h_form='Vill du testa kalkylen när den är klar?',
   label='E-postadress', btn='Jag vill testa kalkylen',
   hp='Lämna det här fältet tomt',
-  small='Vi använder adressen bara för att meddela dig när kalkylen kan testas – inget nyhetsbrev och ingen försäljning, och adressen lämnas inte vidare. Den raderas när vi har skickat meddelandet, senast 12 månader efter anmälan. Du kan när som helst be oss radera den. <a href="/integritet">Läs mer i integritetstexten.</a>',
+  small='Vi använder bara adressen för att meddela när kalkylen kan testas. Inga nyhetsbrev eller säljsamtal. Adressen raderas efter meddelandet eller senast efter sex månader. <a href="/integritet">Läs mer i integritetstexten.</a>',
   e_empty='Skriv din e-postadress.', e_bad='Kontrollera e-postadressen. Den ser inte ut att vara rätt skriven.',
   e_closed='Anmälan är inte öppen ännu. Försök igen senare.', e_net='Något gick fel. Kontrollera anslutningen och försök igen.',
   e_many='För många försök. Vänta en stund och försök igen.', sending='Skickar…',
@@ -79,16 +81,16 @@ TXT = {
        'how much electricity the panels could produce in a year',
        'possible savings and payback time',
        'a comparison between solar panels and solar panels with a battery',
-       'questions to ask the salesperson'],
+       'questions to ask the installer'],
   h_how='How it is meant to work',
   how=['<p>You enter your postcode, price area (elområde) and how much electricity your household uses per year. Then you describe the roof: direction, pitch, approximate usable area and whether it is shaded. If you have a quote, you can add the price. You do not need to give your address.</p>',
        '<p>Production is planned to be calculated with PVGIS, the European Commission’s open tool for solar power estimates, based on where the house is and which way the roof faces. Results are shown as ranges, since weather, electricity prices and consumption vary from year to year.</p>'],
   h_ind='No sales calls',
-  ind='<p>The calculator is not linked to any installer. You will not get sales calls, and your details are not passed on. Omar Jobe, who runs Din Elvakt, works on solar and battery projects. <a href="/en/about">Read more about Din Elvakt.</a></p>',
+  ind='<p>The calculator is not linked to any installer, and you will not get sales calls. Your details are not sold and not passed on to installers.</p><p>Din Elvakt was created by energy engineer Omar Jobe, who has training and experience in solar panels and battery storage. Din Elvakt does not sell solar panels or batteries and receives no commission from installers. <a href="/en/about">Read more about Din Elvakt.</a></p>',
   h_form='Want to try the calculator when it is ready?',
   label='Email address', btn='I want to try the calculator',
   hp='Leave this field empty',
-  small='We only use your address to let you know when the calculator can be tested – no newsletter and no sales, and the address is not passed on. It is deleted once we have sent that message, and no later than 12 months after you signed up. You can ask us to delete it at any time. <a href="/en/privacy">Read more in our privacy notice.</a>',
+  small='We only use your address to let you know when the calculator can be tested. No newsletters or sales calls. The address is deleted after that message, or after six months at the latest. <a href="/en/privacy">Read more in our privacy notice.</a>',
   e_empty='Enter your email address.', e_bad='Check the email address. It does not look quite right.',
   e_closed='Sign-up is not open yet. Please try again later.', e_net='Something went wrong. Check your connection and try again.',
   e_many='Too many attempts. Please wait a moment and try again.', sending='Sending…',
@@ -108,7 +110,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var v=i.value.trim(
  if(!v){i.setAttribute('aria-invalid','true');show(E.empty);i.focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.length>254){i.setAttribute('aria-invalid','true');show(E.bad);i.focus();return}
  b.disabled=true;var old=b.textContent;b.textContent=E.sending;m.className='msg';m.textContent='';
- fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v,lang:f.elements['lang'].value,t:t.value,webbplats:f.elements['webbplats'].value})})
+ fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v,lang:f.elements['lang'].value,v:f.elements['v'].value,t:t.value,webbplats:f.elements['webbplats'].value})})
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
  .then(function(x){if(x.ok&&x.j.ok){location.assign(f.dataset.thanks);return}var k=x.j.error||'net';if(k==='bad'||k==='empty'){i.setAttribute('aria-invalid','true');i.focus()}show(E[k]||E.net);b.disabled=false;b.textContent=old})
  .catch(function(){show(E.net);b.disabled=false;b.textContent=old})})})();"""
@@ -156,7 +158,7 @@ def build(lang):
 <section class="signup" aria-labelledby="signup-h">
 <h2 id="signup-h">{T['h_form']}</h2>
 <form id="signup" action="/api/intresse" method="post" data-thanks="{thanks}">
-<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="t" value="">
+<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="v" value="{CONSENT}"><input type="hidden" name="t" value="">
 <div class="hp" aria-hidden="true"><label for="webbplats">{T['hp']}</label><input id="webbplats" name="webbplats" type="text" tabindex="-1" autocomplete="off"></div>
 <label for="email">{T['label']}</label>
 <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="signup-msg signup-small"><button type="submit">{T['btn']}</button></div>

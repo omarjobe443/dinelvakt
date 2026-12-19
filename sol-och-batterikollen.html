@@ -100,20 +100,20 @@ nav.top .brand{gap:9px}nav.top .brand::before{content:'';width:28px;height:28px;
 <p class="lead">Funderar du på solceller eller batteri men vill förstå investeringen innan du pratar med en säljare? Vi bygger en oberoende kalkyl för villaägare som jämför tre alternativ: inga solceller, solceller och solceller med batteri.</p>
 <div class="note"><p><b>Kalkylen finns inte än.</b> Lämna din e-postadress nedan om du vill få veta när den går att testa.</p></div>
 <h2>Det här ska kalkylen visa</h2>
-<ul class="check"><li>ungefär hur stor del av taket som kan användas och hur många paneler som får plats</li><li>en rimlig storlek på anläggningen</li><li>hur mycket el panelerna kan producera under ett år</li><li>möjlig besparing och återbetalningstid</li><li>en jämförelse mellan solceller och solceller med batteri</li><li>frågor att ta med till säljaren</li></ul>
+<ul class="check"><li>ungefär hur stor del av taket som kan användas och hur många paneler som får plats</li><li>en rimlig storlek på anläggningen</li><li>hur mycket el panelerna kan producera under ett år</li><li>möjlig besparing och återbetalningstid</li><li>en jämförelse mellan solceller och solceller med batteri</li><li>frågor att ställa till installatören</li></ul>
 <h2>Så är det tänkt att fungera</h2>
 <p>Du fyller i postnummer, elområde och hur mycket el hushållet använder per år. Sedan beskriver du taket: riktning, lutning, ungefärlig användbar yta och om det skuggas. Har du fått en offert kan du lägga in priset. Du behöver inte ange din adress.</p><p>Produktionen planeras att beräknas med PVGIS, EU-kommissionens öppna verktyg för solelsberäkningar, utifrån var huset ligger och hur taket är vänt. Resultatet visas som intervall, eftersom väder, elpriser och förbrukning varierar från år till år.</p>
 <h2>Utan säljsamtal</h2>
-<p>Kalkylen är inte kopplad till någon installatör. Du får inga säljsamtal, och dina uppgifter lämnas inte vidare. Omar Jobe, som driver Din Elvakt, arbetar med sol- och batteriprojekt. <a href="/om">Läs mer om Din Elvakt.</a></p>
+<p>Kalkylen är inte kopplad till någon installatör, och du får inga säljsamtal. Dina uppgifter säljs inte och lämnas inte till installatörer.</p><p>Din Elvakt är skapad av energiingenjör Omar Jobe, med utbildning och erfarenhet inom solceller och batterilagring. Din Elvakt säljer inte solceller eller batterier och får ingen provision från installatörer. <a href="/om">Läs mer om Din Elvakt.</a></p>
 <section class="signup" aria-labelledby="signup-h">
 <h2 id="signup-h">Vill du testa kalkylen när den är klar?</h2>
 <form id="signup" action="/api/intresse" method="post" data-thanks="/sol-och-batterikollen-tack">
-<input type="hidden" name="lang" value="sv"><input type="hidden" name="t" value="">
+<input type="hidden" name="lang" value="sv"><input type="hidden" name="v" value="2026-12-19"><input type="hidden" name="t" value="">
 <div class="hp" aria-hidden="true"><label for="webbplats">Lämna det här fältet tomt</label><input id="webbplats" name="webbplats" type="text" tabindex="-1" autocomplete="off"></div>
 <label for="email">E-postadress</label>
 <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="signup-msg signup-small"><button type="submit">Jag vill testa kalkylen</button></div>
 <p id="signup-msg" class="msg" role="status" aria-live="polite"></p>
-<p id="signup-small" class="small">Vi använder adressen bara för att meddela dig när kalkylen kan testas – inget nyhetsbrev och ingen försäljning, och adressen lämnas inte vidare. Den raderas när vi har skickat meddelandet, senast 12 månader efter anmälan. Du kan när som helst be oss radera den. <a href="/integritet">Läs mer i integritetstexten.</a></p>
+<p id="signup-small" class="small">Vi använder bara adressen för att meddela när kalkylen kan testas. Inga nyhetsbrev eller säljsamtal. Adressen raderas efter meddelandet eller senast efter sex månader. <a href="/integritet">Läs mer i integritetstexten.</a></p>
 </form>
 </section>
 </main>
@@ -127,7 +127,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var v=i.value.trim(
  if(!v){i.setAttribute('aria-invalid','true');show(E.empty);i.focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.length>254){i.setAttribute('aria-invalid','true');show(E.bad);i.focus();return}
  b.disabled=true;var old=b.textContent;b.textContent=E.sending;m.className='msg';m.textContent='';
- fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v,lang:f.elements['lang'].value,t:t.value,webbplats:f.elements['webbplats'].value})})
+ fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v,lang:f.elements['lang'].value,v:f.elements['v'].value,t:t.value,webbplats:f.elements['webbplats'].value})})
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
  .then(function(x){if(x.ok&&x.j.ok){location.assign(f.dataset.thanks);return}var k=x.j.error||'net';if(k==='bad'||k==='empty'){i.setAttribute('aria-invalid','true');i.focus()}show(E[k]||E.net);b.disabled=false;b.textContent=old})
  .catch(function(){show(E.net);b.disabled=false;b.textContent=old})})})();</script>

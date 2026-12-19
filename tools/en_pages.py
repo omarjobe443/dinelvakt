@@ -53,12 +53,13 @@ INDEX = [
 
 PRIV_MAIN = '''<main>
 <h1>Privacy</h1>
-<p class="upd">Last updated 4 December 2026. This is a translation; the <a href="/integritet" hreflang="sv">Swedish version</a> applies if they differ.</p>
+<p class="upd">Last updated 19 December 2026. This is a translation; the <a href="/integritet" hreflang="sv">Swedish version</a> applies if they differ.</p>
 <div class="sum"><b>Short version</b><ul>
 <li>You do not need an account and the website does not set any cookies.</li>
 <li>When you visit the site, certain technical data, such as your IP address, is processed by our web host and by the service that provides the electricity prices. We use cookie-free visitor statistics.</li>
 <li>CSV files that you choose in the contract check are processed locally in your browser. The content of the file is not sent to Din Elvakt and is not stored on our server.</li>
 <li>If you email us, we process your email address and what you write so that we can reply.</li>
+<li>If you sign up for the solar and battery check, we store your email address encrypted for no more than six months, only to let you know when the calculator can be tested.</li>
 </ul></div>
 
 <h2>Data controller</h2>
@@ -73,6 +74,12 @@ PRIV_MAIN = '''<main>
 <p>We use Vercel Web Analytics to see how many people visit the pages and which pages are used. The service does not use cookies. Instead, a hash of the incoming request is created to count visitors, and it is discarded after 24 hours.</p>
 <p>For each page view the following may be stored: time, page visited, referring page, certain URL parameters, approximate location (country, region and city), operating system, browser and device type. We only see aggregated statistics.</p>
 <p>On our current plan the statistics are shown for the last month. Vercel may store the data for longer. Legal basis: legitimate interest in understanding how the website is used and improving it.</p>
+
+<h2>Sign-up for the solar and battery check</h2>
+<p>If you sign up, we store your email address, the date, the language of the page and the version of the consent text. The data is used only to let you know when the solar and battery check can be tested. We do not sell your address and do not use it for newsletters or other marketing.</p>
+<p>The data is processed on our behalf by Vercel and stored encrypted with Upstash in Frankfurt, Germany. It is deleted once that message has been sent, or no later than six months after you signed up.</p>
+<p>To stop automated submissions, we count the number of attempts from the same IP address over one hour. The IP address is not stored. We only store an encrypted code that cannot be traced back to the address without our key, and it is deleted automatically after one hour.</p>
+<p>Legal basis: your consent. You can withdraw your consent and ask us to delete your data at any time via <a href="mailto:dinelvakt@gmail.com">dinelvakt@gmail.com</a>.</p>
 
 <h2>Electricity prices: elprisetjustnu.se</h2>
 <p>The electricity prices are fetched by your browser directly from elprisetjustnu.se, which is based on data from ENTSO-E. When fetching, elprisetjustnu.se sees your IP address and other technical data, as with any web request. Their processing is governed by elprisetjustnu.se.</p>

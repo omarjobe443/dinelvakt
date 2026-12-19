@@ -1,28 +1,47 @@
 // Intresseanmälan till Sol- och batterikollen: POST /api/intresse
 // Tar emot e-postadress (JSON från sidans skript, eller vanligt formulär utan JavaScript).
 //
-// FÖRHANDSVERSION: ingen lagring är inkopplad. Utan miljövariablerna nedan svarar funktionen
-// "closed" och sparar ingenting. Lagringstjänst ska väljas och godkännas innan något kopplas in.
+// Lagring: Upstash Redis i Frankfurt (eu-central-1), utan läskopior i andra regioner.
+// Miljövariabler (sätts i Vercel, aldrig i koden):
+//   KV_REST_API_URL / KV_REST_API_TOKEN   – från Upstash-integrationen (eller UPSTASH_REDIS_REST_URL / _TOKEN)
+//   INTRESSE_ENC_KEY                      – 32 slumpbyte i base64; krypterar e-postadressen (AES-256-GCM)
+//   INTRESSE_HMAC_KEY                     – minst 32 slumpbyte i base64; nycklad HMAC för spärren mot för många försök
+// Saknas något av detta svarar funktionen "closed" och sparar ingenting.
 //
-// Föreslagen lagring (kräver godkännande): Upstash Redis via Vercel Marketplace, EU-region.
-//   KV_REST_API_URL / KV_REST_API_TOKEN (eller UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN)
-//   INTRESSE_SALT – slumpsträng som används för att hasha IP-adressen i spärren mot för många försök.
-//
-// Det som sparas per anmälan: e-postadress, datum (ÅÅÅÅ-MM-DD) och sidans språk (sv/en).
-// IP-adressen sparas aldrig; bara en saltad hash i högst en timme för att begränsa antalet försök.
+// Per anmälan sparas under ett slumpmässigt ID (intresse:sol:<uuid>):
+//   e – krypterad e-postadress, d – datum (ÅÅÅÅ-MM-DD), l – sidans språk (sv/en), v – version av samtyckestexten
+// Posten raderas automatiskt efter 183 dagar (cirka sex månader). Efter att testinbjudan skickats raderas allt
+// med tools/intresse_admin.mjs.
+// IP-adressen sparas aldrig. Spärren använder en nycklad HMAC av IP-adressen som raderas efter en timme.
 // E-postadressen skrivs aldrig till loggar och läggs aldrig i en URL.
-import { createHash } from 'node:crypto';
+import { createHmac, createCipheriv, randomBytes, randomUUID } from 'node:crypto';
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const SALT = process.env.INTRESSE_SALT || '';
+export const CONSENT_VERSION = '2026-12-19';           // ändra här OCH bygg om sidorna om samtyckestexten ändras
+export const KEEP_SECONDS = 183 * 24 * 3600;
+export const PREFIX = 'intresse:sol:';
 const PAGES = { sv: ['/sol-och-batterikollen', '/sol-och-batterikollen-tack'], en: ['/en/solar-battery-check', '/en/solar-battery-check-thanks'] };
 const MAX_PER_HOUR = 5, MIN_MS = 2500;
 
-async function redis(cmds) {
-  const r = await fetch(URL_ + '/pipeline', { method: 'POST', headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(cmds) });
+function cfg() {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const enc = Buffer.from(process.env.INTRESSE_ENC_KEY || '', 'base64');
+  const mac = Buffer.from(process.env.INTRESSE_HMAC_KEY || '', 'base64');
+  return (url && token && enc.length === 32 && mac.length >= 32) ? { url, token, enc, mac } : null;
+}
+
+export async function redis(c, cmds) {
+  const r = await fetch(c.url + '/pipeline', { method: 'POST', headers: { Authorization: `Bearer ${c.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(cmds) });
   if (!r.ok) throw new Error('storage ' + r.status);
   return r.json();
+}
+
+// AES-256-GCM. Postens ID används som extra autentiserad data, så att en krypterad adress inte kan flyttas till en annan post.
+export function encrypt(key, id, text) {
+  const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
+  c.setAAD(Buffer.from(id));
+  const ct = Buffer.concat([c.update(text, 'utf8'), c.final()]);
+  return ['v1', iv.toString('base64'), c.getAuthTag().toString('base64'), ct.toString('base64')].join('.');
 }
 
 export function validEmail(v) {
@@ -51,15 +70,18 @@ export default async function handler(req, res) {
   const email = String(b.email || '').trim().toLowerCase();
   if (!email) return done(400, 'empty');
   if (!validEmail(email)) return done(400, 'bad');
-  if (!URL_ || !TOKEN || !SALT) return done(503, 'closed');
+  if (b.v !== CONSENT_VERSION) return done(409, 'net');   // gammal sida i webbläsaren; ladda om
+  const c = cfg();
+  if (!c) return done(503, 'closed');
 
   try {
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-    const key = 'intresse:rl:' + createHash('sha256').update(SALT + ip).digest('hex').slice(0, 32);
-    const n = (await redis([['INCR', key], ['EXPIRE', key, 3600, 'NX']]))[0].result;
+    const key = 'intresse:rl:' + createHmac('sha256', c.mac).update(ip).digest('hex').slice(0, 32);
+    const n = (await redis(c, [['INCR', key], ['EXPIRE', key, 3600, 'NX']]))[0].result;
     if (n > MAX_PER_HOUR) return done(429, 'many');
-    const day = new Date().toISOString().slice(0, 10);
-    await redis([['HSETNX', 'intresse:solkollen', email, JSON.stringify({ d: day, l: lang })]]);
+    const id = randomUUID();
+    const rec = { e: encrypt(c.enc, id, email), d: new Date().toISOString().slice(0, 10), l: lang, v: CONSENT_VERSION };
+    await redis(c, [['SET', PREFIX + id, JSON.stringify(rec), 'EX', KEEP_SECONDS, 'NX']]);
     return done(200);
   } catch (e) {
     console.error('intresse: lagring misslyckades');      // ingen e-postadress i loggen
