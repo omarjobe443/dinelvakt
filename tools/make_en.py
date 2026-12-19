@@ -14,6 +14,7 @@ IC = {
  'today': '<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>',
  'deal': '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14l2 2 4-4"/>',
  'day': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+ 'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  'news': '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',
  'guide': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
 }
@@ -25,6 +26,7 @@ def nav(cur, sv_href, en_href=None):
     items = [('/en/today', 'today', "Today's price", 'When is power cheapest today?'),
              ('/en/contract-check', 'deal', 'Check your contract', 'Are you paying too much?'),
              ('/en/calculators', 'day', 'Calculators', 'Work out your electricity costs'),
+             ('/en/solar-battery-check', 'sun', 'Solar and battery', 'Sign up for the calculator'),
              ('/en/news', 'news', 'Price news', "Tomorrow's price and the week's trend"),
              ('/en/guide', 'guide', 'Energy guide', 'Your electricity bill explained')]
     s = ('<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" '

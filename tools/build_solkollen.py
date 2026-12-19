@@ -133,6 +133,8 @@ def frame(lang, self_path, sv_path, en_path, title, desc):
     nav = re.search(r'<nav class="top">.*?</nav>', rest, re.S).group(0)
     for a, b in [('href="/om" hreflang="sv"', f'href="{sv_path}" hreflang="sv"'), ('href="/en/about" hreflang="en"', f'href="{en_path}" hreflang="en"')]:
         assert nav.count(a) == 1, a; nav = nav.replace(a, b)
+    for h in ('/sol-och-batterikollen', '/en/solar-battery-check'):
+        nav = nav.replace(f'<a href="{h}"><svg', f'<a href="{h}" aria-current="page"><svg')
     foot = re.search(r'<footer class="ft">.*?</footer>', rest, re.S).group(0)
     tail = rest[rest.index('<script>(function(){var h=location.hash'):]
     return head, nav, foot, tail
