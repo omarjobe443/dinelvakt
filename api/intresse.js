@@ -12,7 +12,7 @@
 //   e – krypterad e-postadress, d – datum (ÅÅÅÅ-MM-DD), l – sidans språk (sv/en), v – version av samtyckestexten
 // Posten raderas automatiskt efter 183 dagar (cirka sex månader). Efter att testinbjudan skickats raderas allt
 // med tools/intresse_admin.mjs.
-// IP-adressen sparas aldrig. Spärren använder en nycklad HMAC av IP-adressen som raderas efter en timme.
+// IP-adressen sparas aldrig. Spärren använder en nycklad HMAC av IP-adressen som raderas efter en timme (se clientIp).
 // E-postadressen skrivs aldrig till loggar och läggs aldrig i en URL.
 import { createHmac, createCipheriv, randomBytes, randomUUID } from 'node:crypto';
 
@@ -42,6 +42,16 @@ export function encrypt(key, id, text) {
   c.setAAD(Buffer.from(id));
   const ct = Buffer.concat([c.update(text, 'utf8'), c.final()]);
   return ['v1', iv.toString('base64'), c.getAuthTag().toString('base64'), ct.toString('base64')].join('.');
+}
+
+// IP-adressen för spärren. På Vercel används ENDAST x-vercel-forwarded-for, som Vercel sätter själv.
+// Saknas den hamnar alla sådana försök i samma grupp, "unknown", och delar på samma gräns.
+// Andra headers (x-forwarded-for) används bara lokalt, och bara om INTRESSE_LOCAL_DEV=1 uttryckligen är satt.
+export function clientIp(h) {
+  const first = v => String(v || '').split(',')[0].trim();
+  if (process.env.VERCEL) return first(h['x-vercel-forwarded-for']) || 'unknown';
+  if (process.env.INTRESSE_LOCAL_DEV === '1') return first(h['x-forwarded-for']) || 'unknown';
+  return 'unknown';
 }
 
 export function validEmail(v) {
@@ -75,10 +85,7 @@ export default async function handler(req, res) {
   if (!c) return done(503, 'closed');
 
   try {
-    // IP-adressen som Vercel sätter. Vercel skriver över X-Forwarded-For för att förhindra förfalskning;
-    // x-vercel-forwarded-for och x-real-ip är enligt Vercel identiska med den. tools/intresse_test.mjs kontrollerar
-    // att spärren inte går att kringgå med egna headers.
-    const h = req.headers, ip = String(h['x-vercel-forwarded-for'] || h['x-real-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
+    const ip = clientIp(req.headers);
     const key = 'intresse:rl:' + createHmac('sha256', c.mac).update(ip).digest('hex').slice(0, 32);
     const n = (await redis(c, [['INCR', key], ['EXPIRE', key, 3600, 'NX']]))[0].result;
     if (n > MAX_PER_HOUR) return done(429, 'many');

@@ -22,9 +22,11 @@ r = await post(EN, 'en'); ok(r.s === 200 && r.j.ok, `engelsk anmälan (${r.s} ${
 r = await post('fel@', 'sv'); ok(r.s === 400 && r.j.error === 'bad', 'felaktig e-post avvisas');
 const codes = []; for (let i = 0; i < 5; i++) codes.push((await post(`test-rl${i}-${tag}@example.com`, 'sv')).s);
 ok(codes.slice(0, 3).every(s => s === 200) && codes.slice(3).every(s => s === 429), `spärren slår till efter fem försök från samma IP (${codes.join(', ')})`);
+const before = (await scan(PREFIX + '*')).length;
 let spoof = 0;
 for (let i = 1; i <= 3; i++) { const fake = `203.0.113.${i}`; const x = await fetch(BASE + '/api/intresse', { method: 'POST', headers: { ...H, 'X-Forwarded-For': fake, 'X-Real-IP': fake, 'X-Vercel-Forwarded-For': fake }, body: JSON.stringify({ email: `test-spoof${i}-${tag}@example.com`, lang: 'sv', v: CONSENT_VERSION, t: Date.now() - 5000 }) }); if (x.status === 429) spoof++; }
-ok(spoof === 3, `spärren går inte att kringgå med falska IP-headers (${spoof} av 3 stoppades)`);
+const created = (await scan(PREFIX + '*')).length - before;
+ok(spoof === 3 && created === 0, `falska IP-headers kringgår inte spärren (${spoof} av 3 fick 429, ${created} nya poster)`);
 const tp = await fetch(BASE + '/sol-och-batterikollen-tack', { headers: H }); ok(tp.ok, 'tacksidan finns');
 
 const keys = await scan(PREFIX + '*'), rl = await scan('intresse:rl:*');
@@ -37,7 +39,7 @@ const rlt = rl.length ? (await redis(c, rl.map(k => ['TTL', k]))).map(x => x.res
 ok(rlt.length > 0 && rlt.every(t => t > 0 && t <= 3600), 'IP-spärren raderas automatiskt inom en timme');
 
 const mine = keys.filter((k, i) => { try { return dec(k.slice(PREFIX.length), JSON.parse(vals[i]).e).endsWith(`-${tag}@example.com`); } catch { return false; } });
-ok(mine.length === 5 + (3 - spoof), `hittade och dekrypterade testanmälningarna (${mine.length})`);
+ok(mine.length === 5 + created, `hittade och dekrypterade testanmälningarna (${mine.length})`);
 const recs = mine.map(k => JSON.parse(vals[keys.indexOf(k)]));
 ok(recs.every(x => Object.keys(x).sort().join() === 'd,e,l,v' && x.v === CONSENT_VERSION), 'varje post har bara krypterad e-post, datum, språk och samtyckesversion');
 if (mine.length) await redis(c, [['DEL', ...mine]]);
