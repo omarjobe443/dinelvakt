@@ -26,7 +26,10 @@ async function all() {
   do { const [r] = await redis(c, [['SCAN', cur, 'MATCH', PREFIX + '*', 'COUNT', 200]]); cur = r.result[0]; keys.push(...r.result[1]); } while (cur !== '0');
   if (!keys.length) return [];
   const vals = await redis(c, keys.map(k => ['GET', k]));
-  return keys.map((k, i) => { const rec = JSON.parse(vals[i].result); return { key: k, email: decrypt(k.slice(PREFIX.length), rec.e), ...rec }; });
+  let skipped = 0;
+  const rows = keys.map((k, i) => { try { const rec = JSON.parse(vals[i].result); return { key: k, email: decrypt(k.slice(PREFIX.length), rec.e), ...rec }; } catch { skipped++; return null; } }).filter(Boolean);
+  if (skipped) console.error(`(${skipped} poster gick inte att läsa med INTRESSE_ENC_KEY och hoppades över. De raderas automatiskt inom 183 dagar.)`);
+  return rows;
 }
 const [cmd, arg] = process.argv.slice(2);
 const rows = await all();
