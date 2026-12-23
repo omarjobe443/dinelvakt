@@ -8,6 +8,7 @@ SLUG_EN = {
     'vad-kostar-en-tvattmaskin': 'washing-machine-cost', 'vad-kostar-det-att-ladda-en-elbil': 'ev-charging-cost', 'apparatkalkylator': 'appliance-cost-calculator', 'vad-kostar-det-att-kora-en-diskmaskin': 'dishwasher-cost', 'vad-kostar-det-att-kora-en-torktumlare': 'tumble-dryer-cost', 'kalkylatorer': 'calculators',
     'guide-elomraden': 'guide-price-areas', 'guide-energiskatt': 'guide-energy-tax', 'guide-ny-i-sverige': 'guide-new-to-sweden',
     'sol-och-batterikollen': 'solar-battery-check', 'sol-och-batterikollen-tack': 'solar-battery-check-thanks',
+    'nyhet-elskatt-sanks-februari-2027': 'news-energy-tax-cut-february-2027',
     'nyhet-elstod-forordning-beslutad': 'news-price-support-regulation-adopted',
     'nyhet-avbetalning-elrakning': 'news-electricity-bill-payment-plans',
     'nyhet-flaskhalsintakter-foretag-elstod': 'news-congestion-revenue-business-support',

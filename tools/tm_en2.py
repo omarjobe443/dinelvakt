@@ -393,6 +393,36 @@ t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target
 t('''<b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a>''',
   '''<b>Update 14 December:</b> The restart was delayed. Ringhals 4 is now expected back around midday on Monday 14 December. <a href="/nyhet-elpriset-14-december">Read today's news story.</a>''')
 
+# ---------- Nyhet 23 december: elskatten föreslås sänkas från 1 februari ----------
+t('''Regeringen föreslår lägre elskatt från 1 februari – riksdagen avgör i januari – Din Elvakt''',
+  '''Government proposes lower energy tax from 1 February – parliament decides in January – Din Elvakt''')
+t('''Regeringen föreslår lägre elskatt från 1 februari – riksdagen avgör i januari''',
+  '''Government proposes lower energy tax from 1 February – parliament decides in January''')
+t('''Regeringen vill att energiskatten på el går tillbaka till 36,0 öre/kWh från den 1 februari 2027. I januari gäller den högre nivån 36,2 öre. Det är ett förslag som riksdagen ännu inte har beslutat om.''',
+  '''The government wants the energy tax (energiskatt) on electricity to go back to 36.0 öre/kWh from 1 February 2027. The higher rate of 36.2 öre applies in January. It is a proposal that parliament (riksdagen) has not yet decided on.''')
+t('''Den 13 december sa energiministern att regeringen vill stoppa den årliga höjningen av elskatten. Nu finns ett konkret förslag. Den 21 december lämnade regeringen en extra ändringsbudget till riksdagen (prop. 2026/27:34).''',
+  '''On 13 December the energy minister said the government wants to stop the annual increase in the energy tax. There is now a concrete proposal. On 21 December the government submitted an extra amending budget (extra ändringsbudget) to parliament (prop. 2026/27:34).''')
+t('''Vad föreslås?''', '''What is proposed?''')
+t('''Den 1 januari 2027 höjs energiskatten från 36,0 till 36,2 öre/kWh utan moms, eftersom skatten räknas upp varje år efter prisutvecklingen. Det är redan bestämt. Regeringen föreslår att skatten sänks tillbaka till 36,0 öre från den 1 februari. Med moms blir det 45,0 öre i stället för 45,25 öre. I de kommuner i norr som har nedsatt skatt sänks den med lika mycket, från 26,6 till 26,4 öre.''',
+  '''On 1 January 2027 the energy tax rises from 36.0 to 36.2 öre/kWh excluding VAT, because the tax is adjusted each year in line with inflation. That is already decided. The government proposes lowering it back to 36.0 öre from 1 February. Including VAT, that is 45.0 öre instead of 45.25 öre. In the northern municipalities with a reduced rate, it falls by the same amount, from 26.6 to 26.4 öre.''')
+t('''Beslut eller förslag?''', '''Decision or proposal?''')
+t('''Förslag. Riksdagens finansutskott ska behandla det, och motionstiden går ut den 15 januari. Något datum för omröstningen är inte satt. Januari påverkas inte i något fall.''',
+  '''A proposal. Parliament's Committee on Finance (finansutskottet) will consider it, and the period for motions ends on 15 January. No date has been set for the vote. January is not affected either way.''')
+t('''Väldigt lite. Enligt regeringens beräkning betalar en villa som använder 20 000 kWh per år cirka 44 kronor mindre i skatt under 2027. Regeringen skriver själv att förändringen inte räddar hushållen från de höga elkostnaderna. Elpriset, nätavgiften och ditt avtal betyder mycket mer. Du behöver inte göra något.''',
+  '''Very little. According to the government's calculation, a house using 20,000 kWh a year pays about 44 kronor less in tax in 2027. The government itself says the change does not save households from high electricity costs. The electricity price, grid fee and your contract matter far more. You do not need to do anything.''')
+t('''<a href="https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-foreslar-aterstalld-elskatt-fran-och-med-februari-2027/" rel="noopener" target="_blank">Regeringen – Regeringen föreslår återställd elskatt från och med februari 2027</a>''',
+  '''<a href="https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-foreslar-aterstalld-elskatt-fran-och-med-februari-2027/" rel="noopener" target="_blank">Government of Sweden – The government proposes restoring the energy tax from February 2027</a>''')
+t('''<a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/extra-andringsbudget-for-2027-aterstalld_he0334/" rel="noopener" target="_blank">Riksdagen – Prop. 2026/27:34 Extra ändringsbudget för 2027 – Återställd energiskatt på elektrisk kraft för 2027</a>''',
+  '''<a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/extra-andringsbudget-for-2027-aterstalld_he0334/" rel="noopener" target="_blank">Swedish Parliament – Prop. 2026/27:34 Extra amending budget for 2027 – Restored energy tax on electricity for 2027</a>''')
+t('''<a href="https://energyplaza.vattenfall.se/blogg/energiskatten-pa-el-foreslas-sankas-fran-februari-2027" rel="noopener" target="_blank">Vattenfall – Energiskatten på el föreslås sänkas från februari 2027</a>''',
+  '''<a href="https://energyplaza.vattenfall.se/blogg/energiskatten-pa-el-foreslas-sankas-fran-februari-2027" rel="noopener" target="_blank">Vattenfall – Energy tax on electricity proposed to be cut from February 2027</a>''')
+t('''<b>Uppdatering 23 december:</b> Regeringen har nu lämnat ett förslag till riksdagen om att sänka skatten till 36,0 öre från den 1 februari 2027. <a href="/nyhet-elskatt-sanks-februari-2027">Läs den nya nyheten.</a>''',
+  '''<b>Update 23 December:</b> The government has now submitted a proposal to parliament to lower the tax to 36.0 öre from 1 February 2027. <a href="/nyhet-elskatt-sanks-februari-2027">Read the new story.</a>''')
+t('''2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms. Regeringen föreslår att skatten sänks tillbaka till 36,0 öre från den 1 februari 2027. Riksdagen har ännu inte beslutat. <a href="/nyhet-elskatt-sanks-februari-2027">Läs mer i vår nyhet.</a>''',
+  '''In 2027 it will be 36.2 öre/kWh, or 45.25 öre including VAT. The government proposes lowering it back to 36.0 öre from 1 February 2027. Parliament has not yet decided. <a href="/nyhet-elskatt-sanks-februari-2027">Read more in our news story.</a>''')
+t('''Från 1 feb 2027 (förslag)''', '''From 1 Feb 2027 (proposal)''')
+t('''45,0 öre/kWh''', '''45.0 öre/kWh'''); t('''26,4 öre/kWh''', '''26.4 öre/kWh'''); t('''36,0 öre/kWh''', '''36.0 öre/kWh''')
+
 # ---------- Nyhet 19 december: förordningen om elstödet beslutad ----------
 t('''Klart: regeringen har beslutat om elstödet för oktober–december – Din Elvakt''',
   '''Confirmed: government formally decides electricity support for October–December – Din Elvakt''')

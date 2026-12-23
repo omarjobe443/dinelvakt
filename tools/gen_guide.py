@@ -569,7 +569,7 @@ pages['guide-elomraden'] = page('guide-elomraden', 'Elområden SE1–SE4 – vad
 pages['guide-energiskatt'] = page('guide-energiskatt', 'Energiskatt på el – och nedsatt skatt i norr', 'Energiskatten på el 2026 och 2027, vem som tar ut den och vilka kommuner i norra Sverige som har nedsatt energiskatt.', article(
  'guide-energiskatt', 'Energiskatt på el – och nedsatt skatt i norr', '', 'Energiskatt',
  'Energiskatten är densamma oavsett elavtal och tas ut via elnätsfakturan. I vissa kommuner i norra Sverige är den lägre.',
- '<ul><li>2026 är energiskatten <b>36,0 öre/kWh</b>, eller 45 öre med moms. Den sänktes från 43,9 öre den 1 januari 2026.</li><li>2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms. Regeringen har sagt att den vill slopa indexeringen. Om det beslutas kan skatten bli kvar på 36,0 öre.</li><li>I vissa kommuner i norra Sverige är skatten <b>9,6 öre lägre</b> för hushåll och företag i tjänstesektorn.</li></ul>',
+ '<ul><li>2026 är energiskatten <b>36,0 öre/kWh</b>, eller 45 öre med moms. Den sänktes från 43,9 öre den 1 januari 2026.</li><li>2027 blir den 36,2 öre/kWh, eller 45,25 öre med moms. Regeringen föreslår att skatten sänks tillbaka till 36,0 öre från den 1 februari 2027. Riksdagen har ännu inte beslutat. <a href="/nyhet-elskatt-sanks-februari-2027">Läs mer i vår nyhet.</a></li><li>I vissa kommuner i norra Sverige är skatten <b>9,6 öre lägre</b> för hushåll och företag i tjänstesektorn.</li></ul>',
  """
 <h2>Vad är energiskatt?</h2>
 <p>Energiskatt är en skatt till staten för varje kilowattimme el du använder. Den är densamma oavsett vilket elhandelsföretag eller avtal du har. Elnätsföretaget redovisar skatten och tar ut den via elnätsfakturan. Moms på 25 % läggs även på energiskatten.</p>
@@ -580,6 +580,7 @@ pages['guide-energiskatt'] = page('guide-energiskatt', 'Energiskatt på el – o
 <tr><th>År</th><th>Exkl. moms</th><th>Inkl. moms</th><th>Nedsatt skatt, exkl. moms</th></tr>
 <tr><td>2026</td><td>36,0 öre/kWh</td><td>45,0 öre/kWh</td><td>26,4 öre/kWh</td></tr>
 <tr><td>2027</td><td>36,2 öre/kWh</td><td>45,25 öre/kWh</td><td>26,6 öre/kWh</td></tr>
+<tr><td>Från 1 feb 2027 (förslag)</td><td>36,0 öre/kWh</td><td>45,0 öre/kWh</td><td>26,4 öre/kWh</td></tr>
 </table></div>
 
 <h2>Vilka kommuner har nedsatt energiskatt?</h2>
@@ -697,6 +698,22 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elskatt-sanks-februari-2027', date='2026-12-23', datestr='23 december 2026',
+  title='Regeringen föreslår lägre elskatt från 1 februari – riksdagen avgör i januari',
+  lead='Regeringen vill att energiskatten på el går tillbaka till 36,0 öre/kWh från den 1 februari 2027. I januari gäller den högre nivån 36,2 öre. Det är ett förslag som riksdagen ännu inte har beslutat om.',
+  body="""
+<p>Den 13 december sa energiministern att regeringen vill stoppa den årliga höjningen av elskatten. Nu finns ett konkret förslag. Den 21 december lämnade regeringen en extra ändringsbudget till riksdagen (prop. 2026/27:34).</p>
+<h2>Vad föreslås?</h2>
+<p>Den 1 januari 2027 höjs energiskatten från 36,0 till 36,2 öre/kWh utan moms, eftersom skatten räknas upp varje år efter prisutvecklingen. Det är redan bestämt. Regeringen föreslår att skatten sänks tillbaka till 36,0 öre från den 1 februari. Med moms blir det 45,0 öre i stället för 45,25 öre. I de kommuner i norr som har nedsatt skatt sänks den med lika mycket, från 26,6 till 26,4 öre.</p>
+<h2>Beslut eller förslag?</h2>
+<p>Förslag. Riksdagens finansutskott ska behandla det, och motionstiden går ut den 15 januari. Något datum för omröstningen är inte satt. Januari påverkas inte i något fall.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Väldigt lite. Enligt regeringens beräkning betalar en villa som använder 20 000 kWh per år cirka 44 kronor mindre i skatt under 2027. Regeringen skriver själv att förändringen inte räddar hushållen från de höga elkostnaderna. Elpriset, nätavgiften och ditt avtal betyder mycket mer. Du behöver inte göra något.</p>
+""",
+  cta=('Så består din elräkning', 'Se vad energiskatten, nätavgiften och elpriset betyder på fakturan.', '/guide-elrakningen', 'Till guiden'),
+  sources=[('Regeringen – Regeringen föreslår återställd elskatt från och med februari 2027', 'https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-foreslar-aterstalld-elskatt-fran-och-med-februari-2027/'),
+   ('Riksdagen – Prop. 2026/27:34 Extra ändringsbudget för 2027 – Återställd energiskatt på elektrisk kraft för 2027', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/extra-andringsbudget-for-2027-aterstalld_he0334/'),
+   ('Vattenfall – Energiskatten på el föreslås sänkas från februari 2027', 'https://energyplaza.vattenfall.se/blogg/energiskatten-pa-el-foreslas-sankas-fran-februari-2027')]),
  dict(slug='nyhet-elstod-forordning-beslutad', date='2026-12-19', datestr='19 december 2026',
   title='Klart: regeringen har beslutat om elstödet för oktober–december',
   lead='Regeringen beslutade den 17 december förordningen för elstödet. Stöd betalas för oktober och november, och för december om priset i ditt elområde blir högt nog. Försäkringskassan betalar ut under vårvintern 2027.',
@@ -755,6 +772,7 @@ NEWS = [
   title='Regeringen vill stoppa höjningen av elskatten – men än är inget beslutat',
   lead='Energiminister Carl-Oskar Bohlin (M) säger att regeringen så snart som möjligt vill slopa den årliga indexeringen av energiskatten på el. I dag är höjningen vid nyår redan bestämd, och ett stopp kräver ett nytt beslut.',
   body="""
+<p><b>Uppdatering 23 december:</b> Regeringen har nu lämnat ett förslag till riksdagen om att sänka skatten till 36,0 öre från den 1 februari 2027. <a href="/nyhet-elskatt-sanks-februari-2027">Läs den nya nyheten.</a></p>
 <p>Energiskatten på el är i dag 36,0 öre/kWh utan moms i större delen av landet. Den 1 januari 2027 höjs den till 36,2 öre/kWh, eller 45,25 öre med moms. Höjningen följer av att skatten räknas upp automatiskt varje år efter prisutvecklingen. Det kallas indexering.</p>
 <p>I SVT:s Agenda söndag 13 december sa energiminister Carl-Oskar Bohlin (M) att regeringen vill ta bort indexeringen. ”Vi kommer så snabbt som möjligt ta initiativ till att slopa den här indexeringen”, sa han enligt NU. Regeringen ska återkomma med ett förslag.</p>
 <h2>Beslut eller förslag?</h2>
