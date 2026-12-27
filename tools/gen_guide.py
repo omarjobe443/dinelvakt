@@ -698,6 +698,21 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elpriset-rasar-jul-elstod-se3', date='2026-12-27', datestr='27 december 2026',
+  title='Elpriset rasade i jul – nu avgörs om det blir elstöd för december i SE3',
+  lead='Under annandagen föll elpriset i södra Sverige till under 10 öre/kWh i snitt, med minuspriser på kvällen. Det har dragit ner decembersnittet i SE3 till strax över gränsen för elstöd. Om det blir stöd för december där avgörs först när månaden är slut.',
+  body="""
+<p>På juldagen kostade elen i snitt 133 öre/kWh i SE4 och 84 öre i SE3. Dagen efter, annandagen, var snittet 7,8 öre i SE4 och 10,1 öre i SE3. Det är den lägsta dygnsnivån i SE4 sedan september. På kvällen blev priset negativt i både SE3 och SE4. Lägst var det strax före midnatt, med drygt minus 9 öre i SE4. Priserna gäller spotpris utan moms, påslag, nätavgift och energiskatt. Enligt TT berodde raset på milt väder, mycket vind och låg förbrukning under helgerna.</p>
+<h2>Vad betyder det för elstödet?</h2>
+<p>Elstöd för en månad betalas om månadens snittpris i elområdet blir högre än 1,50 kr/kWh. För 1–27 december är snittet 1,51 kr i SE3 och 2,08 kr i SE4. I SE4 ligger snittet alltså långt över gränsen. I SE3 är marginalen bara någon öre. Blir de sista dagarna i december billiga kan snittet hamna under gränsen, och då blir det inget decemberstöd i SE3. Det avgörs när månaden är slut. Stödet för oktober och november påverkas inte. I SE1 och SE2 blir det inget stöd.</p>
+<h2>Vad kan du göra?</h2>
+<p>Har du timpris eller kvartspris kan du flytta tvätt, disk och laddning av elbil till de billigaste timmarna. Du behöver inte ansöka om elstödet. Försäkringskassan betalar ut det under vårvintern 2027.</p>
+""",
+  cta=('Så fungerar högkostnadsskyddet', 'Guiden visar hur skyddet fungerar och hur din månad ligger till just nu.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('Dagens PS – Från 133 öre till minuspris – elpriset kraschar på annandagen', 'https://www.dagensps.se/privatekonomi/fran-133-ore-till-minuspris-elpriset-kraschar-pa-annandagen/'),
+   ('Oskarshamns-Nytt – Här rasar elpriset med 94 procent – fem timmar med minuspris', 'https://www.oskarshamns-nytt.se/har-rasar-elpriset-med-94-procent-fem-timmar-med-minuspris/'),
+   ('Elprisradar – Elpriser december 2026', 'https://elprisradar.se/elpris/historik/2026/12'),
+   ('Försäkringskassan – Utbetalning av elstöd 2027', 'https://www.forsakringskassan.se/privatperson/utbetalning-av-elstod-2027')]),
  dict(slug='nyhet-elskatt-sanks-februari-2027', date='2026-12-23', datestr='23 december 2026',
   title='Regeringen föreslår lägre elskatt från 1 februari – riksdagen avgör i januari',
   lead='Regeringen vill att energiskatten på el går tillbaka till 36,0 öre/kWh från den 1 februari 2027. I januari gäller den högre nivån 36,2 öre. Det är ett förslag som riksdagen ännu inte har beslutat om.',

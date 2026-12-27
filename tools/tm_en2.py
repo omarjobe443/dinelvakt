@@ -393,6 +393,30 @@ t('''<a href="https://elprisradar.se/elpris/historik/2026" rel="noopener" target
 t('''<b>Uppdatering 14 december:</b> Starten blev försenad. Ringhals 4 väntas nu starta vid lunchtid måndag 14 december. <a href="/nyhet-elpriset-14-december">Läs dagens nyhet.</a>''',
   '''<b>Update 14 December:</b> The restart was delayed. Ringhals 4 is now expected back around midday on Monday 14 December. <a href="/nyhet-elpriset-14-december">Read today's news story.</a>''')
 
+# ---------- Nyhet 27 december: prisras i jul, decemberstödet i SE3 ----------
+t('''Elpriset rasade i jul – nu avgörs om det blir elstöd för december i SE3 – Din Elvakt''',
+  '''Prices crashed over Christmas – December price support in SE3 now hangs in the balance – Din Elvakt''')
+t('''Elpriset rasade i jul – nu avgörs om det blir elstöd för december i SE3''',
+  '''Prices crashed over Christmas – December price support in SE3 now hangs in the balance''')
+t('''Under annandagen föll elpriset i södra Sverige till under 10 öre/kWh i snitt, med minuspriser på kvällen. Det har dragit ner decembersnittet i SE3 till strax över gränsen för elstöd. Om det blir stöd för december där avgörs först när månaden är slut.''',
+  '''On Boxing Day (annandagen) the average price in southern Sweden fell below 10 öre/kWh, with negative prices in the evening. That has pulled the December average in SE3 down to just above the threshold for price support (elstöd). Whether SE3 gets support for December will only be known when the month ends.''')
+t('''På juldagen kostade elen i snitt 133 öre/kWh i SE4 och 84 öre i SE3. Dagen efter, annandagen, var snittet 7,8 öre i SE4 och 10,1 öre i SE3. Det är den lägsta dygnsnivån i SE4 sedan september. På kvällen blev priset negativt i både SE3 och SE4. Lägst var det strax före midnatt, med drygt minus 9 öre i SE4. Priserna gäller spotpris utan moms, påslag, nätavgift och energiskatt. Enligt TT berodde raset på milt väder, mycket vind och låg förbrukning under helgerna.''',
+  '''On Christmas Day electricity averaged 133 öre/kWh in SE4 and 84 öre in SE3. The next day, Boxing Day, the average was 7.8 öre in SE4 and 10.1 öre in SE3 – the lowest daily level in SE4 since September. In the evening prices turned negative in both SE3 and SE4, bottoming out just before midnight at a little over minus 9 öre in SE4. These are spot prices excluding VAT (moms), supplier markup, grid fee and energy tax. According to the news agency TT, the drop was caused by mild weather, strong winds and low demand over the holidays.''')
+t('''Vad betyder det för elstödet?''', '''What does this mean for the price support?''')
+t('''Elstöd för en månad betalas om månadens snittpris i elområdet blir högre än 1,50 kr/kWh. För 1–27 december är snittet 1,51 kr i SE3 och 2,08 kr i SE4. I SE4 ligger snittet alltså långt över gränsen. I SE3 är marginalen bara någon öre. Blir de sista dagarna i december billiga kan snittet hamna under gränsen, och då blir det inget decemberstöd i SE3. Det avgörs när månaden är slut. Stödet för oktober och november påverkas inte. I SE1 och SE2 blir det inget stöd.''',
+  '''Support for a month is paid if the monthly average price in the price area (elområde) ends up above 1.50 kr/kWh. For 1–27 December the average is 1.51 kr in SE3 and 2.08 kr in SE4. So SE4 is well above the threshold, while in SE3 the margin is only about one öre. If the last days of December are cheap, the average could fall below the threshold, and then there would be no December support in SE3. That will be settled when the month ends. Support for October and November is not affected. There is no support in SE1 and SE2.''')
+t('''Vad kan du göra?''', '''What can you do?''')
+t('''Har du timpris eller kvartspris kan du flytta tvätt, disk och laddning av elbil till de billigaste timmarna. Du behöver inte ansöka om elstödet. Försäkringskassan betalar ut det under vårvintern 2027.''',
+  '''If you have an hourly or quarter-hourly price, you can move laundry, dishwashing and EV charging to the cheapest hours. You do not need to apply for the price support. The Swedish Social Insurance Agency (Försäkringskassan) will pay it out in late winter/early spring 2027.''')
+t('''<a href="https://www.dagensps.se/privatekonomi/fran-133-ore-till-minuspris-elpriset-kraschar-pa-annandagen/" rel="noopener" target="_blank">Dagens PS – Från 133 öre till minuspris – elpriset kraschar på annandagen</a>''',
+  '''<a href="https://www.dagensps.se/privatekonomi/fran-133-ore-till-minuspris-elpriset-kraschar-pa-annandagen/" rel="noopener" target="_blank">Dagens PS – From 133 öre to negative prices – electricity price crashes on Boxing Day</a>''')
+t('''<a href="https://www.oskarshamns-nytt.se/har-rasar-elpriset-med-94-procent-fem-timmar-med-minuspris/" rel="noopener" target="_blank">Oskarshamns-Nytt – Här rasar elpriset med 94 procent – fem timmar med minuspris</a>''',
+  '''<a href="https://www.oskarshamns-nytt.se/har-rasar-elpriset-med-94-procent-fem-timmar-med-minuspris/" rel="noopener" target="_blank">Oskarshamns-Nytt – Electricity price plunges 94 percent – five hours of negative prices</a>''')
+t('''<a href="https://elprisradar.se/elpris/historik/2026/12" rel="noopener" target="_blank">Elprisradar – Elpriser december 2026</a>''',
+  '''<a href="https://elprisradar.se/elpris/historik/2026/12" rel="noopener" target="_blank">Elprisradar – Electricity prices December 2026</a>''')
+t('''<a href="https://www.forsakringskassan.se/privatperson/utbetalning-av-elstod-2027" rel="noopener" target="_blank">Försäkringskassan – Utbetalning av elstöd 2027</a>''',
+  '''<a href="https://www.forsakringskassan.se/privatperson/utbetalning-av-elstod-2027" rel="noopener" target="_blank">Försäkringskassan – Payment of electricity support 2027</a>''')
+
 # ---------- Nyhet 23 december: elskatten föreslås sänkas från 1 februari ----------
 t('''Regeringen föreslår lägre elskatt från 1 februari – riksdagen avgör i januari – Din Elvakt''',
   '''Government proposes lower energy tax from 1 February – parliament decides in January – Din Elvakt''')
