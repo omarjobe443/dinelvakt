@@ -463,7 +463,7 @@ pages['guide-varfor-dyr-el'] = page('guide-varfor-dyr-el', 'Varför är elen så
 <h2>Läget i början av december 2026</h2>
 <ul>
 <li><b>Lägre vattenmagasin</b> än normalt i Norden efter perioder med lite nederbörd, enligt branschbedömningar under hösten.</li>
-<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 28 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen på kvällen den 12 december, två dagar tidigare än planerat, med full produktion från den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-4-startar-tidigare">Läs mer i vår nyhet.</a></li>
+<li><b>Kärnkraft:</b> Ringhals 3, som stått avställd sedan maj, har fått sin återstart framflyttad till den 30 december. Ringhals 4 stoppades den 1 december efter ett läckage och väntas starta igen på kvällen den 12 december, två dagar tidigare än planerat, med full produktion från den 14 december. Båda datumen är preliminära. <a href="/nyhet-ringhals-4-startar-tidigare">Läs mer i vår nyhet.</a></li>
 <li><b>Kyla och svag vind i Europa:</b> i Danmark var november den dyraste månaden sedan 2022, med vindstilla, kalla dagar och dyr gas som förklaringar, och prognoserna pekar på en kall start på december.</li>
 </ul>
 <p class="meta">Läget ändras snabbt. Uppgifterna gäller när artikeln uppdaterades.</p>
@@ -698,6 +698,20 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-ringhals-3-forsenas-30-december', date='2026-12-29', datestr='29 december 2026',
+  title='Ringhals 3 försenas igen – återstarten flyttas till 30 december',
+  lead='Ringhals 3 skulle ha startat den 28 december, men återstarten har skjutits upp två dagar, till den 30 december. Det beror på att fler tester behövs efter det långa stoppet.',
+  body="""
+<p>Ringhals 3 har stått avställd sedan början av maj, först för planerat underhåll och sedan för extra arbete. Återstarten har flyttats många gånger. Senast var planen den 28 december, efter att en tätning i en kylvattenpump hade kontrollerats.</p>
+<p>Den 28 december meddelade Ringhals att starten blir två dagar senare, den 30 december. Ringhals presschef Anna Collin säger till TT att anläggningen har stått still i flera månader och att det därför är ”mycket tester som ska göras”. Det har inte sagts när reaktorn kan nå full effekt. Hittills har datumen ändrats flera gånger, så även det nya datumet kan ändras.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>När en stor reaktor i södra Sverige står still finns det mindre el i SE3 och SE4. Då kan priset där oftare påverkas av dyrare el från grannländerna. Hur mycket det betyder för de sista dagarna i december beror också på vind, väder och förbrukning. I SE3 kan det spela roll för om det blir elstöd för december, eftersom snittpriset för månaden låg nära gränsen 1,50 kr/kWh efter julhelgen. Det avgörs när månaden är slut.</p>
+<p>Har du timpris eller kvartspris kan du flytta tvätt, disk och laddning av elbil till de billigaste timmarna. Med fast pris påverkas du inte direkt.</p>
+""",
+  cta=('Se timpriserna för ditt elområde', 'Kolla när elen är billigast i dag och i morgon.', '/idag', 'Till dagens priser'),
+  sources=[('Ny Teknik/TT – Ringhals 3 återstart framflyttad igen', 'https://www.nyteknik.se/energi/ringhals-3-aterstart-framflyttad-igen/4526133'),
+   ('TN/TT – Återstart av Ringhals 3 försenas', 'https://www.tn.se/article/50623/aterstart-av-ringhals-3-forsenas/'),
+   ('Börsvärlden – Återstarten av Ringhals 3 försenas till den 30 december', 'https://borsvarlden.com/artiklar/aterstarten-av-ringhals-3-forsenas-till-den-30-december-hallands-nyheter')]),
  dict(slug='nyhet-elpriset-rasar-jul-elstod-se3', date='2026-12-27', datestr='27 december 2026',
   title='Elpriset rasade i jul – nu avgörs om det blir elstöd för december i SE3',
   lead='Under annandagen föll elpriset i södra Sverige till under 10 öre/kWh i snitt, med minuspriser på kvällen. Det har dragit ner decembersnittet i SE3 till strax över gränsen för elstöd. Om det blir stöd för december där avgörs först när månaden är slut.',
@@ -861,6 +875,7 @@ NEWS = [
   title='Ringhals 3 står still över jul – återstarten flyttas till 28 december',
   lead='Vattenfall har skjutit upp återstarten av Ringhals 3 med drygt en vecka, till den 28 december. Ringhals 4 ska enligt planen vara tillbaka runt den 14 december. Båda datumen är preliminära.',
   body="""
+<p><b>Uppdatering 29 december:</b> Återstarten har skjutits upp igen, till den 30 december. <a href="/nyhet-ringhals-3-forsenas-30-december">Läs den nya nyheten.</a></p>
 <p>Ringhals 3 har stått avställd sedan början av maj. Först var det planerat underhåll, och sedan behövdes extra arbete. Senast var planen att reaktorn skulle starta den 20 december. Den 6 december meddelade Vattenfall att återstarten flyttas till den 28 december, eftersom en tätning i en av reaktorns kylvattenpumpar måste kontrolleras först.</p>
 <p>Ringhals 4 stoppades den 1 december på grund av ett läckage i en kylpump, kort efter att den startat efter sin årliga revision. Vattenfall räknar fortfarande med att den startar igen runt den 14 december.</p>
 <h2>Vad betyder det för elpriset?</h2>
