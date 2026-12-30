@@ -21,8 +21,8 @@ const S={ort:'',area:AREAS.includes(store.get('ek_area','SE3'))?store.get('ek_ar
  fee:calc0.fee!=null&&calc0.fee!==''?String(calc0.fee):String(CFG.fee),net:calc0.net!=null&&calc0.net!==''?String(calc0.net):String(CFG.net),
  tax:(()=>{try{return JSON.parse(localStorage.getItem('ek_tax'))||'normal'}catch(e){return 'normal'}})()};
 S.edit=S.fee!==String(CFG.fee)||S.net!==String(CFG.net)||S.tax!=='normal';
-const SPOT={},PV={},WAIT={};  // cache: elområde → timpriser, plats/tak → PVGIS-svar
-async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+const SPOT={},PV={},WAIT={};let FB=false;  // svaret på frågan efter resultatet (bara räknat, ingen personuppgift)  // cache: elområde → timpriser, plats/tak → PVGIS-svar
+async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();if(u.startsWith('/api/pvgis')&&!(j&&j.ey>0&&j.p&&j.p.length===8760))throw new Error('data');return j}finally{clearTimeout(t)}}
 function need(key,u){if(key in WAIT)return;WAIT[key]=getJSON(u).then(j=>{(key[0]==='s'?SPOT:PV)[key]=j}).catch(()=>{(key[0]==='s'?SPOT:PV)[key]=false}).then(render)}
 const spotKey=a=>'s'+a,pvKey=(o,ang,asp)=>`p${Math.round(o[1]*10)/10},${Math.round(o[2]*10)/10},${ang},${asp}`;
 function errs(){const e={};
@@ -116,7 +116,7 @@ function render(){const box=$('scalc');if(!box)return;const e=errs(),ready=!Obje
    ${nin('snn','nn',T.nnL,.1,T.nnH,e.nn,'0')}${nin('ssd','sd',T.sdL,.1,T.sdH,e.sd,'0')}</div><p class="hint">${T.editSave}</p></details>`;
  if(!ready){h+=`<p class="warn3">${T.fix}</p>`;box.innerHTML=h;return}
  const r=compute();
- if(r.err){h+=`<p class="warn3">${r.err}</p>`;box.innerHTML=h;return}
+ if(r.err){h+=`<div class="warn3" role="alert"><p>${r.err}</p><button type="button" class="retry" data-k="retry" data-v="1">${T.retry}</button></div>`;box.innerHTML=h;return}
  if(r.wait){h+=`<p class="note" role="status">${T.load}</p>`;box.innerHTML=h;return}
  const A=r.SB||r.S1,a0=A[0],inv=r.inv,invA=inv?(r.SB?inv.sb:inv.s):null;
  const sv=mm(A,o=>o.save),selfP=mm(A,o=>o.self/o.prod*100),py=invA!=null?A.map(o=>pay(invA,o.save)):null;
@@ -125,6 +125,15 @@ function render(){const box=$('scalc');if(!box)return;const e=errs(),ready=!Obje
   <div class="kpi"><span class="lbl">${T.kSelf}</span><span class="v">${T.pct(n0(Math.round(a0.self/a0.prod*100)))}</span><span class="sm">${T.kSelfR(n0(Math.round(a0.self/10)*10),n0(Math.round(a0.exp/10)*10),rng(selfP[0],selfP[1],v=>T.pct(n0(Math.round(v)))))}</span></div>
   <div class="kpi"><span class="lbl">${T.kSave}</span><span class="v">${kr(a0.save)}</span><span class="sm">${T.kSaveR(rng(sv[0],sv[1],kr))}</span></div>
   <div class="kpi"><span class="lbl">${T.kPay}</span><span class="v">${py?payTxt(py[0]):'–'}</span><span class="sm">${py?T.kPayR(rng(Math.min(...py),Math.max(...py),y=>y===Infinity||y>40?T.payNo:n1(y)),krE(Math.round(invA))):T.kPayNeed}</span></div></div>`;
+ // Är batteriet värt merkostnaden? Extra investering, extra besparing och batteriets egen återbetalningstid sida vid sida
+ if(r.SB){const ex=r.SB.map((o,i)=>o.save-r.S1[i].save),extra=ex[0],exR=mm(ex,v=>v),bi=inv&&inv.sb!=null?inv.sb-inv.s:null,addSelf=r.SB[0].self-r.S1[0].self;
+  const bp=bi!=null?ex.map(v=>pay(bi,v)):null,ps=inv?pay(inv.s,r.S1[0].save):null;
+  const capHit=inv&&S.pmode==='before'&&bi!=null&&inv.dSB!=null&&inv.dSB<DED.sol*DED.lab*num(S.psol,1000,2e6)+DED.bat*DED.lab*num(S.pbat,1000,1e6)-.5;
+  h+=`<div class="batv"><h3>${T.batH}</h3><div class="bgrid">
+   <div><span class="lbl">${T.bExtraInv}</span><span class="v">${bi!=null?krE(Math.round(bi)):'–'}</span><span class="sm">${bi!=null?T.bAfterDed:T.bNeedPrice}</span></div>
+   <div><span class="lbl">${T.bExtraSave}</span><span class="v">${kr(extra)}</span><span class="sm">${T.bOfTotal(kr(r.SB[0].save),rng(exR[0],exR[1],kr))}</span></div>
+   <div><span class="lbl">${T.bPay}</span><span class="v">${bp?payTxt(bp[0]):'–'}</span><span class="sm">${bp?T.bPayR(rng(Math.min(...bp),Math.max(...bp),y=>y===Infinity||y>40?T.payNo:n1(y)))+(ps!=null?' '+T.bSolPay(payTxt(ps)):''):T.bNeedPrice}</span></div></div>
+   <p>${T.batP(n0(Math.round(addSelf/10)*10))}</p>${capHit?`<p>${T.capHit(krE(DED.cap*(+S.own)))}</p>`:''}<p class="hint">${T.batN}</p></div>`}
  // Jämförelse: inga solceller, solceller, solceller med batteri
  const cols=[[T.cNone,null,r.none],[T.cSol,inv?inv.s:null,r.S1[0]]];if(r.SB)cols.push([T.cBat,inv?inv.sb:null,r.SB[0]]);
  const row=(l,f)=>`<tr><th scope="row">${l}</th>${cols.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;
@@ -141,13 +150,14 @@ function render(){const box=$('scalc');if(!box)return;const e=errs(),ready=!Obje
   ${row(T.rPay,c=>c[1]==null||!c[2].prod?'–':payTxt(pay(c[1],c[2].save)))}</tbody></table></div>
   <p class="note">${T.cmpN(n0(num(S.use,500,60000)))}</p>`;
  if(inv&&S.pmode==='before')h+=`<p class="note">${T.dedN(krE(Math.round(r.SB&&inv.dSB!=null?inv.dSB:inv.dS)),+S.own)}</p>`;
- if(r.SB){const extra=r.SB[0].save-r.S1[0].save,bi=inv&&inv.sb!=null?inv.sb-inv.s:null,addSelf=r.SB[0].self-r.S1[0].self;
-  h+=`<div class="box2"><h3>${T.batH}</h3><p>${T.batP(n0(Math.round(addSelf/10)*10),kr(extra))}${bi!=null?' '+T.batPay(krE(Math.round(bi)),payTxt(pay(bi,extra))):''}</p><p class="hint">${T.batN}</p></div>`}
  h+=chart(r);
  h+=`<details class="more"><summary>${T.howS}</summary>${T.how(r.year,r.spotFrom,r.spotTo,n1(fee()*100),n1(net()*100),n1(tax()*100))}</details>`;
  h+=`<p class="note">${T.src(r.year,r.spotFrom,r.spotTo)}</p></div>`;
+ h+=`<div class="fb" id="sfb" tabindex="-1">${FB?`<p role="status"><b>${T.fbThanks}</b></p>`:`<p><b>${T.fbQ}</b></p>${seg('fb','',[['ja',T.fbYes],['delvis',T.fbPart],['nej',T.fbNo]],T.fbQ)}`}</div>`;
  box.innerHTML=h}
-document.addEventListener('click',e=>{const b=e.target.closest('#scalc button[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;S[k]=v;if(k==='area')store.set('ek_area',v);render();const n=document.querySelector(`#scalc button[data-k="${k}"][data-v="${v}"]`);if(n)n.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('#scalc button[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(k==='retry'){for(const x of Object.keys(WAIT)){const c=x[0]==='s'?SPOT:PV;if(c[x]===false){delete c[x];delete WAIT[x]}}render();return}
+ if(k==='fb'){if(FB)return;FB=true;try{fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:'sol-offert',a:v,lang:DLOC.slice(0,2),bat:S.bat==='yes'})}).catch(()=>{})}catch(x){}render();const f=$('sfb');if(f)f.focus();return}S[k]=v;if(k==='area')store.set('ek_area',v);render();const n=document.querySelector(`#scalc button[data-k="${k}"][data-v="${v}"]`);if(n)n.focus()});
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('#scalc')||!el.dataset.k)return;const k=el.dataset.k;S[k]=el.value.trim();
  if(k==='fee'||k==='net'){const c=store.get('ek_calc',{})||{};c[k]=el.value;store.set('ek_calc',c)}if(k==='tax')store.set('ek_tax',el.value);
  render();const n=$(el.id);if(n)n.focus()});

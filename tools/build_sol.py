@@ -38,7 +38,7 @@ T_SV = r"""const DLOC='sv-SE',T={pct:v=>v+' %',dec:v=>String(v).replace('.',',')
  editSave:'Påslag, överföringsavgift och energiskatt sparas bara i din webbläsare och används även i de andra kalkylatorerna.',
  errNeed:'Fyll i ett värde.',errPick:'Gör ett val.',errRange:(a,b)=>`Ange ett värde mellan ${a} och ${b}.`,
  fix:'Fyll i ort, elförbrukning, uppvärmning, storlek, riktning och lutning för att se resultatet.',
- load:'Hämtar solinstrålning från PVGIS och elpriser…',noPv:'Solinstrålningen kunde inte hämtas från PVGIS just nu. Försök igen om en stund.',noSpot:'Elpriserna kunde inte hämtas just nu. Försök igen om en stund.',
+ load:'Hämtar solinstrålning från PVGIS och elpriser…',noPv:'Soldata kunde inte hämtas från PVGIS just nu, så vi kan inte räkna ut produktionen. Det beror oftast på att tjänsten är tillfälligt överbelastad. Dina uppgifter finns kvar. Försök igen om en stund.',noSpot:'Elpriserna kunde inte hämtas just nu. Dina uppgifter finns kvar. Försök igen om en stund.',
  resH:'Resultat för solceller',resHB:'Resultat för solceller med batteri',
  kProd:'Produktion per år',kProdR:(a,b)=>`Vanligt spann ${a}–${b} kWh beroende på vädret`,
  kSelf:'Används i huset',kSelfR:(a,b,r)=>`${a} kWh används själv och ${b} kWh säljs. Spann ${r}.`,
@@ -48,9 +48,13 @@ T_SV = r"""const DLOC='sv-SE',T={pct:v=>v+' %',dec:v=>String(v).replace('.',',')
  rProd:'Solelproduktion',rSelf:'Solel som används i huset',rExp:'Såld el',rImp:'Köpt el',rCost:'Kostnad för köpt el',rInc:'Intäkt för såld el',rNet:'Elkostnad efter intäkt',rSave:'Besparing',rInv:'Investering efter avdrag',rPay:'Återbetalningstid',
  cmpN:u=>`Räknat på ${u} kWh per år. Kostnaden gäller de rörliga delarna: spotpris, påslag, rörlig överföringsavgift, energiskatt och moms. Fasta avgifter ändras inte av solcellerna och ingår inte. Siffrorna är avrundade.`,
  dedN:(d,o)=>`Avdraget för grön teknik är beräknat till ${d} (${o===2?'två ägare':'en ägare'}). Det förutsätter att ni betalar tillräckligt med skatt och inte redan har använt avdraget samma år.`,
- batH:'Vad tillför batteriet?',batP:(k,s)=>`Batteriet gör att ytterligare ${k} kWh solel används i huset i stället för att säljas. Det ger ungefär ${s} mer i besparing per år.`,
- batPay:(i,y)=>`Batteriet kostar ${i} efter avdrag och betalar sig på ${y} räknat på den extra besparingen.`,
+ batH:'Är batteriet värt merkostnaden?',bExtraInv:'Batteriet kostar extra',bAfterDed:'efter avdrag för grön teknik',bNeedPrice:'Fyll i batteriets pris från offerten.',
+ bExtraSave:'Batteriet sparar extra per år',bOfTotal:(t,r)=>`av totalt ${t} per år för solceller och batteri. Spann ${r}.`,
+ bPay:'Batteriets egen återbetalningstid',bPayR:r=>`Spann ${r} år, räknat på batteriets extra kostnad och extra besparing.`,bSolPay:p=>`Bara solceller: ${p}.`,
+ batP:k=>`Batteriet gör att ytterligare ${k} kWh solel används i huset i stället för att säljas. Jämför batteriets återbetalningstid med garantitiden i offerten.`,
+ capHit:c=>`Avdraget når taket ${c}. Därför får batteriet mindre avdrag än 50 % i den här offerten.`,
  batN:'Kalkylen räknar bara med att batteriet lagrar egen solel. Avdraget för grön teknik gäller batterier som i stort sett bara lagrar egenproducerad el, så intäkter från till exempel stödtjänster ingår inte.',
+ retry:'Försök igen',fbQ:'Hjälpte kalkylen dig att bedöma din offert?',fbYes:'Ja',fbPart:'Delvis',fbNo:'Nej',fbThanks:'Tack för ditt svar!',
  mon:['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'],chartAlt:'Diagram över elförbrukning, solel som används i huset och solelproduktion per månad.',chL:'Förbrukning',chS:'Varav solel i huset',chP:'Solelproduktion',
  howS:'Så har vi räknat',
  how:(y,a,b,f,n,t)=>`<p>Solelproduktionen hämtas från PVGIS, EU-kommissionens verktyg för solel, för orten, takets riktning och lutning. Vi räknar med PVGIS standardvärde för systemförluster, 14 %. Årsproduktionen är medelvärdet för många år, och spannet visar den vanliga variationen mellan år. Fördelningen över årets timmar följer vädret ${y}.</p>
@@ -83,7 +87,7 @@ T_EN = r"""const DLOC='en-GB',T={pct:v=>v+'%',dec:v=>String(v),ex:v=>`e.g. ${v}`
  editSave:'The mark-up, transmission fee and energy tax are only saved in your browser and are also used in the other calculators.',
  errNeed:'Enter a value.',errPick:'Make a choice.',errRange:(a,b)=>`Enter a value between ${a} and ${b}.`,
  fix:'Enter town, electricity use, heating, size, direction and pitch to see the result.',
- load:'Fetching solar irradiation from PVGIS and electricity prices…',noPv:'Solar irradiation could not be fetched from PVGIS right now. Please try again shortly.',noSpot:'The electricity prices could not be fetched right now. Please try again shortly.',
+ load:'Fetching solar irradiation from PVGIS and electricity prices…',noPv:'Solar data could not be fetched from PVGIS right now, so we cannot calculate the production. This is usually because the service is temporarily overloaded. Your details are kept. Please try again shortly.',noSpot:'The electricity prices could not be fetched right now. Your details are kept. Please try again shortly.',
  resH:'Result for solar panels',resHB:'Result for solar panels with a battery',
  kProd:'Production per year',kProdR:(a,b)=>`Typical range ${a}–${b} kWh depending on the weather`,
  kSelf:'Used in the house',kSelfR:(a,b,r)=>`${a} kWh is used yourself and ${b} kWh is sold. Range ${r}.`,
@@ -93,9 +97,13 @@ T_EN = r"""const DLOC='en-GB',T={pct:v=>v+'%',dec:v=>String(v),ex:v=>`e.g. ${v}`
  rProd:'Solar production',rSelf:'Solar power used in the house',rExp:'Electricity sold',rImp:'Electricity bought',rCost:'Cost of electricity bought',rInc:'Income from electricity sold',rNet:'Electricity cost after income',rSave:'Savings',rInv:'Investment after deduction',rPay:'Payback time',
  cmpN:u=>`Based on ${u} kWh per year. The cost covers the variable parts: spot price, mark-up, variable transmission fee, energy tax and VAT. Fixed fees are not changed by solar panels and are not included. The figures are rounded.`,
  dedN:(d,o)=>`The green technology deduction is calculated at ${d} (${o===2?'two owners':'one owner'}). This assumes you pay enough tax and have not already used the deduction in the same year.`,
- batH:'What does the battery add?',batP:(k,s)=>`The battery means a further ${k} kWh of solar power is used in the house instead of being sold. That gives about ${s} more in savings per year.`,
- batPay:(i,y)=>`The battery costs ${i} after the deduction and pays for itself in ${y}, based on the extra savings.`,
+ batH:'Is the battery worth the extra cost?',bExtraInv:'The battery costs extra',bAfterDed:'after the green technology deduction',bNeedPrice:'Enter the battery price from the quote.',
+ bExtraSave:'The battery saves extra per year',bOfTotal:(t,r)=>`out of ${t} per year in total for solar panels and battery. Range ${r}.`,
+ bPay:'The battery’s own payback time',bPayR:r=>`Range ${r} years, based on the battery’s extra cost and extra savings.`,bSolPay:p=>`Solar panels only: ${p}.`,
+ batP:k=>`The battery means a further ${k} kWh of solar power is used in the house instead of being sold. Compare the battery’s payback time with the warranty period in the quote.`,
+ capHit:c=>`The deduction reaches the cap of ${c}. That is why the battery gets less than 50% deduction in this quote.`,
  batN:'The calculator only assumes the battery stores your own solar power. The green technology deduction applies to batteries that essentially only store self-produced electricity, so income from, for example, grid support services (stödtjänster) is not included.',
+ retry:'Try again',fbQ:'Did the calculator help you assess your quote?',fbYes:'Yes',fbPart:'Partly',fbNo:'No',fbThanks:'Thanks for your answer!',
  mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],chartAlt:'Chart of electricity use, solar power used in the house and solar production per month.',chL:'Electricity use',chS:'Of which solar in the house',chP:'Solar production',
  howS:'How we calculate',
  how:(y,a,b,f,n,t)=>`<p>Solar production is fetched from PVGIS, the European Commission’s solar power tool, for the town, roof direction and pitch. We use the PVGIS default value for system losses, 14%. The annual production is the average over many years, and the range shows the usual variation between years. The distribution over the hours of the year follows the weather in ${y}.</p>
@@ -129,7 +137,7 @@ def main(lang):
     s = lang == 'sv'
     li = ''.join(f'<li>{x}</li>' for x in (ASK_SV if s else ASK_EN))
     if s: return f"""<section class="band"><div class="wrap">
-  <h1>Sol- och batterikollen</h1>
+  <h1>Sol- och batterikollen <small class="beta">Beta</small></h1>
   <p class="intro">Räkna på solceller och batteri innan du bestämmer dig. Fyll i uppgifter om huset och offerten och se ungefär hur mycket el panelerna ger, hur mycket du använder själv, vad du kan spara och hur lång återbetalningstiden blir. Kalkylen är oberoende och inte kopplad till någon installatör.</p>
   <div id="scalc"><noscript><p class="warn3">Kalkylen behöver JavaScript.</p></noscript></div>
   <h2 class="h3x">Bra att veta</h2>
@@ -144,7 +152,7 @@ def main(lang):
 </div></section>
 """
     return f"""<section class="band"><div class="wrap">
-  <h1>Solar and battery check</h1>
+  <h1>Solar and battery check <small class="beta">Beta</small></h1>
   <p class="intro">Work out solar panels and a battery before you decide. Enter details about the house and the quote and see roughly how much electricity the panels produce, how much you use yourself, what you could save and how long the payback time is. The calculator is independent and not linked to any installer.</p>
   <p class="note">Swedish terms are shown in parentheses to help you recognise them in quotes and on your electricity bill.</p>
   <div id="scalc"><noscript><p class="warn3">The calculator needs JavaScript.</p></noscript></div>
@@ -161,11 +169,17 @@ def main(lang):
 """
 
 APP = open(R + 'tools/sol_src/app.js', encoding='utf-8').read()
-CSS = ('#scalc input[type=text]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}'
+CSS = ('.beta{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:8px;background:color-mix(in srgb,#0f7a55 16%,transparent);color:light-dark(#075c3d,#2fd38a)}'
+       '#scalc input[type=text]{font:16px Archivo,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}'
        '#scalc .fgrid .full{grid-column:1/-1}#scalc select{width:100%}#scalc details.more{margin:14px 0}'
        '.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 18px}'
        '.kpi{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;background:#0f3b2c;color:#fff}'
        '.kpi .lbl{font-size:14px;color:#cfe3d8}.kpi .v{font-size:28px;font-weight:800;line-height:1.15}.kpi .sm{font-size:13.5px;color:#cfe3d8}'
+       '.batv{margin:4px 0 22px;padding:18px 20px;border-radius:14px;border:2px solid #0f7a55;background:var(--panel)}.batv h3{margin:0 0 12px}.batv p{margin:10px 0 0}'
+       '.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.bgrid>div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#0f7a55 10%,var(--bg))}'
+       '.bgrid .lbl{font-size:14px;color:var(--mute)}.bgrid .v{font-size:24px;font-weight:800;line-height:1.15}.bgrid .sm{font-size:13.5px;color:var(--mute)}'
+       '.fb{margin:26px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.fb p{margin:0 0 10px}'
+       '.warn3 .retry{margin-top:10px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#0f7a55;color:#fff;font:inherit;font-weight:700;cursor:pointer}'
        '.solch{margin:22px 0 8px;max-width:760px}.solch svg{width:100%;height:auto;display:block}.solch text{font-size:13px;fill:var(--mute)}'
        '.solch .cL{fill:color-mix(in srgb,var(--mute) 35%,transparent)}.solch .cS{fill:#0f7a55}.solch .cP{fill:#e8a317}'
        '.solch figcaption{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:6px}.solch i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}'

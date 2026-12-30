@@ -6,6 +6,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 
 CATS = [('hem', 'Hela hemmet', 'Your whole home'),
         ('app', 'Apparater och aktiviteter', 'Appliances and activities'),
+        ('sol', 'Solceller och batteri', 'Solar panels and batteries'),
         ('pris', 'Elpris och elavtal', 'Electricity prices and contracts')]
 
 # cat, sökväg (svensk), fil som måste finnas, svensk titel, svensk text, engelsk titel, engelsk text, huvudval
@@ -38,6 +39,10 @@ CALCS = [
   'Kostnad per gång, dag, månad och år för elelement, golvvärme, bastu, kyl och frys, diskmaskin, tv och fler apparater.',
   'How much do your electrical appliances cost to run?',
   'Cost per use, day, month and year for radiators, underfloor heating, saunas, fridges, dishwashers, TVs and more.', False),
+ ('sol', '/sol-och-batterikollen', 'sol-och-batterikollen.html', 'Sol- och batterikollen (beta)',
+  'Räkna på solceller och batteri utifrån din offert: produktion, egen användning, besparing och om batteriet är värt merkostnaden.',
+  'Solar and battery check (beta)',
+  'Work out solar panels and a battery from your quote: production, self-use, savings and whether the battery is worth the extra cost.', False),
  ('pris', '/idag', 'idag.html', 'Dagens elpris',
   'Elpriset kvart för kvart i SE1–SE4 och när elen är billigast i dag och i morgon.',
   'Today’s electricity price',

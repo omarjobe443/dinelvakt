@@ -26,7 +26,7 @@ def nav(cur, sv_href, en_href=None):
     items = [('/en/today', 'today', "Today's price", 'When is power cheapest today?'),
              ('/en/contract-check', 'deal', 'Check your contract', 'Are you paying too much?'),
              ('/en/calculators', 'day', 'Calculators', 'Work out your electricity costs'),
-             ('/en/solar-battery-check', 'sun', 'Solar and battery', 'Sign up for the calculator'),
+             ('/en/solar-battery-check', 'sun', 'Solar and battery', 'Work out solar panels and a battery'),
              ('/en/news', 'news', 'Price news', "Tomorrow's price and the week's trend"),
              ('/en/guide', 'guide', 'Energy guide', 'Your electricity bill explained')]
     s = ('<nav class="top"><a class="brand" href="/en/">Din Elvakt</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" '
