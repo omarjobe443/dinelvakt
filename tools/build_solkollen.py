@@ -171,7 +171,8 @@ def build(lang):
 </main>
 """
     page = head + '<body>' + nav + '\n' + main + foot + '\n<script>' + JS.replace('@@E@@', E) + '</script>\n' + tail
-    open(R + (SV if lang == 'sv' else EN).strip('/') + '.html', 'w', encoding='utf-8').write(page)
+    # Huvudsidan byggs nu av build_sol.py (kalkylen). Intressesidan skrivs bara om ONLY_INTEREST=1.
+    if os.environ.get('ONLY_INTEREST') == '1': open(R + (SV if lang == 'sv' else EN).strip('/') + '.html', 'w', encoding='utf-8').write(page)
     # Tacksida
     head, nav, foot, tail = frame(lang, thanks, SV_T, EN_T, T['t_title'], T['t_desc'])
     main = f'<main class="wrap">\n<h1>{T["t_h1"]}</h1>\n{T["t_body"]}\n</main>\n'
