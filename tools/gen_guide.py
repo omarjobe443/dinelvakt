@@ -360,7 +360,7 @@ setInterval(()=>{if(applyMode()){calc()}},3e4);
 pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadsskyddet 2026' if HK_LATE else 'Högkostnadsskyddet för el 2026', 'Högkostnadsskyddet gällde oktober, november och december 2026. Uppskatta ersättningen i ditt elområde: 90 % av förbrukningen × den del av månadsmedelpriset som överstiger 1,50 kr/kWh.' if HK_LATE else 'Så fungerar högkostnadsskyddet för el 2026: gränsen 1,50 kr/kWh, vem som får ersättning, och en live-mätare för din månad.', article(
  'guide-hogkostnadsskydd', hk('Högkostnadsskyddet för el 2026', 'Högkostnadsskyddet 2026'), '', 'Högkostnadsskydd',
  hk('Blir elen riktigt dyr en hel månad kan du få pengar tillbaka från staten. Så fungerar det – och så här ligger din månad till just nu.', 'Högkostnadsskyddet gällde oktober, november och december 2026. Här kan du uppskatta ersättningen för de månaderna i ditt elområde.'),
- hk('<ul><li>Högkostnadsskyddet gäller oktober, november och december 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>Regeringen har bekräftat att skyddet aktiveras för november i SE3 (snitt cirka 1,85 kr) och SE4 (cirka 2,64 kr). SE1 och SE2 låg långt under.</li><li>December är inte avgjord – den omfattas bara om snittet även då överstiger 1,50 kr.</li><li>Skyddet gäller 2026. Det finns ännu inget beslut om ett motsvarande skydd för 2027.</li></ul>', '<ul><li>Högkostnadsskyddet gällde oktober, november och december 2026. För 2027 finns inget beslutat högkostnadsskydd.</li><li>Stöd ges för månader då <b>snittspotpriset i elområdet översteg 1,50 kr/kWh</b>. Regeringen har bekräftat stöd för oktober i SE4 och för november i SE3 och SE4.</li><li>Försäkringskassan planerar en samlad utbetalning under vårvintern 2027 och fastställer det verkliga beloppet.</li></ul>', 'div'),
+ hk('<ul><li>Högkostnadsskyddet gäller oktober, november och december 2026.</li><li>Det utlöses om <b>snittspotpriset i ett elområde överstiger 1,50 kr/kWh under en kalendermånad</b>.</li><li>I oktober 2026 hände det i SE4, där snittet blev cirka 1,57 kr.</li><li>Regeringen har bekräftat att skyddet aktiveras för november i SE3 (snitt cirka 1,85 kr) och SE4 (cirka 2,64 kr). SE1 och SE2 låg långt under.</li><li>För december blir det stöd i SE4 (snitt cirka 1,89 kr), men inte i SE3 (cirka 1,40 kr).</li><li>Skyddet gäller 2026. Det finns ännu inget beslut om ett motsvarande skydd för 2027.</li></ul>', '<ul><li>Högkostnadsskyddet gällde oktober, november och december 2026. För 2027 finns inget beslutat högkostnadsskydd.</li><li>Stöd ges för månader då <b>snittspotpriset i elområdet översteg 1,50 kr/kWh</b>. Regeringen har bekräftat stöd för oktober i SE4 och för november i SE3 och SE4. Enligt elbörsens decemberpriser blir det även stöd för december i SE4, men inte i SE3.</li><li>Försäkringskassan planerar en samlad utbetalning under vårvintern 2027 och fastställer det verkliga beloppet.</li></ul>', 'div'),
  """
 """+hk_only_now("""<h2>Så ligger din månad till just nu</h2>
 <div class="card">
@@ -384,7 +384,7 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <tr><td>SE4 Södra Sverige</td><td>cirka 2,64 kr/kWh</td><td><b>Ja</b> – 1,14 kr över gränsen</td></tr>
 </tbody></table>
 <p>Regeringen har bekräftat att högkostnadsskyddet aktiveras för november i <b>SE3 och SE4</b>. I <b>SE1 och SE2</b> låg snittet långt under gränsen, så där blir det ingen ersättning för november.</p>
-<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4. Om månadsmedelpriset även överstiger 1,50 kr/kWh under december omfattas den månaden också. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027.</p>
+<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4. För december blir det stöd i SE4, där snittet blev cirka 1,89 kr/kWh, men inte i SE3, där det blev cirka 1,40 kr. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027.</p>
 <p>Ersättningen beräknas på 90 % av den el du använt, för den del av månadssnittet som ligger över 1,50 kr. Stödet inkluderar inte moms.</p>
 <p>Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten. Utbetalningen kommer ändå, men kan ta längre tid utan registrerat konto.</p>
 
@@ -400,7 +400,7 @@ pages['guide-hogkostnadsskydd'] = page('guide-hogkostnadsskydd', 'Högkostnadssk
 <p class="meta">Förenklat exempel för att visa principen. De exakta villkoren bestäms i en förordning.</p>
 
 <h2>Vem får pengarna och när?</h2>
-<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4, och för december om även decembers månadsmedelpris överstiger 1,50 kr/kWh. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027. Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten.</p>
+<p>Stöd betalas för oktober i SE4 och för november i SE3 och SE4, och för december i SE4. Försäkringskassan planerar en samlad utbetalning under vårvintern 2027. Du behöver inte ansöka om stödet. Den som inte tidigare har registrerat konto hos Försäkringskassan kan behöva lämna kontouppgifter när Försäkringskassan öppnar den möjligheten.</p>
 <p>De exakta villkoren – till exempel vilket datum som avgör vem som har rätt till ersättning – fastställs i en särskild förordning. Regeringen beslutade förordningen den 17 december 2026.</p>
 """,
  ('Följ priset varje dag', 'Dagens elpris visar kvartspriserna i ditt elområde – i dag och i morgon.', '/idag', 'Dagens elpris'),
@@ -698,10 +698,27 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-elstod-december-se4', date='2026-12-31', datestr='31 december 2026',
+  title='Elstöd för december blir det bara i SE4 – inte i SE3',
+  lead='December är slut på elbörsen och snittpriset är klart. I SE4 hamnade det över gränsen för elstöd, i SE3 strax under. Det betyder stöd för december i södra Sverige men inte i Stockholms- och Göteborgsområdet.',
+  body="""
+<p>Elstöd betalas för en månad om snittpriset i elområdet blir högre än 1,50 kr/kWh, utan moms. Enligt Nord Pools priser, som Dagens PS redovisar, blev decembersnittet cirka 1,89 kr/kWh i SE4 och cirka 1,40 kr i SE3. Billiga dagar i jul och mellandagar drog ner snittet i SE3 under gränsen. I SE1 och SE2 blir det inget stöd.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Bor du i SE4 får du stöd för oktober, november och december. Enligt Dagens PS beräkning blir stödet för december cirka 39 öre per kWh för 90 procent av förbrukningen, ungefär 880 kronor för en villa som använt 2 500 kWh. Den exakta nivån fastställs av myndigheterna.</p>
+<p>Bor du i SE3 får du stöd för november, men inte för december.</p>
+<h2>När kommer pengarna?</h2>
+<p>Du behöver inte ansöka. Försäkringskassan betalar ut stödet för alla månader samtidigt under vårvintern 2027. Något datum är inte bestämt. Pengarna går till kontot du har registrerat i Swedbanks kontoregister eller hos Försäkringskassan. Annars skickas en avi.</p>
+<p>Riksdagen har avsatt 2 miljarder kronor för möjligt elstöd under första halvåret 2027. Det är inte bestämt om det blir något stöd för januari.</p>
+""",
+  cta=('Så fungerar högkostnadsskyddet', 'Guiden visar hur skyddet fungerar och vad det blev för varje månad.', '/guide-hogkostnadsskydd', 'Till guiden'),
+  sources=[('Dagens PS – Elstöd i december – men bara i Sydsverige', 'https://www.dagensps.se/privatekonomi/elstod-i-december-men-bara-i-sydsverige-har-uteblir-stodet/'),
+   ('Försäkringskassan – Utbetalning av elstöd 2027', 'https://www.forsakringskassan.se/privatperson/utbetalning-av-elstod-2027'),
+   ('Regeringen – Regeringen har beslutat om utbetalningarna av elstödet', 'https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-har-beslutat-om-utbetalningarna-av-elstodet/')]),
  dict(slug='nyhet-ringhals-3-forsenas-7-januari', date='2026-12-30', datestr='30 december 2026',
   title='Ringhals 3 försenas igen – nu planeras start den 7 januari',
   lead='Ringhals 3 skulle ha startat i dag, den 30 december, men återstarten har skjutits upp ytterligare en vecka. Enligt det senaste beskedet ska reaktorn börja producera el natten till den 7 januari.',
   body="""
+<p><b>Uppdatering 31 december:</b> Decembersnittet är klart: elstöd för december blir det i SE4 men inte i SE3. <a href="/nyhet-elstod-december-se4">Läs den nya nyheten.</a></p>
 <p>Ringhals 3 har stått still sedan början av maj. Stoppet blev mycket längre än planerat, och återstarten har flyttats många gånger. I förra veckan sköts den upp från 28 till 30 december, eftersom fler tester behövdes efter det långa stoppet.</p>
 <p>Den 29 december kom ett nytt meddelande via elbörsen Nord Pool: elproduktionen planeras nu börja natten till den 7 januari. Enligt TT är Sveriges övriga fem reaktorer i drift sedan tidigare i december. Det har inte sagts när Ringhals 3 kan nå full effekt, och eftersom datumet ändrats flera gånger kan även det nya datumet ändras.</p>
 <h2>Vad betyder det för dig?</h2>
@@ -734,6 +751,7 @@ NEWS = [
   title='Elpriset rasade i jul – nu avgörs om det blir elstöd för december i SE3',
   lead='Under annandagen föll elpriset i södra Sverige till under 10 öre/kWh i snitt, med minuspriser på kvällen. Det har dragit ner decembersnittet i SE3 till strax över gränsen för elstöd. Om det blir stöd för december där avgörs först när månaden är slut.',
   body="""
+<p><b>Uppdatering 31 december:</b> Decembersnittet är klart: elstöd för december blir det i SE4 men inte i SE3. <a href="/nyhet-elstod-december-se4">Läs den nya nyheten.</a></p>
 <p>På juldagen kostade elen i snitt 133 öre/kWh i SE4 och 84 öre i SE3. Dagen efter, annandagen, var snittet 7,8 öre i SE4 och 10,1 öre i SE3. Det är den lägsta dygnsnivån i SE4 sedan september. På kvällen blev priset negativt i både SE3 och SE4. Lägst var det strax före midnatt, med drygt minus 9 öre i SE4. Priserna gäller spotpris utan moms, påslag, nätavgift och energiskatt. Enligt TT berodde raset på milt väder, mycket vind och låg förbrukning under helgerna.</p>
 <h2>Vad betyder det för elstödet?</h2>
 <p>Elstöd för en månad betalas om månadens snittpris i elområdet blir högre än 1,50 kr/kWh. För 1–27 december är snittet 1,51 kr i SE3 och 2,08 kr i SE4. I SE4 ligger snittet alltså långt över gränsen. I SE3 är marginalen bara någon öre. Blir de sista dagarna i december billiga kan snittet hamna under gränsen, och då blir det inget decemberstöd i SE3. Det avgörs när månaden är slut. Stödet för oktober och november påverkas inte. I SE1 och SE2 blir det inget stöd.</p>
