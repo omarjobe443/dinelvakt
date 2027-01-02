@@ -698,6 +698,21 @@ pages['kalkylatorer'] = page('kalkylatorer', _calc.SV['title'], _calc.SV['desc']
 # ---------- Senaste nytt (nyheter) ----------
 # Nyaste först. Lägg till nya nyheter överst i listan.
 NEWS = [
+ dict(slug='nyhet-solceller-inmatningsavgift-2027', date='2027-01-02', datestr='2 januari 2027',
+  title='Nya regler för solcellsägare: nätbolagen får nu ta betalt när du säljer el',
+  lead='Från den 1 januari 2027 finns inte längre det undantag i lagen som gav små solcellsanläggningar sänkt eller ingen nätavgift för el som matas ut på nätet. Varje nätbolag bestämmer själv om och när det börjar ta betalt. De flesta stora bolag tar än så länge ingen sådan avgift.',
+  body="""
+<p>Många villaägare med solceller har kunnat sälja sitt överskott utan att betala nätavgift för inmatningen. Det berodde på en särskild regel i ellagen för små anläggningar, med säkring på högst 63 ampere och högst 43,5 kW. Enligt Energimarknadsinspektionen (Ei) upphävs den regeln från den 1 januari 2027. Bakgrunden är EU:s regler om att nätavgifter ska spegla kostnaderna.</p>
+<h2>Vad betyder det för dig?</h2>
+<p>Ändringen betyder inte att alla solcellsägare automatiskt får en ny avgift. Det är nätbolaget som bestämmer om det ska ta ut en avgift för inmatning och när. En ny avgift måste meddelas i förväg.</p>
+<p>Sajten Soolar gick i december igenom 14 nätbolags prislistor för 2027. Tre av dem tar betalt för inmatningen: Öresundskraft 528 kr per år, Falkenberg Energi 300 kr per år och SEVAB Nät i Eskilstuna 240 kr per år (utan moms). Elva bolag, bland dem Vattenfall Eldistribution och Ellevio, hade ingen sådan avgift i prislistan. Många bolag betalar i stället ut en liten ersättning för nätnytta per såld kWh. Den påverkas inte av regeländringen.</p>
+<h2>Vad kan du göra?</h2>
+<p>Har du solceller: titta i ditt nätbolags prislista för 2027 eller på fakturan, så ser du om en avgift för inmatning har införts. Använder du mer av din egen solel själv, till exempel genom att köra tvätt och disk mitt på dagen, säljer du mindre och påverkas mindre av en eventuell avgift. Elpriset på börsen påverkas inte.</p>
+""",
+  cta=('Förstå din elräkning', 'Guiden visar vad som är elhandel och vad som är nätavgift på fakturan.', '/guide-elrakningen', 'Till guiden'),
+  sources=[('Ei – Frågor och svar om slopad reduktion av nätavgifter för småskaliga produktionsanläggningar', 'https://ei.se/bransch/tariffer-nattariffer/fragor-och-svar-om-slopad-reduktion-av-natavgifter-for-smaskaliga-produktionsanlaggningar'),
+   ('Soolar – Nätavgift för solceller 2027: 3 av 14 nätbolag tar betalt för inmatningen', 'https://www.soolar.se/nyheter/natavgift-solceller-2027-inmatningsavgift-natbolag'),
+   ('NU – Träder i kraft vid nyår: Nya regler för din elnätsavgift', 'https://nu.se/trader-i-kraft-vid-nyarnya-regler-for-din-elnatsavgift/')]),
  dict(slug='nyhet-elstod-december-se4', date='2026-12-31', datestr='31 december 2026',
   title='Elstöd för december blir det bara i SE4 – inte i SE3',
   lead='December är slut på elbörsen och snittpriset är klart. I SE4 hamnade det över gränsen för elstöd, i SE3 strax under. Det betyder stöd för december i södra Sverige men inte i Stockholms- och Göteborgsområdet.',
